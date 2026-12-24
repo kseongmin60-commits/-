@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.1. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.2. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -163,7 +163,7 @@ html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expan
 @media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
 
 /* 5.1 – room only. No changes to the user's stored theme. */
-html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%225.2%22%20cy%3D%2213.1%22%20rx%3D%223.15%22%20ry%3D%224.45%22%20transform%3D%22rotate(-24%205.2%2013.1)%22%2F%3E%3Cellipse%20cx%3D%2212.05%22%20cy%3D%227.1%22%20rx%3D%223.3%22%20ry%3D%224.7%22%20transform%3D%22rotate(-10%2012.05%207.1)%22%2F%3E%3Cellipse%20cx%3D%2219.95%22%20cy%3D%227.1%22%20rx%3D%223.3%22%20ry%3D%224.7%22%20transform%3D%22rotate(10%2019.95%207.1)%22%2F%3E%3Cellipse%20cx%3D%2226.8%22%20cy%3D%2213.1%22%20rx%3D%223.15%22%20ry%3D%224.45%22%20transform%3D%22rotate(24%2026.8%2013.1)%22%2F%3E%3Cpath%20d%3D%22M16%2014.1C12.5%2014.1%2011.65%2016.9%209.4%2019.1C7.6%2020.85%205.6%2022.25%205.6%2024.95C5.6%2028.05%208.25%2029.9%2011.35%2029C14.2%2028.14%2017.8%2028.14%2020.65%2029C23.75%2029.9%2026.4%2028.05%2026.4%2024.95C26.4%2022.25%2024.4%2020.85%2022.6%2019.1C20.35%2016.9%2019.5%2014.1%2016%2014.1Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:112px}
+html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%225.2%22%20cy%3D%2213.1%22%20rx%3D%223.15%22%20ry%3D%224.45%22%20transform%3D%22rotate(-24%205.2%2013.1)%22%2F%3E%3Cellipse%20cx%3D%2212.05%22%20cy%3D%227.1%22%20rx%3D%223.3%22%20ry%3D%224.7%22%20transform%3D%22rotate(-10%2012.05%207.1)%22%2F%3E%3Cellipse%20cx%3D%2219.95%22%20cy%3D%227.1%22%20rx%3D%223.3%22%20ry%3D%224.7%22%20transform%3D%22rotate(10%2019.95%207.1)%22%2F%3E%3Cellipse%20cx%3D%2226.8%22%20cy%3D%2213.1%22%20rx%3D%223.15%22%20ry%3D%224.45%22%20transform%3D%22rotate(24%2026.8%2013.1)%22%2F%3E%3Cpath%20d%3D%22M16%2014.1C12.5%2014.1%2011.65%2016.9%209.4%2019.1C7.6%2020.85%205.6%2022.25%205.6%2024.95C5.6%2028.05%208.25%2029.9%2011.35%2029C14.2%2028.14%2017.8%2028.14%2020.65%2029C23.75%2029.9%2026.4%2028.05%2026.4%2024.95C26.4%2022.25%2024.4%2020.85%2022.6%2019.1C20.35%2016.9%2019.5%2014.1%2016%2014.1Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:58px}
 html[bj-reader][bj-mobile] [data-app-root]{padding-top:var(--b5-top)!important}
 html[bj-reader] #bj-head{top:var(--b5-top);background:var(--b5-bg);box-shadow:0 5px 22px #10172e0c;transition:opacity .15s,transform .18s}
 html[bj-reader]:not([bj-peek]) #bj-head{visibility:hidden!important;opacity:0;pointer-events:none!important;transform:translateY(-110%)}
@@ -178,8 +178,8 @@ html[bj-reader] [class*=panelOuterMobile] [class*=frame] img[class*=avatarImg]{o
 .bj5-pair,.bj51-model{display:none!important}
 html[bj-reader] #bj-tray .bj-tray-items button{border-radius:15px}
 html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--bj-tint);color:var(--bj-hot);font-weight:650}
-@media (max-height:580px){html[bj-reader]{--b5-h:76px}}
-@media (max-height:320px){html[bj-reader]{--b5-h:52px}}
+@media (max-height:580px){html[bj-reader]{--b5-h:44px}}
+@media (max-height:320px){html[bj-reader]{--b5-h:36px}}
 @media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]:after{display:none!important}
@@ -190,7 +190,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] [data-composer-action=persona] [class*=badge],
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left])>button[class*=attachBtn]{display:none!important}
 /* One writing surface, two utilities above and a right-aligned send row below. */
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){display:grid!important;grid-template-columns:86px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:auto auto 44px!important;align-items:center!important;box-sizing:border-box!important;gap:2px 0!important;width:100%!important;min-width:0!important;padding:4px 10px 9px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){display:grid!important;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:auto auto 44px!important;align-items:center!important;box-sizing:border-box!important;gap:2px 0!important;width:100%!important;min-width:0!important;padding:4px 10px 9px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]):focus-within{border-color:var(--by4-ring,var(--b5-hot))!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair{display:flex!important;align-items:center!important;gap:2px!important;grid-area:1 / 1 / 2 / 2!important;justify-self:start!important;margin:0 0 0 -4px!important;padding:0!important;height:42px!important;pointer-events:auto}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;cursor:pointer!important;border:none!important;box-shadow:none!important;background:none!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:13px!important;touch-action:manipulation;color:var(--b5-quiet)!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.01em}
@@ -224,6 +224,77 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;flex:1 1 auto}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]>div{box-sizing:border-box!important;border:0!important;box-shadow:none!important;max-height:none!important;background:transparent!important;padding:12px!important;overflow:visible!important}
 
+/* 5.2 • the handles stay outside the scrolling transcript. */
+html[bj-reader] [data-component=InputArea] .bj52-books svg{color:var(--b5-hot)}
+html[bj-reader] #bj52-rails,html[bj-reader] #bj52-slide,html[bj-reader] #bj52-note{
+ --r-fg:var(--b5-ink);--r-muted:var(--b5-quiet);--r-paper:var(--b5-bg);
+ --r-line:color-mix(in srgb,var(--r-fg) 12%,var(--r-paper));
+ --r-soft:color-mix(in srgb,var(--bj-brand) 6%,var(--r-paper));
+ --r-act:var(--bj-hot);font-family:var(--b5-font);color:var(--r-fg);letter-spacing:-.018em;
+}
+#bj52-rails[hidden],#bj52-slide[hidden],#bj52-slide [hidden],#bj52-rails [hidden],#bj52-note[hidden],html:not([bj-reader]) :is(#bj52-rails,#bj52-slide,#bj52-note){display:none!important}
+#bj52-rails{position:fixed;inset-inline:0;top:var(--r-mid,40%);height:0;pointer-events:none;z-index:37}
+#bj52-rails .bj52-handle{position:absolute;top:-29px;display:grid;place-items:center;width:38px;height:58px;border:0;box-shadow:none;padding:0;color:var(--r-act);margin:0;background:none;pointer-events:auto;touch-action:manipulation;cursor:pointer;isolation:isolate}
+#bj52-rails .bj52-handle:before{content:"";position:absolute;inset:6px 10px 6px -1px;background:var(--r-paper);border:1px solid var(--r-line);border-radius:0 15px 15px 0;box-shadow:1px 3px 11px #1727530a;z-index:-1}
+#bj52-rails .bj52-left{left:0;padding-right:12px}
+#bj52-rails .bj52-right{right:0;padding-left:12px}
+#bj52-rails .bj52-right:before{inset:6px -1px 6px 10px;border-radius:15px 0 0 15px}
+#bj52-rails .bj52-handle:active:before{background:var(--bj-tint)}
+#bj52-rails .bj52-handle svg{width:16px;height:16px;stroke-width:1.75}
+#bj52-rails .bj52-moon{display:block;position:absolute;top:0;left:50%;width:92px;height:62px;transform:translate(-50%,-50%);color:color-mix(in srgb,var(--b5-hot) 48%,var(--b5-bg));pointer-events:none;user-select:none}
+#bj52-slide{position:fixed;inset:0;z-index:92;background:#09142d38;display:flex;isolation:isolate;overscroll-behavior:contain;animation:bj52-fade .14s ease-out}
+#bj52-slide *{box-sizing:border-box}
+#bj52-slide[data-side=right]{justify-content:flex-end}
+#bj52-slide .bj52-panel{--slide-start:-100%;display:flex;flex-flow:column nowrap;width:min(88%,382px);max-height:100%;outline:0;overflow:hidden;padding:calc(12px + var(--b5-top)) 17px calc(18px + var(--bj-safe)) max(17px,env(safe-area-inset-left,0px));border-radius:0 23px 23px 0;box-shadow:0 0 38px #0c14371c;background:var(--r-paper);animation:bj52-enter .2s cubic-bezier(.2,.7,.2,1)}
+#bj52-slide[data-side=right] .bj52-panel{--slide-start:100%;border-radius:23px 0 0 23px;padding-right:max(17px,env(safe-area-inset-right,0px))}
+@keyframes bj52-enter{from{transform:translateX(var(--slide-start))}to{transform:none}}
+@keyframes bj52-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#bj52-slide,#bj52-slide .bj52-panel{animation:none}}
+#bj52-slide .bj52-title{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:14px}
+#bj52-slide h2{margin:0;color:inherit;font:730 21px/1.45 var(--b5-font);letter-spacing:-.04em}
+#bj52-slide button,#bj52-slide input{appearance:none;margin:0;box-shadow:none;outline-offset:1px;background:transparent;color:inherit;font:inherit;padding:0;letter-spacing:inherit;border:none}
+#bj52-slide button{cursor:pointer;touch-action:manipulation;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;font-size:14px}
+#bj52-slide :is(input,button):focus-visible,#bj52-rails button:focus-visible{outline:2px solid var(--r-act)}
+#bj52-slide button:disabled{opacity:.45;cursor:default}
+#bj52-slide :is(.bj52-x,.bj52-step){width:42px;flex:none;background:var(--r-soft);color:var(--r-act)}
+#bj52-slide button:not(:disabled):active{background:var(--bj-tint);color:var(--r-act)}
+#bj52-slide button svg{width:18px;height:18px;flex:none}
+#bj52-slide input{font-size:16px;min-width:0;width:100%;height:46px;border-radius:14px;padding:0 12px;background:var(--r-soft);border:1px solid var(--r-line)}
+#bj52-slide input::placeholder{color:var(--r-muted);opacity:.78}
+#bj52-slide .bj52-search{display:flex;align-items:center;gap:7px;flex:none;padding-left:12px;background:var(--r-soft);border-radius:14px;margin-bottom:14px}
+#bj52-slide .bj52-search input{border:0;background:transparent;padding-left:2px}
+#bj52-slide .bj52-search svg{width:17px;color:var(--r-muted);flex:none}
+#bj52-slide .bj52-scroll{overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 2px 16px;flex:1 1 auto}
+#bj52-slide .bj52-chat{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:12px;width:100%;min-height:70px;padding:11px 10px;margin:0 0 3px;border-radius:16px}
+#bj52-slide .bj52-chat[aria-current=true]{background:var(--r-soft);color:var(--r-act)}
+#bj52-slide .bj52-avatar{width:39px;height:39px;flex:none;background:var(--bj-tint);border-radius:50%;color:var(--r-act);display:grid;place-items:center;font-size:16px;font-weight:650}
+#bj52-slide .bj52-copy{flex:1;min-width:0;overflow:hidden}
+#bj52-slide .bj52-copy :is(strong,small){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+#bj52-slide .bj52-copy strong{font-size:16px;font-weight:650;line-height:1.5}
+#bj52-slide small{display:block;color:var(--r-muted);font-size:13px;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
+#bj52-slide .bj52-identity{display:flex;gap:13px;align-items:center;padding:14px 4px 21px;border-bottom:1px solid var(--r-line)}
+#bj52-slide .bj52-identity .bj52-avatar{width:48px;height:48px;font-size:20px}
+#bj52-slide .bj52-identity strong{font-size:18px}
+#bj52-slide .bj52-label{display:block;margin:23px 0 9px;font-size:14px;font-weight:650;color:var(--r-fg)}
+#bj52-slide .bj52-line{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#bj52-slide .bj52-primary{padding:0 15px;flex:none;background:var(--by4-ink-btn,var(--bj-hot));color:var(--by4-on,var(--b5-bg));font-weight:600;height:45px}
+#bj52-slide .bj52-notice{font-size:13px;line-height:1.6;color:var(--r-muted);white-space:pre-line;margin:9px 0;overflow-wrap:anywhere}
+#bj52-slide .bj52-notice:empty{display:none}
+#bj52-slide .bj52-notice[data-error]{color:var(--lumiverse-danger,#ab4452)}
+#bj52-slide .bj52-ref{width:100%;color:var(--r-act);background:var(--r-soft);margin-top:7px}
+#bj52-slide .bj52-sample{background:var(--r-soft);padding:15px 14px;border-radius:16px;margin:13px 0 6px;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65}
+#bj52-slide .bj52-reset{padding:0 4px;color:var(--r-act);font-size:13px}
+#bj52-slide .bj52-step{font-size:22px}
+#bj52-slide .bj52-number{font-variant-numeric:tabular-nums;font-size:16px}
+#bj52-note{position:fixed;bottom:calc(var(--bj-safe) + 20px);left:50%;transform:translateX(-50%);z-index:10010;max-width:min(90vw,448px);width:max-content;box-sizing:border-box;padding:12px 16px;border-radius:16px;background:var(--r-paper);border:1px solid var(--r-line);font-size:14px;box-shadow:0 6px 25px #1a21311a;pointer-events:none}
+html[bj52-size][bj-reader] body [data-component=MessageList] [data-message-id] :is([data-component=MessageContent],[data-message-prose],[class*=prose],[class*=markdownContent],[class*=messageText]){font-size:var(--bj52-size)!important}
+html[bj52-size][bj-reader] body [data-component=MessageList] [data-message-id] :is([data-message-prose],[class*=prose]) :is(p,blockquote,li,em,strong){font-size:inherit!important}
+html[bj-reader] .lmb-root[bj52-shelf] .lmb-entry-preview{max-height:none!important;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.68;font-size:var(--bj52-size,15px)}
+html[bj-active][bj-reader] body [data-component=InputArea] textarea[name=chat-message]::placeholder{color:var(--b5-quiet)!important;-webkit-text-fill-color:var(--b5-quiet)!important;opacity:.91!important}
+html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-handle:not(:focus-visible):not(:hover){width:24px;background:none}
+html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-handle:not(:focus-visible):not(:hover) svg{visibility:hidden}
+html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-handle:not(:focus-visible):not(:hover):before{inset:9px auto 9px 2px;width:4px;border:0;border-radius:5px;box-shadow:none;background:var(--r-act);opacity:.40}
+html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visible):not(:hover):before{left:auto;right:2px}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -274,6 +345,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
   const dismissDrawer=()=>q('[data-spindle-mount=drawer_header_actions]')?.parentElement?.nextElementSibling?.click()
   const general=()=>q('[data-spindle-mount=sidebar_bottom] + button')
   function closePanels(){
+    closeSide(false)
     closeSheet()
     if(isOpen())dismissDrawer()
     const dlg=q(dlgSel)
@@ -404,7 +476,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
       create:'제작 도구',prompt:'프롬프트 구성',summary:'요약',worldinfo:'세계 정보',imagegen:'이미지 생성',
       wallpaper:'배경화면',regex:'정규식',branches:'대화 분기',ooc:'OOC',feedback:'피드백',council:'의회'
     }
-    const key=t=>/lumibooks|루미북스/i.test(t.label+' '+t.id)?'books':/receipt|영수증/i.test(t.label+' '+t.id)?'receipt':t.id
+    const key=t=>/lumi[ _-]*books|루미북스/i.test(t.label+' '+t.id)?'books':/receipt|영수증/i.test(t.label+' '+t.id)?'receipt':t.id
     const tags={spindle:'확장기능 플러그인 spindle extensions',theme:'테마 폰트 색상 모드 배경',loom:'프리셋 preset DEM 프롬프트 변수',connections:'연결 모델 api 오픈라우터',lorebook:'월드북 로어북',books:'루미북스 요약 기억',receipt:'영수증 토큰 비용',settings:'환경 설정 앱 설정 백업 내보내기 가져오기'}
     const used=new Set(),sections=[]
     function tile(box,id,item){
@@ -533,7 +605,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
   let roomKey='',gesture=null,peekTimer=0,watchNode=null,watchBar=null,watchTab=null
   let popup=null,popupId='',editorTimer=0,selectedName='',selectedId='',pendingName=null
   const peekOff=()=>{clearTimeout(peekTimer);attr('bj-peek',false)}
-  const canRead=()=>alive&&!!roomKey&&location.pathname===roomKey&&!hash()&&!isOpen()&&!dialogNode.open&&!popup&&!q(dlgSel)&&!q(portraitSel+'[aria-expanded=true]')
+  const canRead=()=>alive&&!sideKey&&!!roomKey&&location.pathname===roomKey&&!hash()&&!isOpen()&&!dialogNode.open&&!popup&&!q(dlgSel)&&!q(portraitSel+'[aria-expanded=true]')
   function peek(){
     if(!canRead())return
     peekOff()
@@ -597,6 +669,356 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     else entries().find(x=>x.id==='connections')?.b?.click()
     schedule()
   })
+  // Byeolji 5.2 • Two room rails, the empty-chat ornament and the native LumiBooks shelf.
+  paths.bj52Book='M12 6Q7 2.7 2.5 4.5v14Q7 17 12 20q5-3 9.5-1.5v-14Q17 2.7 12 6v14M17 4v6l1.5-1 1.5 1V4'
+  paths.bj52Info='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9h.01'
+  paths.bj52Close='M6 6l12 12M18 6 6 18'
+  paths.bj52Check='m4 13 5 5L20 6'
+  paths.bj52Moon='M49 9a20 20 0 1 0 19 27A22 22 0 0 1 49 9Z M66 8q0 7-6 7 6 0 6 7 0-7 6-7-6 0-6-7Z M79 26v6m-3-3h6 M19 32v6m-3-3h6 M34 14h.1M73 43h.1'
+  const iconKey=(ico,title,fn,cls)=>{
+    const b=button('',fn,cls)
+    b.setAttribute('aria-label',title);b.title=title;b.append(icon(ico))
+    return b
+  }
+  const shelfKey=iconKey('bj52Book','루미북스 요약 보기',readShelf,'bj52-books')
+  pair.append(shelfKey)
+  const rails=node('div'),shade=node('div'),moon=icon('bj52Moon'),notice=node('div')
+  rails.id='bj52-rails';shade.id='bj52-slide';notice.id='bj52-note'
+  notice.setAttribute('role','status')
+  shade.hidden=rails.hidden=notice.hidden=true
+  moon.setAttribute('class','bj52-moon');moon.setAttribute('viewBox','0 0 96 58')
+  moon.setAttribute('stroke-width','1.55')
+  const leftKey=iconKey('room','채팅 목록 열기',()=>openSide('left'),'bj52-handle bj52-left')
+  const rightKey=iconKey('bj52Info','대화방 정보 열기',()=>openSide('right'),'bj52-handle bj52-right')
+  for(const b of [leftKey,rightKey]){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',shade.id)}
+  rails.append(leftKey,moon,rightKey)
+  doc.body.append(rails,shade,notice)
+  let sideKey='',sideEpoch=0,findTimer=0,noteTimer=0,shelfTimer=0,shelfActive=null
+  let observedArea=null,measureFrame=0,savedFont=0
+  const formatCount=n=>Number.isFinite(n)?n.toLocaleString('ko-KR')+'개 메시지':''
+  const currentId=()=>{
+    const key=location.pathname.split('/')[2]||''
+    return validId(key)?key:''
+  }
+  const stillHere=(id,epoch)=>alive&&epoch===sideEpoch&&!!sideKey&&currentId()===id&&isChat()&&!hash()
+  const originChat=()=>{try{return safeRead('chat.active')||ctx.getActiveChat?.()||{}}catch{return {}}}
+  function notifyRoom(msg){
+    clearTimeout(noteTimer);setText(notice,msg);notice.hidden=false
+    noteTimer=window.setTimeout(()=>{notice.hidden=true},3600)
+  }
+  const sizeKey=id=>'byeolji.room-font.'+id
+  function applySize(n){
+    savedFont=Number.isInteger(n)&&n>=12&&n<=28?n:0
+    attr('bj52-size',!!savedFont)
+    if(savedFont)root.style.setProperty('--bj52-size',savedFont+'px')
+    else root.style.removeProperty('--bj52-size')
+  }
+  function restoreSize(id){
+    let n=0
+    if(id)try{n=Number(localStorage.getItem(sizeKey(id)))}catch{}
+    applySize(n)
+  }
+  function measureRails(){
+    measureFrame=0
+    if(!alive||!roomKey||rails.hidden)return
+    const ref=q('[data-component=MessageList]')
+    const base=ref?.getBoundingClientRect().top||0
+    const bottom=observedArea?.getBoundingClientRect().top
+    const height=window.visualViewport?.height||window.innerHeight
+    const midpoint=(Math.max(base,0)+Math.min(height,bottom>0?bottom:height))*.5
+    const zoom=leftKey.getBoundingClientRect().height/(leftKey.offsetHeight||58)||1
+    rails.style.setProperty('--r-mid',Math.max(42,Math.round(midpoint/zoom))+'px')
+  }
+  function placeRails(){if(alive&&!measureFrame)measureFrame=requestAnimationFrame(measureRails)}
+  const sizeWatch=typeof ResizeObserver==='function'?new ResizeObserver(placeRails):null
+  window.visualViewport?.addEventListener('resize',placeRails)
+  window.addEventListener('resize',placeRails)
+  function updateRails(view,area,busy){
+    const visible=!busy&&!sideKey&&!q('[data-select-mode=true]',view)&&!q('[data-component=MessageSelectBar]',view)
+    const changed=rails.hidden===visible
+    if(changed)rails.hidden=!visible
+    if(area!==observedArea){
+      sizeWatch?.disconnect();observedArea=area
+      if(area)sizeWatch?.observe(area)
+      placeRails()
+    }else if(changed)placeRails()
+    const empty=q('[data-spindle-mount=chat_empty_state]',view)
+    const showMoon=visible&&!!empty&&!empty.children.length&&!q('[data-message-id]',view)&&!Number(safeRead('chat.messageCount'))
+    if(moon.hasAttribute('hidden')===showMoon)moon.toggleAttribute('hidden',!showMoon)
+    if(shelfActive&&(!isOpen()||!shelfActive.isConnected)){shelfActive.removeAttribute('bj52-shelf');shelfActive=null}
+  }
+  function endRoomUI(){
+    closeSide(false)
+    clearTimeout(shelfTimer);clearTimeout(noteTimer)
+    if(shelfActive){shelfActive.removeAttribute('bj52-shelf');shelfActive=null}
+    sizeWatch?.disconnect();observedArea=null;rails.hidden=true;notice.hidden=true
+    applySize(0)
+  }
+  function disposeRoomUI(){
+    endRoomUI()
+    if(measureFrame)cancelAnimationFrame(measureFrame)
+    window.removeEventListener('resize',placeRails)
+    window.visualViewport?.removeEventListener('resize',placeRails)
+    doc.removeEventListener('keydown',sideKeyDown,true)
+    rails.remove();shade.remove();notice.remove()
+  }
+  function readShelf(){
+    if(!canRead()||sideKey)return
+    peekOff()
+    const tabs=entries().filter(t=>/lumi[ _-]*books|루미북스/i.test(t.id+' '+t.label))
+    const tab=tabs.find(t=>/lumi_books_ko|한국어/i.test(t.id+' '+t.label))||tabs[0]
+    if(!tab){notifyRoom('루미북스가 꺼져 있거나 설치되지 않았어요.');return}
+    clearTimeout(shelfTimer)
+    const path=roomKey
+    let step=0,tries=0,opened=false,bound=null
+    const wait=()=>{
+      if(!alive||path!==roomKey||path!==location.pathname||hash())return
+      const drawerOpen=isOpen()
+      if(opened&&!drawerOpen)return
+      if(drawerOpen)opened=true
+      if(++tries>55){if(step<2)notifyRoom('루미북스에서 책 → 책장을 눌러 주세요.');return}
+      const again=()=>{shelfTimer=window.setTimeout(wait,80)}
+      if(!drawerOpen)return again()
+      const holder=q('[class*=wrapperOpen] > '+drawer)
+      const shelf=holder&&q('.lmb-root',holder)
+      if(bound&&bound!==shelf)return
+      if(!shelf)return again()
+      bound=shelf
+      const actions=all('.lmb-tabstrip > button.lmb-tab',shelf)
+      const books=actions.find(b=>/^(책|책장|도서|요약|books|library|shelf)$/i.test((q('.lmb-tab-label',b)||b).textContent.trim()))
+      if(!books)return again()
+      if(!step){step=1;if(!books.classList.contains('active'))books.click();return again()}
+      if(!books.classList.contains('active'))return
+      const subtabs=all('.lmb-tab-content .lmb-subtabs button.lmb-subtab',shelf)
+      const readable=subtabs.find(b=>/^(책장|서가|서재|shelf|the shelf)$/i.test(b.textContent.trim()))
+      if(step===1&&readable&&!readable.classList.contains('active')){step=2;readable.click();return again()}
+      if(readable&&!readable.classList.contains('active'))return
+      if(!readable&&!q('.lmb-entry-list,.lmb-empty',shelf))return again()
+      step=2
+      shelf.setAttribute('bj52-shelf','');shelfActive=shelf
+      const content=q('.lmb-tab-content',shelf)||shelf
+      const existing=q('.lmb-entry.expanded .lmb-entry-preview',content)
+      if(existing){existing.closest('.lmb-entry')?.querySelector('.lmb-entry-row')?.scrollIntoView({block:'nearest',inline:'nearest'});return}
+      const entries=all('.lmb-entry',content).filter(el=>!q('.lmb-entry-tag.ghost',el))
+      const entry=entries.filter(el=>el.matches('.chapter:not(.superseded)')).pop()||
+        entries.filter(el=>!el.matches('.superseded')).pop()||entries[entries.length-1]
+      if(!entry){if(q('.lmb-empty',content))return;return again()}
+      const row=q('button.lmb-entry-row',entry)
+      if(row&&!entry.matches('.expanded'))row.click()
+      shelfTimer=window.setTimeout(()=>{
+        if(alive&&path===roomKey&&shelf.isConnected&&shelf.hasAttribute('bj52-shelf')){
+          const expanded=q('.lmb-entry.expanded .lmb-entry-row',shelf)
+          expanded?.scrollIntoView({block:'nearest',inline:'nearest'})
+        }
+      },90)
+    }
+    tab.b.click();schedule();shelfTimer=window.setTimeout(wait,40)
+  }
+
+  // Only the active side can render async results. Never keep drafts or chats in storage.
+  function closeSide(restore=true){
+    if(!sideKey)return
+    const key=sideKey==='left'?leftKey:rightKey
+    sideEpoch++;sideKey='';clearTimeout(findTimer)
+    shade.hidden=true;shade.replaceChildren()
+    key.setAttribute('aria-expanded','false')
+    if(restore&&alive&&roomKey){rails.hidden=false;key.focus({preventScroll:true})}
+    schedule()
+  }
+  function sideKeyDown(e){
+    if(!sideKey)return
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeSide();return}
+    if(e.key!=='Tab')return
+    const targets=all('button:not(:disabled),input:not(:disabled)',shade).filter(b=>b.getClientRects().length)
+    const one=targets[0],last=targets[targets.length-1]
+    if(!one)return
+    if(e.shiftKey&&(doc.activeElement===one||!shade.contains(doc.activeElement))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&doc.activeElement===last){e.preventDefault();one.focus()}
+  }
+  doc.addEventListener('keydown',sideKeyDown,true)
+  shade.addEventListener('click',e=>{if(e.target===shade)closeSide()})
+  function openSide(side){
+    if(sideKey||!canRead()||!currentId())return
+    peekOff()
+    const id=currentId(),turn=++sideEpoch
+    sideKey=side;shade.dataset.side=side
+    const panel=node('section','bj52-panel'),heading=node('div','bj52-title')
+    panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true')
+    panel.setAttribute('aria-labelledby','bj52-title')
+    const title=node('h2','',side==='left'?'채팅 목록':'대화방 정보')
+    title.id='bj52-title'
+    const close=iconKey('bj52Close','닫기',()=>closeSide(),'bj52-x')
+    const trigger=side==='left'?leftKey:rightKey
+    trigger.setAttribute('aria-expanded','true')
+    heading.append(title,close);panel.append(heading)
+    shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
+    if(side==='left')fillChats(panel,id,turn)
+    else fillInfo(panel,id,turn)
+    close.focus({preventScroll:true});schedule()
+  }
+  function itemLabel(title,subtitle,initial){
+    const letter=Array.from((initial||title||'·').trim())[0]||'·'
+    const mark=node('span','bj52-avatar',letter)
+    mark.setAttribute('aria-hidden','true')
+    const wrap=node('span','bj52-copy')
+    wrap.append(node('strong','',title),node('small','',subtitle))
+    return [mark,wrap]
+  }
+  function fillChats(panel,id,turn){
+    const find=node('label','bj52-search'),field=node('input')
+    field.type='search';field.placeholder='방 이름 또는 캐릭터 검색';field.setAttribute('aria-label',field.placeholder)
+    field.autocomplete='off'
+    find.append(icon('search'),field)
+    const scroller=node('div','bj52-scroll'),list=node('div'),status=node('p','bj52-notice')
+    status.setAttribute('role','status')
+    const more=button('더 보기',()=>read(false),'bj52-ref')
+    more.hidden=true
+    scroller.append(list,status,more);panel.append(find,scroller)
+    let version=0,offset=0,seen=new Set(),waiting=false
+    const read=async reset=>{
+      if(waiting&&!reset)return
+      if(reset){offset=0;seen.clear();list.replaceChildren();scroller.scrollTop=0}
+      const requestId=++version,search=field.value.trim(),limit=50
+      const valid=()=>stillHere(id,turn)&&version===requestId
+      waiting=true;more.hidden=true;status.textContent='대화방을 불러오는 중…'
+      try{
+        const result=await ctx.chats.listRecent({limit,offset,sort:'recent',direction:'desc',...(search?{search}:{})})
+        if(!valid())return
+        const batch=result?.data
+        if(!Array.isArray(batch))throw Error('No list')
+        offset+=batch.length
+        for(const row of batch){
+          if(!validId(row.id)||seen.has(row.id)||row.is_group)continue
+          seen.add(row.id)
+          const current=row.id===id,who=row.character_name||'',title=row.name||who||'이름 없는 대화방'
+          const sub=[who!==title?who:'',current?'현재 대화방':formatCount(row.message_count)].filter(Boolean).join(' · ')
+          const item=button('',()=>{
+            if(!stillHere(id,turn))return
+            closeSide(current)
+            if(!current)route('/chat/:chatId',{chatId:row.id})
+          },'bj52-chat')
+          item.append(...itemLabel(title,sub,who))
+          if(current){item.setAttribute('aria-current','true');item.append(icon('bj52Check'))}
+          list.append(item)
+        }
+        more.hidden=batch.length===0||!(Number.isFinite(result.total)?offset<result.total:batch.length>=limit)
+        more.textContent='더 보기'
+        status.textContent=seen.size?'':search?'일치하는 대화방이 없어요.':'표시할 대화방이 없어요.'
+      }catch{
+        if(valid()){status.textContent='대화방을 불러오지 못했어요.';more.textContent='다시 시도';more.hidden=false}
+      }finally{if(valid())waiting=false}
+    }
+    field.addEventListener('input',()=>{
+      clearTimeout(findTimer);version++;more.hidden=true
+      findTimer=window.setTimeout(()=>{if(stillHere(id,turn))read(true)},180)
+    })
+    read(true)
+  }
+  async function roomInfo(id){
+    const active=originChat()
+    const cid=active.chatId===id?active.characterId:null
+    const findByCharacter=async()=>{
+      if(!cid)return null
+      const [summaries,character]=await Promise.allSettled([ctx.chats.listForCharacter(cid),ctx.characters?.get?.(cid)])
+      const meta=Array.isArray(summaries.value)&&summaries.value.find(x=>x.id===id)
+      return meta?{...meta,character_name:character.value?.name||''}:null
+    }
+    if(cid){
+      try{const match=await findByCharacter();if(match?.character_name)return match
+        if(match)return (await ctx.chats.listRecent({limit:80,sort:'recent',direction:'desc'}).catch(()=>null))?.data?.find(x=>x.id===id)||match
+      }catch{}
+    }
+    const rows=await ctx.chats.listRecent({limit:120,sort:'recent',direction:'desc'})
+    const row=rows?.data?.find(x=>x.id===id)
+    if(row)return row
+    throw Error('Chat not found')
+  }
+  function fillInfo(panel,id,turn){
+    const here=()=>stillHere(id,turn)
+    const scroller=node('div','bj52-scroll')
+    const identity=node('div','bj52-identity')
+    identity.append(...itemLabel('불러오는 중…','캐릭터','·'))
+    const label=node('label','bj52-label','방 이름')
+    const line=node('div','bj52-line'),input=node('input'),save=button('저장',rename,'bj52-primary')
+    input.id='bj52-room-name';label.htmlFor=input.id
+    input.autocomplete='off';input.placeholder='방 이름 입력';input.disabled=true;save.disabled=true
+    const feedback=node('div','bj52-notice')
+    feedback.setAttribute('role','status')
+    const retry=button('다시 불러오기',read,'bj52-ref');retry.hidden=true
+    const status=(t,error=false)=>{setText(feedback,t);feedback.toggleAttribute('data-error',error)}
+    line.append(input,save)
+    scroller.append(identity,label,line,feedback,retry)
+    let initial='',saving=false
+    const validate=()=>{save.disabled=saving||input.disabled||!input.value.trim()||input.value.trim()===initial}
+    input.addEventListener('input',()=>{status('');validate()})
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!save.disabled)rename()}})
+    async function read(){
+      retry.hidden=true;status('')
+      try{
+        const row=await roomInfo(id)
+        if(!here())return
+        const character=row.character_name||'이름 미확인'
+        identity.replaceChildren(...itemLabel(character,['캐릭터',formatCount(row.message_count)].filter(Boolean).join(' · '),character))
+        input.value=initial=String(row.name||'')
+        input.disabled=false;validate()
+      }catch{
+        if(here()){identity.replaceChildren(...itemLabel('대화방 정보','정보를 확인할 수 없어요.','·'));retry.hidden=false;status('이 방을 불러오지 못했어요. 잠시 후 다시 시도하세요.',true)}
+      }
+    }
+    async function rename(){
+      if(save.disabled||!here()||saving)return
+      const name=input.value.trim()
+      if(!name||name===initial)return
+      saving=true;input.disabled=true;validate()
+      input.blur()
+      status('저장 중…')
+      try{
+        const context=originChat()
+        if(context.chatId&&context.chatId!==id)throw Error('ROOM_CHANGED')
+        const updated=await ctx.chats.update(id,{name})
+        if(!here())return
+        if(!updated||updated.id!==id||typeof updated.name!=='string')throw Error('NO_CONFIRMATION')
+        input.value=initial=updated.name
+        status('방 이름을 저장했어요.')
+      }catch(e){
+        if(!here())return
+        const msg=String(e?.message||e)
+        status(/PERMISSION|denied|forbidden|권한/i.test(msg)?'확장 기능에서 별지 내비게이션의 채팅(chats) 권한을 허용하고 다시 저장하세요.':msg==='ROOM_CHANGED'?'방이 바뀌었어요. 다시 열어 주세요.':'저장을 확인하지 못했어요. 방 이름을 다시 확인해 주세요.',true)
+      }finally{saving=false;if(here()){input.disabled=false;validate()}}
+    }
+    const fontLabel=node('div','bj52-label','본문 글씨 크기')
+    const controls=node('div','bj52-line'),sample=node('div','bj52-sample','창문 너머로 달빛이 살며시 내려앉았다.')
+    const smaller=button('−',()=>resize(-1),'bj52-step'),larger=button('+',()=>resize(1),'bj52-step')
+    const size=node('output','bj52-number')
+    const reset=button('기본값',()=>resize(0),'bj52-reset')
+    const hint=node('small','','이 기기에서 이 방에만 적용돼요.')
+    smaller.setAttribute('aria-label','글씨 작게');larger.setAttribute('aria-label','글씨 크게')
+    size.setAttribute('aria-live','polite')
+    const actual=()=>{
+      const prose=q('[data-component=MessageList] [data-message-prose], [data-component=MessageList] [class*=prose], [data-component=MessageList] [data-component=MessageContent]')
+      return savedFont||(prose&&Math.round(parseFloat(getComputedStyle(prose).fontSize)))||16
+    }
+    function reflect(){
+      const px=actual()
+      setText(size,savedFont?px+' px':'기본')
+      sample.style.fontSize=px+'px'
+      smaller.disabled=px<=12;larger.disabled=px>=28;reset.disabled=!savedFont
+    }
+    function resize(n){
+      if(!here())return
+      const px=n?Math.max(12,Math.min(28,actual()+n)):0
+      applySize(px)
+      try{
+        if(px)localStorage.setItem(sizeKey(id),String(px));else localStorage.removeItem(sizeKey(id))
+      }catch{setText(hint,'기기 저장이 막혀 있어 이 화면에서만 적용돼요.')}
+      reflect()
+    }
+    controls.append(smaller,size,larger,reset)
+    scroller.append(fontLabel,controls,sample,hint)
+    panel.append(scroller)
+    reflect();read()
+  }
+
   const cap=node('div','bj5-cap'),caption=node('strong')
   const swap=button('전환',()=>{getButton('persona')?.click();schedule()})
   const manage=button('편집',openPersonas)
@@ -715,6 +1137,8 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     const view=isChat()&&q('[data-component=ChatView]')
     const room=!m&&view&&typeof dialogNode.showModal==='function'?location.pathname:''
     if(room!==roomKey){
+      endRoomUI()
+      if(room)restoreSize(currentId())
       clearTimeout(editorTimer)
       peekOff();endFloat();unmountChips()
       gesture=null;pendingName=null;selectedName=selectedId=''
@@ -730,7 +1154,8 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     refreshChips(area)
     updateFloat(slot)
     const obscured=!!(isOpen()||q(dlgSel)||q('[bj-preferences]')||tab?.getAttribute('aria-expanded')==='true'||dialogNode.open||popup||q('dialog[open]:not(#bj-tray),[role=dialog][aria-modal=true]'))
-    if(obscured)peekOff()
+    updateRails(view,area,obscured)
+    if(obscured||sideKey)peekOff()
     // Leave the layout stable when a sheet opens, including on small screens.
     edge.hidden=false
     edge.setAttribute('aria-expanded',String(dialogNode.open))
@@ -797,6 +1222,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     if(typeof off==='function')unsubs.push(off)
   }catch{}
   function disposeReader(){
+    disposeRoomUI()
     watchReader.disconnect()
     for(const off of unsubs)try{off()}catch{}
     for(const [name,fn] of listeners)doc.removeEventListener(name,fn,true)
@@ -856,6 +1282,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     return true
   }
   function backSurface(){
+    if(sideKey)return {kind:"room-side",close:()=>closeSide()}
     if(dialogNode.open)return {kind:'tray',close:closeSheet}
     const dlg=q(dlgSel)
     const modal=q('[bj-preferences]')
@@ -1094,7 +1521,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     watchWrapper()
     adapt(m)
     syncBack()
-    const dock=!!m||!isChat()||!!dialog||open||prefs&&!!q('[bj-preferences]')
+    const dock=!!m||!isChat()||!!dialog||(open&&!shelfActive)||prefs&&!!q('[bj-preferences]')
     bar.hidden=!dock
     attr('bj-dock',dock)
     const current=m||(dialog?'room':path==='/'?'home':'')

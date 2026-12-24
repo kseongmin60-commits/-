@@ -1,12 +1,13 @@
 {
-  "version": "3.2.0",
+  "version": "5.2.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "설정 맨 위에 테마와 확장 기능을 고정합니다. 홈, 대화방, 설정 이동과 상단 홈 버튼을 제공합니다.",
-  "permissions": [],
+  "description": "별지 내비게이션 · 대화방 목록과 정보, 방별 글씨 크기, 루미북스 책장 바로가기. 방 이름을 저장할 때 채팅 권한을 사용해요.",
+  "permissions": [
+    "chats"
+  ],
   "entry_frontend": "frontend.js"
 }
-	   	 		   	                                                                                                                                             
