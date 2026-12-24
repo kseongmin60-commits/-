@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.1. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -162,8 +162,8 @@ html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expan
 @media(min-width:701px){html[bj-active] .bj-categories{display:none}}
 @media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
 
-/* 5.0 – room only. No changes to the user's stored theme. */
-html[bj-reader]{--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:112px}
+/* 5.1 – room only. No changes to the user's stored theme. */
+html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cellipse%20cx%3D%225.2%22%20cy%3D%2213.1%22%20rx%3D%223.15%22%20ry%3D%224.45%22%20transform%3D%22rotate(-24%205.2%2013.1)%22%2F%3E%3Cellipse%20cx%3D%2212.05%22%20cy%3D%227.1%22%20rx%3D%223.3%22%20ry%3D%224.7%22%20transform%3D%22rotate(-10%2012.05%207.1)%22%2F%3E%3Cellipse%20cx%3D%2219.95%22%20cy%3D%227.1%22%20rx%3D%223.3%22%20ry%3D%224.7%22%20transform%3D%22rotate(10%2019.95%207.1)%22%2F%3E%3Cellipse%20cx%3D%2226.8%22%20cy%3D%2213.1%22%20rx%3D%223.15%22%20ry%3D%224.45%22%20transform%3D%22rotate(24%2026.8%2013.1)%22%2F%3E%3Cpath%20d%3D%22M16%2014.1C12.5%2014.1%2011.65%2016.9%209.4%2019.1C7.6%2020.85%205.6%2022.25%205.6%2024.95C5.6%2028.05%208.25%2029.9%2011.35%2029C14.2%2028.14%2017.8%2028.14%2020.65%2029C23.75%2029.9%2026.4%2028.05%2026.4%2024.95C26.4%2022.25%2024.4%2020.85%2022.6%2019.1C20.35%2016.9%2019.5%2014.1%2016%2014.1Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:112px}
 html[bj-reader][bj-mobile] [data-app-root]{padding-top:var(--b5-top)!important}
 html[bj-reader] #bj-head{top:var(--b5-top);background:var(--b5-bg);box-shadow:0 5px 22px #10172e0c;transition:opacity .15s,transform .18s}
 html[bj-reader]:not([bj-peek]) #bj-head{visibility:hidden!important;opacity:0;pointer-events:none!important;transform:translateY(-110%)}
@@ -175,14 +175,10 @@ html[bj-reader] [data-component=ChatView] [class*=portraitSide]:has(>button[clas
 html[bj-reader] [data-component=ChatView] [class*=panelOuterMobile] > [class*=panel]{box-sizing:border-box!important;padding-top:calc(var(--b5-top) + 56px)!important;overflow-y:auto!important}
 html[bj-reader] [class*=panelOuterMobile] button[class*=closeBtn]{top:calc(var(--b5-top) + 8px)!important;width:40px!important;height:40px!important}
 html[bj-reader] [class*=panelOuterMobile] [class*=frame] img[class*=avatarImg]{object-fit:contain!important;object-position:center!important;transform:none!important}
-#bj5-edge,.bj5-pair{display:none!important}
-html[bj-reader] #bj5-edge:not([hidden]){appearance:none;position:fixed;display:grid!important;place-items:center;inset:45% 0 auto auto;transform:translateY(-50%);height:56px;width:42px;margin:0;padding:0 0 0 5px;border:none;cursor:pointer;z-index:45;touch-action:manipulation;color:var(--b5-hot);background:none}
-html[bj-reader] #bj5-edge:before{content:"";position:absolute;inset:4px -1px 4px 8px;background:var(--b5-bg);border:1px solid var(--b5-line);border-radius:16px 0 0 16px;box-shadow:0 3px 14px #1b2c520c}
-html[bj-reader] #bj5-edge svg{position:relative;left:2px;width:19px;height:19px;stroke-width:2}
-html[bj-reader] #bj5-edge:active:before,html[bj-reader] .bj5-pair button:active{background:var(--bj-tint)!important}
+.bj5-pair,.bj51-model{display:none!important}
 html[bj-reader] #bj-tray .bj-tray-items button{border-radius:15px}
 html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--bj-tint);color:var(--bj-hot);font-weight:650}
-@media (max-height:580px){html[bj-reader]{--b5-h:76px}html[bj-reader] #bj5-edge:not([hidden]){top:32%}}
+@media (max-height:580px){html[bj-reader]{--b5-h:76px}}
 @media (max-height:320px){html[bj-reader]{--b5-h:52px}}
 @media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
@@ -193,22 +189,31 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]) > :not([data-spindle-mount]),
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] [data-composer-action=persona] [class*=badge],
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left])>button[class*=attachBtn]{display:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair{position:relative!important;display:flex!important;align-items:center;justify-content:space-between;box-sizing:border-box;gap:7px;width:100%!important;padding:0 3px 5px!important;order:-1;pointer-events:auto}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button{display:flex!important;justify-content:center!important;align-items:center!important;gap:6px;cursor:pointer;box-sizing:border-box!important;min-width:0!important;max-width:56%;height:38px!important;min-height:38px!important;width:auto!important;padding:0 12px!important;margin:0!important;border-radius:20px!important;border:1px solid var(--b5-line)!important;background:var(--b5-bg)!important;color:var(--b5-ink)!important;box-shadow:0 1px 5px #1b2c5206!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.02em;touch-action:manipulation}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button:first-child{max-width:46%}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button:last-child{margin-left:auto!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair svg{width:17px!important;height:17px!important;flex:none;color:var(--b5-hot)}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button:after{content:""!important;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;flex:none;opacity:.68;transform:translateY(-1.5px) rotate(45deg);margin:0 1px 0 2px}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button[disabled]{opacity:.64}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){display:flex!important;flex-flow:row nowrap!important;align-items:flex-end!important;box-sizing:border-box!important;gap:8px!important;width:100%!important;min-width:0!important;padding:12px 10px 11px 15px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
+/* One writing surface, two utilities above and a right-aligned send row below. */
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){display:grid!important;grid-template-columns:86px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:auto auto 44px!important;align-items:center!important;box-sizing:border-box!important;gap:2px 0!important;width:100%!important;min-width:0!important;padding:4px 10px 9px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]):focus-within{border-color:var(--by4-ring,var(--b5-hot))!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > div:has(>textarea[name=chat-message]){flex:1 1 0%!important;min-width:0!important;align-self:stretch!important;order:1!important;height:auto!important;max-height:none!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair{display:flex!important;align-items:center!important;gap:2px!important;grid-area:1 / 1 / 2 / 2!important;justify-self:start!important;margin:0 0 0 -4px!important;padding:0!important;height:42px!important;pointer-events:auto}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;cursor:pointer!important;border:none!important;box-shadow:none!important;background:none!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:13px!important;touch-action:manipulation;color:var(--b5-quiet)!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.01em}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button{width:42px!important;height:42px!important;flex:0 0 42px!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button svg{width:20px!important;height:20px!important;stroke-width:1.85!important;pointer-events:none}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button[hidden]{visibility:hidden!important;pointer-events:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:disabled,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:disabled{opacity:.55!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:is(:active,[aria-expanded=true]),html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:is(:active,[aria-expanded=true]){background:var(--bj-tint)!important;color:var(--b5-hot)!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:focus-visible,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:focus-visible{outline:2px solid var(--b5-hot)!important;outline-offset:-2px!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [data-spindle-mount=chat_input_tools_left]{grid-area:1 / 2 / 2 / 3!important;max-width:100%!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [data-spindle-mount=chat_input_tools_right]{grid-area:1 / 3 / 2 / 5!important;max-width:100%!important;justify-self:end}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > div:has(>textarea[name=chat-message]){grid-area:2 / 1 / 3 / -1!important;min-width:0!important;align-self:stretch!important;width:auto!important;height:auto!important;max-height:none!important;margin:0 5px 0 6px!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:max(var(--b5-h),min(32dvh,232px))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(16px,calc(16.5px * var(--lumiverse-font-scale,1)),22px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) textarea[name=chat-message]{overflow-y:auto!important;resize:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell]{order:3!important;align-self:flex-end!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:0!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button:first-child{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [data-spindle-mount=chat_input_tools_right]{order:5}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model{grid-area:3 / 1 / 4 / 4!important;justify-self:end!important;max-width:100%!important;width:max-content!important;height:44px!important;min-height:44px!important;padding:0 12px!important;color:var(--b5-ink)!important;font-size:clamp(14px,calc(14px * var(--lumiverse-font-scale,1)),18px)!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model>span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:after,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:after{content:none!important;display:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell]{grid-area:3 / 4 / 4 / 5!important;justify-self:end!important;align-self:center!important;width:44px!important;height:44px!important;min-width:0!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
+/* The native hold, queue, spinner and stop graphics stay in place. */
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])) > svg{display:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])):before{content:"";display:block!important;width:25px;height:25px;pointer-events:none;background:currentColor;transform:rotate(-11deg);-webkit-mask:var(--bj51-paw) center/contain no-repeat;mask:var(--bj51-paw) center/contain no-repeat}
+@media(max-height:440px){html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){padding-top:1px!important;padding-bottom:4px!important;row-gap:0!important}html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair{height:38px!important}}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:absolute!important;inset:auto 0 calc(100% + 6px)!important;width:100%!important;max-height:55dvh!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;background:var(--b5-bg)!important;border-radius:21px!important;color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;z-index:50!important;box-shadow:0 16px 64px #0c12372b!important;pointer-events:auto!important;font-family:var(--b5-font)!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float][popover]{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,450px)!important;max-width:calc(100vw - 22px)!important;max-height:min(74dvh,570px)!important;height:fit-content!important}
 html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float]::backdrop{background:#101a364c}
@@ -290,13 +295,16 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
   function leave(){
     request++
     closePanels()
-    if(hash())changeHash('',true)
+    // Retain the originating hash underneath the destination route.
     active=''
     page.hidden=true
     page.replaceChildren()
     attr('bj-cover',false)
   }
   async function route(id,params){
+    if(releaseLayer(()=>route(id,params)))return
+    const dest=id==='/chat/:chatId'?'/chat/'+encodeURIComponent(params.chatId):id
+    if(dest===location.pathname&&!hash()){closePanels();schedule();return}
     leave()
     try{
       if(!host?.invoke)throw Error('no host router')
@@ -326,13 +334,15 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     schedule()
   }
   function settings(){
+    if(releaseLayer(settings))return
     request++
     closePanels()
-    changeHash('settings',!!hash())
+    changeHash('settings')
     show('settings')
   }
   const validId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(id)
   async function latest(){
+    if(releaseLayer(latest))return
     const ticket=++request
     if(hash()==='room'){show('room');return}
     let id
@@ -340,7 +350,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     if(!alive||ticket!==request)return
     if(validId(id)){route('/chat/:chatId',{chatId:id});return}
     closePanels()
-    changeHash('room',!!hash())
+    changeHash('room')
     show('room')
   }
   async function renderRooms(body){
@@ -530,15 +540,13 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     attr('bj-peek',true)
     peekTimer=window.setTimeout(peekOff,3400)
   }
-  const edge=button('',showTools,'bj5-edge')
-  edge.id='bj5-edge'
+  const edge=button('',showTools,'bj51-tools')
   edge.title='대화 도구'
   edge.hidden=true
   edge.setAttribute('aria-label','대화 도구')
   edge.setAttribute('aria-haspopup','dialog')
   paths.drawer='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
   edge.append(icon('drawer'))
-  doc.body.append(edge)
   function showTools(){
     if(!canRead())return
     peekOff()
@@ -565,12 +573,16 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
   // Keep pickers bound to React and float the host slot. No cloned fields or hidden API requests.
   const pair=node('div','bj5-pair')
   function chip(ico,handler){
-    const b=button('',handler)
-    const t=node('span')
+    const b=button('',handler,ico==='connections'?'bj51-model':'bj51-persona')
     b.setAttribute('aria-haspopup','dialog')
-    b.append(icon(ico),t)
-    pair.append(b)
-    return {b,t}
+    if(ico==='connections'){
+      const t=node('span')
+      b.append(t)
+      return {b,t}
+    }
+    b.append(icon(ico))
+    pair.append(b,edge)
+    return {b}
   }
   const person=chip('personas',()=>{
     const current=getButton('addons')
@@ -674,8 +686,10 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     if(actions)watchReader.observe(actions,{subtree:true,attributes:true,attributeFilter:['class','title','disabled']})
     if(tab)watchReader.observe(tab,{attributes:true,attributeFilter:['aria-expanded']})
   }
+  function unmountChips(){pair.remove();model.b.remove()}
   function refreshChips(area){
-    if(!area){pair.remove();return}
+    const row=area&&q(':scope > div:has(> [data-spindle-mount=chat_input_tools_left])',area)
+    if(!row){unmountChips();return}
     const m=getButton('connections'),p=getButton('persona'),extras=getButton('addons')
     const raw=activeModel(),id=stateId()
     if(pendingName&&Date.now()-pendingName.time>3000)pendingName=null
@@ -687,21 +701,22 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     if(!extras&&!p?.matches('[class*=actionBtnHasSelection]')&&!id)selectedName=''
     const name=selectedName||(extras||p?.matches('[class*=actionBtnHasSelection]')?'내 페르소나':'페르소나 선택')
     const modelName=modelTitle(raw,m?.title||'')
-    setText(person.t,name)
+    person.b.title='페르소나 설정 · '+name
     setText(model.t,modelName)
     person.b.disabled=!liveBtn(extras)&&!liveBtn(p)&&!personaEntry()
     model.b.disabled=!liveBtn(m)&&!entries().some(x=>x.id==='connections')
     model.b.title=raw||m?.title||'모델 전환'
     model.b.setAttribute('aria-label','창작 모델 변경 · '+modelName)
     person.b.setAttribute('aria-label','페르소나 설정 · '+name)
-    if(pair.parentNode!==area)area.prepend(pair)
+    if(pair.parentNode!==row)row.prepend(pair)
+    if(model.b.parentNode!==row)row.insertBefore(model.b,q(':scope > [class*=sendBtnShell]',row))
   }
   function syncReader(m){
     const view=isChat()&&q('[data-component=ChatView]')
     const room=!m&&view&&typeof dialogNode.showModal==='function'?location.pathname:''
     if(room!==roomKey){
       clearTimeout(editorTimer)
-      peekOff();endFloat();pair.remove()
+      peekOff();endFloat();unmountChips()
       gesture=null;pendingName=null;selectedName=selectedId=''
       roomKey=room
     }
@@ -716,7 +731,11 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     updateFloat(slot)
     const obscured=!!(isOpen()||q(dlgSel)||q('[bj-preferences]')||tab?.getAttribute('aria-expanded')==='true'||dialogNode.open||popup||q('dialog[open]:not(#bj-tray),[role=dialog][aria-modal=true]'))
     if(obscured)peekOff()
-    edge.hidden=obscured
+    // Leave the layout stable when a sheet opens, including on small screens.
+    edge.hidden=false
+    edge.setAttribute('aria-expanded',String(dialogNode.open))
+    model.b.setAttribute('aria-expanded',String(popupId==='connections'))
+    person.b.setAttribute('aria-expanded',String(popupId==='addons'||popupId==='persona'))
   }
 
   // Ignore text selection, long press, controls, ordinary scrolling and multi-touch.
@@ -753,7 +772,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
       }
       return
     }
-    if(pair.contains(e.target))return
+    if(pair.contains(e.target)||model.b.contains(e.target))return
     const overlay=popup.hasAttribute('bj5-top-layer')
     if(overlay){e.stopPropagation();e.preventDefault()}
     closePopup()
@@ -781,9 +800,179 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     watchReader.disconnect()
     for(const off of unsubs)try{off()}catch{}
     for(const [name,fn] of listeners)doc.removeEventListener(name,fn,true)
-    clearTimeout(editorTimer);peekOff();endFloat();pair.remove();edge.remove()
+    clearTimeout(editorTimer);peekOff();endFloat();unmountChips();edge.remove()
     attr('bj-reader',false)
   }
+  // Only keep an extra history entry while an in-page surface is open.
+  // Native route changes stay native. A modal's Back must never become a Home click.
+  const bk='__bj51Layer'
+  const pageUrl=()=>location.pathname+(location.search||'')+(location.hash||'')
+  const memories=new Map()
+  const landingSel='[data-component=LandingPage] button:is([class*=cardBtn],[class*=listBtn]):has(h3:is([class*=cardName],[class*=listName])),[data-component=LandingPage] button[class*=historySearchBtn]'
+  let layerMark=null,releasing=false,afterRelease=null,releaseTimer=0,settleTimer=0,settling=false
+  let lastOrigin=null,restoring=null,retryTimer=0,keepPickerUntil=0,seq=0
+  function getOrigin(b){
+    const search=b.matches('[class*=historySearchBtn]')
+    const title=search?'':q('h3:is([class*=cardName],[class*=listName])',b)?.textContent.trim()
+    if(!search&&!title)return null
+    const image=q('img',b)?.getAttribute('src')||''
+    return {search,title,image:image.startsWith('data:')?'':image.split('?')[0]}
+  }
+  function rememberClick(e){
+    if(!alive||location.pathname!=='/'||hash()||!e.target?.closest)return
+    const opener=e.target.closest(landingSel)
+    if(opener){lastOrigin=getOrigin(opener);return}
+    const dlg=q(dlgSel)
+    if(!dlg||!dlg.contains(e.target))return
+    if(e.target.closest('button[class*=openChatBtn],button[class*=newChat],button[class*=freshChat],[class*=chatResult],[class*=resultRow]')){
+      // The landing page unmounts its modal before the outgoing transition finishes.
+      keepPickerUntil=Date.now()+1100
+      clearTimeout(retryTimer)
+      retryTimer=window.setTimeout(schedule,1120)
+    }
+  }
+  function tryRestore(){
+    if(!restoring)return false
+    const saved=restoring
+    if(pageUrl()!==saved.url||Date.now()>saved.expires||q(dlgSel)){
+      restoring=null
+      return false
+    }
+    if(!saved.clicked){
+      const buttons=all(landingSel).filter(b=>{
+        const row=getOrigin(b)
+        return row&&row.search===saved.origin.search&&row.title===saved.origin.title
+      })
+      // No blind clicks on unknown elements or ambiguous same-name cards.
+      const match=buttons.length===1?buttons:buttons.filter(b=>saved.origin.image&&getOrigin(b)?.image===saved.origin.image)
+      if(match.length===1){
+        saved.clicked=true
+        lastOrigin=saved.origin
+        match[0].click()
+      }
+    }
+    clearTimeout(retryTimer)
+    retryTimer=window.setTimeout(schedule,100)
+    return true
+  }
+  function backSurface(){
+    if(dialogNode.open)return {kind:'tray',close:closeSheet}
+    const dlg=q(dlgSel)
+    const modal=q('[bj-preferences]')
+    const nativeClose=el=>all('button',el).find(b=>/^(닫기|Close|닫기 버튼|Close dialog)$/i.test(b.getAttribute('aria-label')||b.title||'')||b.matches('[class*=closeBtnPos]'))
+    const other=all('body > div > [role=dialog],body > div > div[aria-modal=true]').reverse().find(el=>el!==dlg&&!modal?.contains(el)&&!el.hidden&&el.getClientRects().length&&nativeClose(el))
+    if(other)return {kind:'modal',close:()=>nativeClose(other)?.click()}
+    if(modal)return {kind:'preferences',close:()=>{prefs=false;const x=nativeClose(modal);if(x)x.click();else modal.click()}}
+    if(dlg)return {kind:'picker',close:()=>{const x=nativeClose(dlg);if(x)x.click();else dlg.parentElement?.click()}}
+    if(isOpen())return {kind:'drawer',close:()=>{opening=false;dismissDrawer()}}
+    if(hash())return null
+    if(popup)return {kind:'popup',close:closePopup}
+    if(!roomKey)return null
+    const portrait=q(portraitSel+'[aria-expanded=true]')
+    if(portrait)return {kind:'portrait',close:()=>portrait.click()}
+    const menu=q('[data-composer-popover][class*=popoverSlotOpen]')
+    if(menu){
+      const selected=controls().find(b=>b.matches('[class*=actionBtnActive]')&&['guides','tools','extras','altFields','lorebook','quickReplies','persona','connections','addons'].includes(actionName(b)))
+      if(selected)return {kind:'menu',close:()=>selected.click()}
+    }
+    if(q('[data-lumiverse-surface=chat-column-inner][data-select-mode=true]')){
+      const toggle=q(topTools+' > button[class*=toolbarBtnActive]:has([class*=list-checks])')||getButton('selectMessages')
+      if(toggle)return {kind:'select',close:()=>toggle.click()}
+    }
+    return null
+  }
+  function dropMarker(){
+    const state=history.state
+    if(!state?.[bk])return
+    const plain={...state}
+    delete plain[bk]
+    try{history.replaceState(plain,'',pageUrl())}catch{}
+  }
+  function releaseLayer(next){
+    if(releasing){if(next)afterRelease=next;return true}
+    if(!layerMark||history.state?.[bk]!==layerMark.id||pageUrl()!==layerMark.url)return false
+    releasing=true
+    afterRelease=next||null
+    clearTimeout(releaseTimer)
+    releaseTimer=window.setTimeout(()=>{
+      if(!alive||!releasing)return
+      const go=afterRelease
+      releasing=false;afterRelease=null
+      if(layerMark&&history.state?.[bk]===layerMark.id)dropMarker()
+      layerMark=null
+      if(go)go()
+      schedule()
+    },700)
+    try{history.back()}catch{clearTimeout(releaseTimer);releasing=false;afterRelease=null;dropMarker();layerMark=null;return false}
+    return true
+  }
+  function syncBack(){
+    if(!alive||typeof history==='undefined'||releasing||settling)return
+    const url=pageUrl()
+    if(layerMark&&(layerMark.url!==url||history.state?.[bk]!==layerMark.id)){
+      layerMark=null;keepPickerUntil=0;restoring=null
+    }
+    if(tryRestore())return
+    const surface=backSurface()
+    if(layerMark){
+      if(!surface){
+        if(layerMark.kind==='picker'&&keepPickerUntil>Date.now())return
+        releaseLayer()
+      }else{
+        layerMark.kind=surface.kind
+        if(surface.kind==='picker'&&lastOrigin)memories.set(layerMark.id,lastOrigin)
+      }
+      return
+    }
+    if(!surface)return
+    const state=history.state||{}
+    const idx=Number.isInteger(state.idx)?state.idx:0
+    const id=String(Date.now())+'-'+(++seq)
+    try{
+      history.pushState({...state,idx:idx+1,[bk]:id},'',url)
+      layerMark={id,url,idx,kind:surface.kind}
+      if(surface.kind==='picker'&&lastOrigin)memories.set(id,lastOrigin)
+      if(memories.size>32)memories.delete(memories.keys().next().value)
+    }catch{}
+  }
+  function historyChanged(){
+    if(!alive)return
+    const former=layerMark,fromClick=releasing,go=afterRelease,url=pageUrl()
+    const state=history.state||{},marker=state[bk]
+    clearTimeout(releaseTimer);clearTimeout(settleTimer);clearTimeout(retryTimer)
+    releasing=false;settling=false;afterRelease=null;keepPickerUntil=0;restoring=null
+    layerMark=null
+    if(former&&former.url===url&&marker!==former.id&&(!Number.isInteger(state.idx)||state.idx===former.idx)){
+      if(!fromClick){
+        // The system gesture has already consumed this entry. Close exactly one layer.
+        const surface=backSurface()
+        settling=true
+        if(surface)surface.close()
+        settleTimer=window.setTimeout(()=>{settling=false;schedule()},230)
+      }
+      if(go&&fromClick)go()
+      schedule()
+      return
+    }
+    if(marker){
+      layerMark={id:marker,url,idx:(state.idx||1)-1,kind:'picker'}
+      const origin=memories.get(marker)
+      if(origin&&location.pathname==='/'&&!hash()){
+        restoring={url,origin,clicked:false,expires:Date.now()+3200}
+      }else if(!backSurface()){
+        // Skip expired popup entries on a later Back without reopening an editor.
+        releaseLayer()
+      }
+    }
+    request++;schedule()
+  }
+  function clearBack(){
+    for(const timer of [releaseTimer,settleTimer,retryTimer])clearTimeout(timer)
+    doc.removeEventListener('click',rememberClick,true)
+    if(typeof history!=='undefined'&&layerMark&&history.state?.[bk]===layerMark.id)dropMarker()
+    memories.clear()
+  }
+  doc.addEventListener('click',rememberClick,true)
   function syncPreferences(){
     const side=q('[data-liquid-glass-surface] nav:has(>button[class*=navBtn])')
     if(!side)return
@@ -904,6 +1093,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
     attr('bj-cover',!!m)
     watchWrapper()
     adapt(m)
+    syncBack()
     const dock=!!m||!isChat()||!!dialog||open||prefs&&!!q('[bj-preferences]')
     bar.hidden=!dock
     attr('bj-dock',dock)
@@ -927,11 +1117,14 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
   }
   watchWrapper()
   const unwatch=ctx.ui?.events?.onDrawerChange?.(schedule)
-  const onHistory=()=>{request++;schedule()}
+  const onHistory=historyChanged
   function onKey(e){
     if(dialogNode.open)return
     if(e.key!=='Escape'||e.defaultPrevented||!hash()||detail||q('body > div > div[data-liquid-glass-surface]'))return
-    leave();schedule()
+    const surface=backSurface()
+    if(surface){surface.close();schedule();return}
+    if(history.state?.idx>0)history.back()
+    else{changeHash('',true);leave();schedule()}
   }
   window.addEventListener('popstate',onHistory)
   window.addEventListener('hashchange',schedule)
@@ -940,6 +1133,7 @@ html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputA
   refresh()
   return ()=>{
     alive=false
+    clearBack()
     disposeReader()
     if(frame)cancelAnimationFrame(frame)
     unwatch?.()
