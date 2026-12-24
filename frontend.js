@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 4.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -153,20 +153,6 @@ html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle)>div:has(>
 html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle)>:is(div:has(>button[aria-haspopup=menu]),button:not(.bj-view-toggle)){order:3}
 html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expanded=false])>:is(div:has(>button[aria-haspopup=menu]),button:not(.bj-view-toggle)){display:none!important}
 html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expanded=true])::after{content:"";flex:0 0 100%;height:0;order:2}
-html[bj-active] [data-spindle-mount=chat_top_dock] [class*=nativeDockActions]:has(>.bj-jump)>button:not(.bj-jump){display:none!important}
-html[bj-active] [data-spindle-mount=chat_top_dock] .bj-jump{min-height:36px;color:var(--bj-mid);background:none;font-size:14px}
-html[bj-active] [data-spindle-mount=chat_top_dock] .bj-jump::after{content:"⌄";font-size:14px}
-html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action]:not([data-composer-action=persona],[data-composer-action=connections]),html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-pinned]{display:none!important}
-html[bj-active] [data-component=InputArea] .bj-tools{order:1;white-space:nowrap;min-height:40px}
-html[bj-active] [data-component=InputArea] .bj-tools svg{width:16px;height:16px;stroke-width:3.5}
-html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=connections]>button{order:2;margin-left:auto}
-html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=persona]>button{width:40px;padding:0}
-html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=persona]>button::after{content:none}
-@media(max-width:375px){
- html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=connections]>button::after{content:none}
- html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=connections]>button{margin-left:0}
- html[bj-active] [data-component=InputArea] .bj-tools{padding:0 8px}
-}
 @media(max-width:700px){
  html[bj-active] [data-liquid-glass-surface] nav:has(>.bj-categories){display:flex!important;flex-direction:row!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;min-height:52px!important;height:auto!important;box-sizing:border-box!important;padding:6px 15px!important;border:none;background:var(--bj-paper)}
  html[bj-active] [data-liquid-glass-surface] nav:has(>.bj-categories)>button:not(.bj-categories){display:none!important}
@@ -175,6 +161,64 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
 }
 @media(min-width:701px){html[bj-active] .bj-categories{display:none}}
 @media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
+
+/* 5.0 – room only. No changes to the user's stored theme. */
+html[bj-reader]{--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:112px}
+html[bj-reader][bj-mobile] [data-app-root]{padding-top:var(--b5-top)!important}
+html[bj-reader] #bj-head{top:var(--b5-top);background:var(--b5-bg);box-shadow:0 5px 22px #10172e0c;transition:opacity .15s,transform .18s}
+html[bj-reader]:not([bj-peek]) #bj-head{visibility:hidden!important;opacity:0;pointer-events:none!important;transform:translateY(-110%)}
+html[bj-reader]:not([bj-peek]) [data-part=drag-region] #bj-logo{visibility:hidden!important}
+html[bj-reader] [data-spindle-mount=chat_top_dock]>[class*=nativeDockActions],
+html[bj-reader] [data-spindle-mount=chat_top_dock]:has(>[class*=nativeDockActions]):not(:has(>:not([class*=nativeDockActions]):not(:empty))){display:none!important}
+html[bj-reader] [data-component=ChatView] button[class*=portraitTab]{display:none!important}
+html[bj-reader] [data-component=ChatView] [class*=portraitSide]:has(>button[class*=portraitTab][aria-expanded=false]){width:0!important;min-width:0!important;flex-basis:0!important;pointer-events:none!important}
+html[bj-reader] [data-component=ChatView] [class*=panelOuterMobile] > [class*=panel]{box-sizing:border-box!important;padding-top:calc(var(--b5-top) + 56px)!important;overflow-y:auto!important}
+html[bj-reader] [class*=panelOuterMobile] button[class*=closeBtn]{top:calc(var(--b5-top) + 8px)!important;width:40px!important;height:40px!important}
+html[bj-reader] [class*=panelOuterMobile] [class*=frame] img[class*=avatarImg]{object-fit:contain!important;object-position:center!important;transform:none!important}
+#bj5-edge,.bj5-pair{display:none!important}
+html[bj-reader] #bj5-edge:not([hidden]){appearance:none;position:fixed;display:grid!important;place-items:center;inset:45% 0 auto auto;transform:translateY(-50%);height:56px;width:42px;margin:0;padding:0 0 0 5px;border:none;cursor:pointer;z-index:45;touch-action:manipulation;color:var(--b5-hot);background:none}
+html[bj-reader] #bj5-edge:before{content:"";position:absolute;inset:4px -1px 4px 8px;background:var(--b5-bg);border:1px solid var(--b5-line);border-radius:16px 0 0 16px;box-shadow:0 3px 14px #1b2c520c}
+html[bj-reader] #bj5-edge svg{position:relative;left:2px;width:19px;height:19px;stroke-width:2}
+html[bj-reader] #bj5-edge:active:before,html[bj-reader] .bj5-pair button:active{background:var(--bj-tint)!important}
+html[bj-reader] #bj-tray .bj-tray-items button{border-radius:15px}
+html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--bj-tint);color:var(--bj-hot);font-weight:650}
+@media (max-height:580px){html[bj-reader]{--b5-h:76px}html[bj-reader] #bj5-edge:not([hidden]){top:32%}}
+@media (max-height:320px){html[bj-reader]{--b5-h:52px}}
+@media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]:after{display:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > :not([data-spindle-mount]){flex:0 0 auto!important;min-width:0!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]){order:0!important;min-height:0!important;padding:0!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]:empty),
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]) > :not([data-spindle-mount]),
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] [data-composer-action=persona] [class*=badge],
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left])>button[class*=attachBtn]{display:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair{position:relative!important;display:flex!important;align-items:center;justify-content:space-between;box-sizing:border-box;gap:7px;width:100%!important;padding:0 3px 5px!important;order:-1;pointer-events:auto}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button{display:flex!important;justify-content:center!important;align-items:center!important;gap:6px;cursor:pointer;box-sizing:border-box!important;min-width:0!important;max-width:56%;height:38px!important;min-height:38px!important;width:auto!important;padding:0 12px!important;margin:0!important;border-radius:20px!important;border:1px solid var(--b5-line)!important;background:var(--b5-bg)!important;color:var(--b5-ink)!important;box-shadow:0 1px 5px #1b2c5206!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.02em;touch-action:manipulation}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button:first-child{max-width:46%}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button:last-child{margin-left:auto!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair svg{width:17px!important;height:17px!important;flex:none;color:var(--b5-hot)}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button:after{content:""!important;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;flex:none;opacity:.68;transform:translateY(-1.5px) rotate(45deg);margin:0 1px 0 2px}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > .bj5-pair button[disabled]{opacity:.64}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){display:flex!important;flex-flow:row nowrap!important;align-items:flex-end!important;box-sizing:border-box!important;gap:8px!important;width:100%!important;min-width:0!important;padding:12px 10px 11px 15px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]):focus-within{border-color:var(--by4-ring,var(--b5-hot))!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > div:has(>textarea[name=chat-message]){flex:1 1 0%!important;min-width:0!important;align-self:stretch!important;order:1!important;height:auto!important;max-height:none!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:max(var(--b5-h),min(32dvh,232px))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(16px,calc(16.5px * var(--lumiverse-font-scale,1)),22px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) textarea[name=chat-message]{overflow-y:auto!important;resize:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell]{order:3!important;align-self:flex-end!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:0!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button:first-child{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [data-spindle-mount=chat_input_tools_right]{order:5}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:absolute!important;inset:auto 0 calc(100% + 6px)!important;width:100%!important;max-height:55dvh!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;background:var(--b5-bg)!important;border-radius:21px!important;color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;z-index:50!important;box-shadow:0 16px 64px #0c12372b!important;pointer-events:auto!important;font-family:var(--b5-font)!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float][popover]{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,450px)!important;max-width:calc(100vw - 22px)!important;max-height:min(74dvh,570px)!important;height:fit-content!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float]::backdrop{background:#101a364c}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > .bj5-cap{display:flex!important;align-items:center;gap:6px;padding:9px 10px 9px 17px;flex:none;border-bottom:1px solid var(--b5-line)}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > .bj5-cap strong{flex:1;font-size:16px;color:var(--b5-ink)}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] .bj5-cap button{cursor:pointer;padding:0 9px!important;width:auto!important;height:38px!important;min-width:0!important;border-radius:12px!important;border:none!important;background:var(--bj-tint)!important;color:var(--bj-hot)!important;font:600 14px/1.4 var(--b5-font)!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] .bj5-cap [hidden]{display:none!important}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;flex:1 1 auto}
+html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]>div{box-sizing:border-box!important;border:0!important;box-shadow:none!important;max-height:none!important;background:transparent!important;padding:12px!important;overflow:visible!important}
+
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -423,6 +467,7 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
   const closeSheet=()=>{if(dialogNode.open)dialogNode.close()}
   dialogNode.addEventListener('click',e=>{if(e.target===dialogNode)closeSheet()})
   dialogNode.addEventListener('cancel',e=>e.stopPropagation())
+  dialogNode.addEventListener('close',schedule)
   doc.body.append(dialogNode)
   function pick(title,list){
     if(!list.length||dialogNode.open)return
@@ -443,6 +488,7 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
     }
     sheet.append(grid);dialogNode.replaceChildren(sheet)
     dialogNode.showModal()
+    schedule()
   }
   const added=new Set()
   function mount(parent,cls,name,fn,first=false){
@@ -450,27 +496,293 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
     if(!el){el=button(name,fn,cls);el.dataset.bjAdded='';added.add(el);if(first)parent.prepend(el);else parent.append(el)}
     return el
   }
+  // Reader chrome. Use the live app controls instead of duplicating chat state.
   const chatTools='[data-component=InputArea] > div:has(> [data-spindle-mount=chat_actions])'
   const topTools='[data-spindle-mount=chat_top_dock] > [class*=nativeDockActions]'
-  function syncActions(){
-    if(typeof dialogNode.showModal!=='function')return
-    const bar=q(chatTools)
-    if(bar){
-      const get=()=>all(':scope > [data-composer-action] > button,:scope > button[data-composer-pinned]',bar)
-        .map(b=>[b,labels[b.dataset.composerPinned||b.parentElement.dataset.composerAction]||nativeLabel(b)||b.parentElement.dataset.composerAction||'기타 도구'])
-      if(get().length>0){
-        const toggle=mount(bar,'bj-tools','',()=>pick('대화 도구',get()),true)
-        if(!toggle.firstChild){toggle.append(icon('more'),node('span','','도구'));toggle.setAttribute('aria-haspopup','dialog')}
-      }else q('.bj-tools',bar)?.remove()
-    }
+  const portraitSel='[data-component=ChatView] button[class*=portraitTab]'
+  const composerSel='[data-component=InputArea]'
+  const actionName=b=>b?.dataset.composerPinned||b?.parentElement?.dataset.composerAction||''
+  const controls=()=>{const b=q(chatTools);return b?all(':scope > [data-composer-action] > button,:scope > button[data-composer-pinned]',b):[]}
+  const getButton=id=>controls().find(b=>actionName(b)===id)
+  const liveBtn=b=>b&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'
+  const setText=(el,t)=>{if(el.textContent!==t)el.textContent=t}
+  const safeRead=k=>{try{return ctx.state?.get?.(k)}catch{return null}}
+  const activeModel=()=>{
+    let name=safeRead('connections.active')?.model
+    if(!name){try{name=ctx.connections?.getActive?.()?.model}catch{}}
+    return typeof name==='string'?name.trim():''
+  }
+  function modelTitle(raw,backup=''){
+    const name=(raw||backup||'').trim().replace(/^(?:연결\s*전환|연결\s*변경|연결\s*선택|현재\s*연결|switch connection|active connection)(?:\s*[:：-]?\s*)/i,'').replace(/^\((.*)\)$/,'$1').trim()
+    if(!name||/^(?:연결|선택|전환|connection|none|없음)$/i.test(name))return '모델 선택'
+    if(/(?:^|[\s/:_.-])carbon(?:$|[\s/:_.()-])|카본/i.test(name))return 'Carbon'
+    const short=name.split('/').pop().replace(/:(?:free|flex|nitro|floor|exacto|tee|batch|online|extended)$/i,'').replace(/-(?:20\d{6}|20\d\d-\d\d-\d\d|\d{4})$/,'')
+    if(/^deepseek[-\s]/i.test(short))return short.split(/[\s-]+/).map((x,i)=>i?x[0]?.toUpperCase()+x.slice(1):'DeepSeek').join(' ')
+    return short.replace(/[-_]/g,' ').replace(/\b(?:flash|pro|mini|sonnet|opus|gemini|claude|haiku|lite)\b/gi,x=>x[0].toUpperCase()+x.slice(1)).replace(/\bgpt\b/ig,'GPT').trim()||'모델 선택'
+  }
+  let roomKey='',gesture=null,peekTimer=0,watchNode=null,watchBar=null,watchTab=null
+  let popup=null,popupId='',editorTimer=0,selectedName='',selectedId='',pendingName=null
+  const peekOff=()=>{clearTimeout(peekTimer);attr('bj-peek',false)}
+  const canRead=()=>alive&&!!roomKey&&location.pathname===roomKey&&!hash()&&!isOpen()&&!dialogNode.open&&!popup&&!q(dlgSel)&&!q(portraitSel+'[aria-expanded=true]')
+  function peek(){
+    if(!canRead())return
+    peekOff()
+    attr('bj-peek',true)
+    peekTimer=window.setTimeout(peekOff,3400)
+  }
+  const edge=button('',showTools,'bj5-edge')
+  edge.id='bj5-edge'
+  edge.title='대화 도구'
+  edge.hidden=true
+  edge.setAttribute('aria-label','대화 도구')
+  edge.setAttribute('aria-haspopup','dialog')
+  paths.drawer='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
+  edge.append(icon('drawer'))
+  doc.body.append(edge)
+  function showTools(){
+    if(!canRead())return
+    peekOff()
+    const list=[],seen=new Set()
+    const add=(b,t)=>{if(!b||!t||seen.has(t))return;seen.add(t);list.push([b,t])}
+    const sel=q('[data-lumiverse-surface=chat-column-inner][data-select-mode=true]')
     const top=q(topTools)
-    if(top){
-      const get=()=>all(':scope > button:not([data-bj-added])',top).map(b=>[b,nativeLabel(b)]).filter(x=>x[1])
-      const existing=q('.bj-jump',top)
-      if(get().length>=2&&get().length===all(':scope > button:not([data-bj-added])',top).length){
-        mount(top,'bj-jump','대화 탐색',()=>pick('대화 탐색',get()))
-      }else existing?.remove()
+    const nativeTop=top?all(':scope > button',top):[]
+    const select=nativeTop.find(b=>q('svg.lucide-list-checks,[class*="list-checks"]',b)||/메시지\s*선택|선택 모드 종료|select messages|exit selection/i.test(nativeLabel(b)))||getButton('selectMessages')
+    add(select,sel?'선택 종료':'메시지 선택')
+    add(q(portraitSel),'캐릭터 보기')
+    for(const b of nativeTop)if(b!==select)add(b,nativeLabel(b)||'대화 탐색')
+    for(const b of controls()){
+      const id=actionName(b)
+      if(['selectMessages','persona','connections','addons','home','customize'].includes(id))continue
+      add(b,labels[id]||nativeLabel(b)||'추가 도구')
     }
+    add(getButton('customize'),'입력창 편집')
+    add(logo,'홈으로')
+    add(chatSettings,'설정')
+    pick('대화 도구',list)
+  }
+
+  // Keep pickers bound to React and float the host slot. No cloned fields or hidden API requests.
+  const pair=node('div','bj5-pair')
+  function chip(ico,handler){
+    const b=button('',handler)
+    const t=node('span')
+    b.setAttribute('aria-haspopup','dialog')
+    b.append(icon(ico),t)
+    pair.append(b)
+    return {b,t}
+  }
+  const person=chip('personas',()=>{
+    const current=getButton('addons')
+    const trigger=liveBtn(current)?current:getButton('persona')
+    if(liveBtn(trigger))trigger.click()
+    else openPersonas()
+    schedule()
+  })
+  const model=chip('connections',()=>{
+    const trigger=getButton('connections')
+    if(liveBtn(trigger))trigger.click()
+    else entries().find(x=>x.id==='connections')?.b?.click()
+    schedule()
+  })
+  const cap=node('div','bj5-cap'),caption=node('strong')
+  const swap=button('전환',()=>{getButton('persona')?.click();schedule()})
+  const manage=button('편집',openPersonas)
+  const dismiss=button('닫기',closePopup)
+  cap.append(caption,swap,manage,dismiss)
+  const personaEntry=()=>entries().find(x=>x.id==='personas'||x.id==='persona'||/^페르소나$/.test(x.label))
+  const stateId=()=>{const id=safeRead('persona.activeId');return typeof id==='string'?id:''}
+  function openPersonas(){
+    const item=personaEntry()
+    if(!item)return
+    const edit=!!getButton('addons'),fromRoom=roomKey
+    closePopup()
+    item.b.click()
+    schedule()
+    clearTimeout(editorTimer)
+    if(!edit)return
+    let count=0
+    const findActive=()=>{
+      if(!alive||!roomKey||roomKey!==fromRoom||++count>14)return
+      const parent=q('[class*=wrapperOpen] > '+drawer)
+      const row=parent&&q('[role=button][aria-pressed]:is([class*=rowActive],[class*=cardActive]):has([class*=badgeActive])',parent)
+      if(!row){editorTimer=window.setTimeout(findActive,60);return}
+      if(row.querySelector('input[type=checkbox],[role=checkbox],[class*=batch]'))return
+      const name=q('span[class*=name]',row)?.textContent.trim()
+      if(name&&(!selectedName||selectedName===name)){selectedName=name;selectedId=stateId()}
+      if(row.getAttribute('aria-pressed')==='false'&&(!name||!selectedName||name===selectedName))row.click()
+    }
+    editorTimer=window.setTimeout(findActive,60)
+  }
+  function endFloat(){
+    const el=popup
+    if(!el)return
+    popup=null;popupId=''
+    cap.remove()
+    if(el.hasAttribute('bj5-top-layer')){
+      try{el.hidePopover()}catch{}
+      el.removeAttribute('popover')
+      el.removeAttribute('bj5-top-layer')
+    }
+    el.removeAttribute('bj5-float')
+    el.removeAttribute('aria-labelledby')
+    el.removeAttribute('role')
+  }
+  function closePopup(){
+    if(!popup)return
+    const b=getButton(popupId)
+    if(b?.matches('[class*=actionBtnActive]'))b.click()
+    endFloat()
+    schedule()
+  }
+  function updateFloat(slot){
+    const activeButton=slot?.matches('[class*=popoverSlotOpen]')&&controls().find(b=>b.matches('[class*=actionBtnActive]')&&['addons','persona','connections'].includes(actionName(b)))
+    const id=activeButton?actionName(activeButton):''
+    if(popup&&(!id||slot!==popup))endFloat()
+    if(!id)return
+    const change=popupId!==id||popup!==slot
+    if(change)peekOff()
+    popupId=id
+    if(!popup){
+      popup=slot
+      slot.setAttribute('bj5-float','')
+      caption.id='bj5-caption'
+      slot.setAttribute('role','dialog')
+      slot.setAttribute('aria-labelledby',caption.id)
+      slot.prepend(cap)
+      if(typeof slot.showPopover==='function'&&!slot.hasAttribute('popover')){
+        try{slot.setAttribute('popover','manual');slot.showPopover();slot.setAttribute('bj5-top-layer','')}
+        catch{slot.removeAttribute('popover')}
+      }
+    }
+    if(id==='persona'){
+      const activeName=q('button[class*=popRowBtnActive] [class*=personaNameGroup] > span:first-child',slot)?.textContent.trim()
+      if(activeName){selectedName=activeName;selectedId=stateId()}
+    }
+    setText(caption,id==='addons'?(selectedName||'현재 페르소나'):id==='persona'?'페르소나 선택':'모델 전환')
+    swap.hidden=id!=='addons'||!getButton('persona')
+    manage.hidden=id==='connections'||!personaEntry()
+    setText(manage,id==='addons'?'편집':'관리')
+    if(change&&root.hasAttribute('bj-mobile')&&slot.contains(doc.activeElement))doc.activeElement?.blur()
+  }
+  const watchReader=new MutationObserver(schedule)
+  function bindWatch(slot,actions,tab){
+    if(watchNode===slot&&watchBar===actions&&watchTab===tab)return
+    watchReader.disconnect()
+    watchNode=slot;watchBar=actions;watchTab=tab
+    if(slot)watchReader.observe(slot,{attributes:true,attributeFilter:['class']})
+    if(actions)watchReader.observe(actions,{subtree:true,attributes:true,attributeFilter:['class','title','disabled']})
+    if(tab)watchReader.observe(tab,{attributes:true,attributeFilter:['aria-expanded']})
+  }
+  function refreshChips(area){
+    if(!area){pair.remove();return}
+    const m=getButton('connections'),p=getButton('persona'),extras=getButton('addons')
+    const raw=activeModel(),id=stateId()
+    if(pendingName&&Date.now()-pendingName.time>3000)pendingName=null
+    if(id&&id!==selectedId){
+      selectedName=pendingName?.name||''
+      selectedId=id
+      pendingName=null
+    }
+    if(!extras&&!p?.matches('[class*=actionBtnHasSelection]')&&!id)selectedName=''
+    const name=selectedName||(extras||p?.matches('[class*=actionBtnHasSelection]')?'내 페르소나':'페르소나 선택')
+    const modelName=modelTitle(raw,m?.title||'')
+    setText(person.t,name)
+    setText(model.t,modelName)
+    person.b.disabled=!liveBtn(extras)&&!liveBtn(p)&&!personaEntry()
+    model.b.disabled=!liveBtn(m)&&!entries().some(x=>x.id==='connections')
+    model.b.title=raw||m?.title||'모델 전환'
+    model.b.setAttribute('aria-label','창작 모델 변경 · '+modelName)
+    person.b.setAttribute('aria-label','페르소나 설정 · '+name)
+    if(pair.parentNode!==area)area.prepend(pair)
+  }
+  function syncReader(m){
+    const view=isChat()&&q('[data-component=ChatView]')
+    const room=!m&&view&&typeof dialogNode.showModal==='function'?location.pathname:''
+    if(room!==roomKey){
+      clearTimeout(editorTimer)
+      peekOff();endFloat();pair.remove()
+      gesture=null;pendingName=null;selectedName=selectedId=''
+      roomKey=room
+    }
+    attr('bj-reader',!!room)
+    if(!room){bindWatch(null,null,null);if(!edge.hidden)edge.hidden=true;return}
+    const area=q(composerSel,view)||q(composerSel)
+    const slot=area&&q('[data-composer-popover]',area)
+    const actions=area&&q(chatTools)
+    const tab=q(portraitSel)
+    bindWatch(slot,actions,tab)
+    refreshChips(area)
+    updateFloat(slot)
+    const obscured=!!(isOpen()||q(dlgSel)||q('[bj-preferences]')||tab?.getAttribute('aria-expanded')==='true'||dialogNode.open||popup||q('dialog[open]:not(#bj-tray),[role=dialog][aria-modal=true]'))
+    if(obscured)peekOff()
+    edge.hidden=obscured
+  }
+
+  // Ignore text selection, long press, controls, ordinary scrolling and multi-touch.
+  function readerDown(e){
+    gesture=null
+    if(!canRead()||e.button!==0||e.isPrimary===false)return
+    const el=e.target
+    if(!el?.closest?.('[data-component=ChatView]')||el.closest('button,a,input,textarea,select,summary,video,audio,iframe,[contenteditable=true],[role=button],[role=dialog],[data-component=InputArea],[data-select-mode=true],[class*=panelOuterMobile],[class*=portraitBackdrop]'))return
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:false}
+  }
+  function readerMove(e){
+    const g=gesture
+    if(!g||g.id!==e.pointerId)return
+    if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>10)g.moved=true
+  }
+  function readerUp(e){
+    const g=gesture
+    gesture=null
+    if(!g||g.id!==e.pointerId||!canRead()||e.timeStamp-g.t>480)return
+    if(doc.getSelection?.()?.isCollapsed===false)return
+    const dx=e.clientX-g.x,dy=e.clientY-g.y
+    const pull=g.y<=86&&dy>=42&&Math.abs(dx)<dy*.65
+    const tap=!g.moved&&Math.hypot(dx,dy)<11&&e.timeStamp-g.t<=325
+    if(pull)peek()
+    else if(tap){if(root.hasAttribute('bj-peek'))peekOff();else peek()}
+  }
+  function readerClick(e){
+    if(!popup||!e.isTrusted)return
+    if(popup.contains(e.target)){
+      if(popupId==='persona'){
+        const target=e.target.closest?.('button')
+        const name=target&&q('[class*=personaNameGroup]>span:first-child',target)?.textContent.trim()
+        if(name)pendingName={name,time:Date.now()}
+      }
+      return
+    }
+    if(pair.contains(e.target))return
+    const overlay=popup.hasAttribute('bj5-top-layer')
+    if(overlay){e.stopPropagation();e.preventDefault()}
+    closePopup()
+  }
+  const cancelGesture=()=>{gesture=null}
+  function readerKey(e){
+    if(e.key==='Escape'&&popup){e.preventDefault();e.stopPropagation();closePopup()}
+    else if(e.key==='Escape')peekOff()
+  }
+  const focusReader=e=>{if(roomKey&&!head.contains(e.target))peekOff()}
+  const listeners=[['pointerdown',readerDown],['pointermove',readerMove],['pointerup',readerUp],['pointercancel',cancelGesture],['click',readerClick],['keydown',readerKey],['focusin',focusReader]]
+  for(const [name,fn] of listeners)doc.addEventListener(name,fn,{capture:true,passive:name.startsWith('pointer')})
+  const unsubs=[]
+  for(const key of ['connections.active','persona.activeId']){
+    try{
+      const off=ctx.state?.subscribe?.(key,schedule)
+      if(typeof off==='function')unsubs.push(off)
+    }catch{}
+  }
+  try{
+    const off=!unsubs.length&&ctx.connections?.subscribe?.(schedule)
+    if(typeof off==='function')unsubs.push(off)
+  }catch{}
+  function disposeReader(){
+    watchReader.disconnect()
+    for(const off of unsubs)try{off()}catch{}
+    for(const [name,fn] of listeners)doc.removeEventListener(name,fn,true)
+    clearTimeout(editorTimer);peekOff();endFloat();pair.remove();edge.remove()
+    attr('bj-reader',false)
   }
   function syncPreferences(){
     const side=q('[data-liquid-glass-surface] nav:has(>button[class*=navBtn])')
@@ -502,7 +814,7 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
   head.append(chatSettings)
   function adapt(m){
     chatSettings.hidden=!isChat()||!!m
-    if(isChat())syncActions()
+    syncReader(m)
     if(location.pathname==='/')syncLanding()
     if(prefs||q('body > div > [data-liquid-glass-surface]'))syncPreferences()
     if(m==='settings'&&!detail&&!page.hidden){
@@ -556,7 +868,7 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
     head.hidden=!mobile
     attr('bj-mobile',mobile)
     attr('bj-active',valid)
-    if(!valid){closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
+    if(!valid){syncReader("inactive");closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
     const open=isOpen(),m=hash(),dialog=q(dlgSel)
     const path=location.pathname
     if(prevPath&&prevPath!==path){
@@ -628,6 +940,7 @@ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-ac
   refresh()
   return ()=>{
     alive=false
+    disposeReader()
     if(frame)cancelAnimationFrame(frame)
     unwatch?.()
     observer.disconnect();cssObserver.disconnect()
