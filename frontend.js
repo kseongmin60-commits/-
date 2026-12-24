@@ -1,4 +1,4 @@
-// Byeolji Navigation. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 4.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -16,6 +16,8 @@ export function setup(ctx) {
     return b
   }
   const paths={
+    search:'M20 20l-5-5m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+    more:'M4 12h.01m7.99 0h.01m7.99 0h.01',
     home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z',
     room:'M21 11.5a9 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.5-4.7A8 8 0 0 1 3 11.5 9 8.5 0 0 1 12 3a9 8.5 0 0 1 9 8.5zM8 10h8m-8 4h5',
     settings:'M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0m5 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
@@ -118,6 +120,61 @@ html[bj-active] #bj-page>section>.bj-quick>button.bj-tile:hover{border-color:cur
 html[bj-active] #bj-page>section>.bj-quick>button.bj-tile:active{opacity:.75}
 html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=LandingPageMain] [class*=emptyState] > div[class*=emptyIcon]{display:none!important;content:none!important}
 @media(max-width:300px){html[bj-active] #bj-page>section>.bj-quick{grid-template-columns:minmax(0,1fr)}}
+/* Navigation interface 4.0 */
+html[bj-active] #bj-page .bj-find{display:flex;align-items:center;gap:10px;background:var(--by4-muted-bg,var(--bj-paper));min-height:46px;border-radius:15px;padding:0 14px;border:1px solid var(--bj-line);margin:0 0 17px}
+html[bj-active] #bj-page .bj-find svg{color:var(--bj-mid);width:18px;height:18px}
+html[bj-active] #bj-page .bj-find input{appearance:auto;outline:none;flex:1;min-width:0;padding:8px 0;font:inherit;background:none;color:var(--bj-fg);border:none;box-shadow:none;line-height:1.45}
+html[bj-active] #bj-page .bj-find:focus-within{border-color:var(--bj-hot)}
+html[bj-active] #bj-page .bj-cap{font-size:14px;line-height:1.5;font-weight:700;color:var(--bj-mid);letter-spacing:-.01em;margin:15px 0 2px;padding:0 3px}
+html[bj-active] #bj-page .bj-cap+.bj-grid{margin-bottom:10px}
+html[bj-active] #bj-page .bj-grid .bj-tile{min-height:51px}
+html[bj-active] #bj-page .bj-count{font-weight:400;font-size:13px;margin-left:auto;margin-right:12px}
+html[bj-active] #bj-page .bj-none{text-align:center;padding:28px 8px}
+html[bj-active] #bj-page [hidden][hidden],html[bj-active] #bj-head [hidden]{display:none!important}
+html[bj-active] #bj-head .bj-inchat{position:absolute;right:10px;top:1px;padding:0 10px;font-weight:600;font-size:14px;height:41px;color:var(--bj-hot)}
+html[bj-active] #bj-tray{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;width:min(100%,540px);max-width:none;background:var(--bj-paper);color:var(--bj-fg);border:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 40px #10172e17;max-height:calc(100dvh - var(--bj-top) - 12px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+html[bj-active] #bj-tray::backdrop{background:rgba(11,20,44,.38)}
+#bj-tray section{padding:10px 20px calc(20px + var(--bj-safe,0px))}
+#bj-tray .bj-tray-head{display:flex;align-items:center;justify-content:space-between;padding:5px 0 15px;position:sticky;top:0;z-index:1;background:var(--bj-paper)}
+#bj-tray .bj-tray-head h2{margin:0;color:var(--bj-fg);font:700 20px/1.4 var(--by4-f,system-ui);letter-spacing:-.02em}
+#bj-tray button{appearance:none;font-family:inherit;cursor:pointer;color:inherit;min-height:44px;padding:8px 12px;border:0;border-radius:14px;line-height:1.45}
+#bj-tray .bj-dismiss{background:none;color:var(--bj-hot);font-size:15px}
+#bj-tray .bj-tray-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bj-tray .bj-choice{min-height:49px;font-size:clamp(14px,calc(15px * var(--lumiverse-font-scale,1)),20px);word-break:keep-all;overflow-wrap:anywhere;background:var(--by4-muted-bg,var(--bj-tint));color:var(--bj-fg)}
+#bj-tray .bj-choice.bj-on,#bj-tray .bj-choice:active{background:var(--bj-tint);color:var(--bj-hot);font-weight:700}
+#bj-tray button:disabled{opacity:.48;cursor:default}
+html[bj-active] [data-component=InputArea] .bj-tools,html[bj-active] [data-spindle-mount=chat_top_dock] .bj-jump,html[bj-active] [data-component=LandingPageTabs] button.bj-view-toggle{
+ display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:5px;min-width:42px;min-height:40px;padding:0 11px;
+ background:var(--by4-muted-bg,var(--bj-tint));border-radius:14px;border:0;font-family:inherit;color:var(--bj-mid);font-size:14px;font-weight:500;cursor:pointer
+}
+html[bj-active] [data-component=LandingPageTabs] button.bj-view-toggle{height:47px;width:47px;border-radius:15px;order:1}
+html[bj-active] [data-component=LandingPageTabs] button.bj-view-toggle[aria-expanded=true]{background:var(--bj-tint);color:var(--bj-hot)}
+html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle)>div:has(>input){flex:1 1 0%;min-width:0}
+html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle)>:is(div:has(>button[aria-haspopup=menu]),button:not(.bj-view-toggle)){order:3}
+html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expanded=false])>:is(div:has(>button[aria-haspopup=menu]),button:not(.bj-view-toggle)){display:none!important}
+html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expanded=true])::after{content:"";flex:0 0 100%;height:0;order:2}
+html[bj-active] [data-spindle-mount=chat_top_dock] [class*=nativeDockActions]:has(>.bj-jump)>button:not(.bj-jump){display:none!important}
+html[bj-active] [data-spindle-mount=chat_top_dock] .bj-jump{min-height:36px;color:var(--bj-mid);background:none;font-size:14px}
+html[bj-active] [data-spindle-mount=chat_top_dock] .bj-jump::after{content:"⌄";font-size:14px}
+html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action]:not([data-composer-action=persona],[data-composer-action=connections]),html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-pinned]{display:none!important}
+html[bj-active] [data-component=InputArea] .bj-tools{order:1;white-space:nowrap;min-height:40px}
+html[bj-active] [data-component=InputArea] .bj-tools svg{width:16px;height:16px;stroke-width:3.5}
+html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=connections]>button{order:2;margin-left:auto}
+html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=persona]>button{width:40px;padding:0}
+html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=persona]>button::after{content:none}
+@media(max-width:375px){
+ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=connections]>button::after{content:none}
+ html[bj-active] [data-component=InputArea] div:has(>.bj-tools)>[data-composer-action=connections]>button{margin-left:0}
+ html[bj-active] [data-component=InputArea] .bj-tools{padding:0 8px}
+}
+@media(max-width:700px){
+ html[bj-active] [data-liquid-glass-surface] nav:has(>.bj-categories){display:flex!important;flex-direction:row!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;min-height:52px!important;height:auto!important;box-sizing:border-box!important;padding:6px 15px!important;border:none;background:var(--bj-paper)}
+ html[bj-active] [data-liquid-glass-surface] nav:has(>.bj-categories)>button:not(.bj-categories){display:none!important}
+ html[bj-active] .bj-categories{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;font-size:15px;color:var(--bj-fg);background:var(--by4-muted-bg,var(--bj-tint));border:none;border-radius:12px;width:100%;padding:8px 12px;text-align:left}
+ html[bj-active] .bj-categories:after{content:"항목 변경";font-size:13px;color:var(--bj-hot)}
+}
+@media(min-width:701px){html[bj-active] .bj-categories{display:none}}
+@media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -168,6 +225,7 @@ html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=Landi
   const dismissDrawer=()=>q('[data-spindle-mount=drawer_header_actions]')?.parentElement?.nextElementSibling?.click()
   const general=()=>q('[data-spindle-mount=sidebar_bottom] + button')
   function closePanels(){
+    closeSheet()
     if(isOpen())dismissDrawer()
     const dlg=q(dlgSel)
     const close=dlg&&all('button',dlg).find(b=>/^(닫기|Close)$/.test(b.getAttribute('aria-label')||b.title))
@@ -270,38 +328,195 @@ html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=Landi
       if(alive&&ticket===request)info.replaceChildren(icon('room'),node('p','','최근 대화를 불러오지 못했어요.'),button('채팅 목록으로',home,'bj-action'))
     }
   }
-  function renderSettings(body){
+  // Local navigation only. All editing, requests and storage belong to the host.
+  let lastTabs=''
+  const tidy=s=>s.toLowerCase().replace(/\s+/g,'')
+  const entries=()=>all(tabSel).map(b=>({id:b.dataset.tabId,label:b.title||b.textContent.trim()||b.dataset.tabId,b}))
+  function renderSettings(body,queryText=''){
+    const items=entries()
+    lastTabs=items.map(t=>t.id+t.label).join('|')
     body.append(node('h1','','설정'))
-    const quick=node('div','bj-quick')
-    quick.setAttribute('role','group')
-    quick.setAttribute('aria-label','테마와 확장 기능')
-    const grid=node('div','bj-grid'),more=node('details'),sub=node('div','bj-grid')
-    const items=all(tabSel).map(b=>({id:b.dataset.tabId,label:b.title||b.textContent.trim(),b}))
-    const shortcuts=new Map([['theme','테마'],['spindle','확장 기능']])
-    const main=['characters','personas','loom','connections','books','lorebook','receipt','settings']
-    const names=['캐릭터','페르소나','프리셋','연결','루미북스','월드북','영수증','앱 설정']
+    const search=node('label','bj-find'),field=node('input')
+    field.type='search'
+    field.placeholder='설정 검색'
+    field.setAttribute('aria-label','설정 검색')
+    field.value=queryText
+    search.append(icon('search'),field)
+    body.append(search)
+    const known={
+      theme:'테마',spindle:'확장 기능',characters:'캐릭터',personas:'페르소나',books:'루미북스',lorebook:'월드북',
+      loom:'프리셋',connections:'연결',receipt:'영수증',settings:'앱 설정',presets:'추론',profile:'프로필',
+      weaver:'드림 위버',browser:'팩 탐색',multiplayer:'멀티플레이',cortex:'메모리 코텍스',databank:'데이터뱅크',
+      create:'제작 도구',prompt:'프롬프트 구성',summary:'요약',worldinfo:'세계 정보',imagegen:'이미지 생성',
+      wallpaper:'배경화면',regex:'정규식',branches:'대화 분기',ooc:'OOC',feedback:'피드백',council:'의회'
+    }
     const key=t=>/lumibooks|루미북스/i.test(t.label+' '+t.id)?'books':/receipt|영수증/i.test(t.label+' '+t.id)?'receipt':t.id
-    function tile(parent,name,id,t){
-      const b=button('',()=>openTab(id,t),'bj-tile')
+    const tags={spindle:'확장기능 플러그인 spindle extensions',theme:'테마 폰트 색상 모드 배경',loom:'프리셋 preset DEM 프롬프트 변수',connections:'연결 모델 api 오픈라우터',lorebook:'월드북 로어북',books:'루미북스 요약 기억',receipt:'영수증 토큰 비용',settings:'환경 설정 앱 설정 백업 내보내기 가져오기'}
+    const used=new Set(),sections=[]
+    function tile(box,id,item){
+      if(item)used.add(item)
+      const b=button('',()=>openTab(id,item),'bj-tile')
       b.dataset.key=id
-      b.append(icon(id),node('span','',name))
-      parent.append(b)
+      const name=known[id]||item?.label||id
+      b.dataset.terms=tidy([id,name,item?.label,tags[id]].join(' '))
+      if(paths[id])b.append(icon(id))
+      b.append(node('span','',name))
+      box.append(b)
     }
-    for(const [id,label] of shortcuts){
-      const item=items.find(x=>x.id===id)
-      if(item)tile(quick,label,id,item)
+    function group(label,ids,quick=false){
+      const block=node('div',quick?'bj-quick':'bj-grid')
+      block.setAttribute('role','group');block.setAttribute('aria-label',label)
+      for(const id of ids){
+        const entry=items.find(t=>!used.has(t)&&key(t)===id)
+        if(entry||id==='settings')tile(block,id,entry)
+      }
+      if(!block.children.length)return
+      const cap=quick?null:node('h2','bj-cap',label)
+      if(cap)body.append(cap)
+      body.append(block);sections.push({block,cap})
     }
-    if(quick.children.length)body.append(quick)
-    main.forEach((id,i)=>{
-      const t=items.find(x=>key(x)===id)
-      if(t||id==='settings')tile(grid,names[i],id,t)
-    })
-    const extra=items.filter(t=>!shortcuts.has(t.id)&&!main.includes(key(t)))
-    for(const t of extra)tile(sub,t.label,t.id,t)
-    more.append(node('summary','','기타 메뉴  ·  '+extra.length),sub)
-    body.append(grid)
-    if(extra.length)body.append(more)
+    group('바로가기',['theme','spindle'],true)
+    group('인물과 세계관',['characters','personas','lorebook','books'])
+    group('대화와 모델',['loom','connections','receipt','settings'])
+    const extra=items.filter(t=>!used.has(t))
+    if(extra.length){
+      const more=node('details'),sum=node('summary','','기타 메뉴'),n=node('span','bj-count',String(extra.length))
+      sum.append(n);more.append(sum)
+      const sub=node('div','bj-grid')
+      for(const t of extra)tile(sub,t.id,t)
+      more.append(sub);body.append(more);sections.push({block:sub,more,n})
+    }
     if(!items.length)body.append(button('메뉴 새로고침',settings,'bj-action'))
+    const miss=node('p','bj-none','일치하는 설정이 없어요.')
+    miss.setAttribute('role','status');body.append(miss)
+    let before=false,searching=false
+    function filter(){
+      const s=tidy(field.value)
+      let total=0
+      for(const {block,cap,more,n} of sections){
+        let matches=0
+        for(const b of block.children){
+          b.hidden=!b.dataset.terms.includes(s)
+          if(!b.hidden)matches++
+        }
+        if(cap)cap.hidden=!matches
+        if(more){
+          if(s&&!searching)before=more.open
+          more.open=s?true:before
+          more.hidden=!matches;n.textContent=String(matches)
+        }
+        block.hidden=!matches;total+=matches
+      }
+      searching=!!s
+      miss.hidden=!!total
+    }
+    field.addEventListener('input',filter)
+    field.addEventListener('keydown',e=>{if(e.key==='Escape'&&field.value){e.preventDefault();e.stopPropagation();field.value='';filter()}})
+    filter()
+  }
+  // These launchers invoke the current host controls. Leave them alone when the markup changes.
+  const nativeLabel=b=>b.getAttribute('aria-label')||b.title||b.textContent.trim()
+  const labels={home:'홈으로',regen:'다시 쓰기',continue:'이어 쓰기',oneliner:'내 대사 작성',persona:'페르소나',connections:'연결',lorebook:'월드북',connectionsPicker:'연결 선택',altFields:'대체 설정',addons:'페르소나 추가 설정',promptVariables:'프롬프트 변수',guides:'생성 가이드',quickReplies:'빠른 답장',tools:'도구',extras:'기타 기능',customize:'입력창 편집'}
+  const dialogNode=node('dialog','bj-sheet')
+  dialogNode.id='bj-tray'
+  dialogNode.setAttribute('aria-labelledby','bj-tray-name')
+  const closeSheet=()=>{if(dialogNode.open)dialogNode.close()}
+  dialogNode.addEventListener('click',e=>{if(e.target===dialogNode)closeSheet()})
+  dialogNode.addEventListener('cancel',e=>e.stopPropagation())
+  doc.body.append(dialogNode)
+  function pick(title,list){
+    if(!list.length||dialogNode.open)return
+    const sheet=node('section'),cap=node('div','bj-tray-head'),name=node('h2','',title)
+    name.id='bj-tray-name'
+    const close=button('닫기',closeSheet,'bj-dismiss')
+    cap.append(name,close);sheet.append(cap)
+    const grid=node('div','bj-tray-items')
+    for(const [control,text] of list){
+      const b=button(text,()=>{
+        closeSheet()
+        if(control.isConnected&&!control.disabled)control.click()
+        schedule()
+      },'bj-choice')
+      b.disabled=control.disabled||control.getAttribute('aria-disabled')==='true'
+      if(control.matches('[aria-pressed=true],[aria-expanded=true],[class*=navBtnActive],[class*=actionBtnActive]'))b.classList.add('bj-on')
+      grid.append(b)
+    }
+    sheet.append(grid);dialogNode.replaceChildren(sheet)
+    dialogNode.showModal()
+  }
+  const added=new Set()
+  function mount(parent,cls,name,fn,first=false){
+    let el=q(':scope > .'+cls,parent)
+    if(!el){el=button(name,fn,cls);el.dataset.bjAdded='';added.add(el);if(first)parent.prepend(el);else parent.append(el)}
+    return el
+  }
+  const chatTools='[data-component=InputArea] > div:has(> [data-spindle-mount=chat_actions])'
+  const topTools='[data-spindle-mount=chat_top_dock] > [class*=nativeDockActions]'
+  function syncActions(){
+    if(typeof dialogNode.showModal!=='function')return
+    const bar=q(chatTools)
+    if(bar){
+      const get=()=>all(':scope > [data-composer-action] > button,:scope > button[data-composer-pinned]',bar)
+        .map(b=>[b,labels[b.dataset.composerPinned||b.parentElement.dataset.composerAction]||nativeLabel(b)||b.parentElement.dataset.composerAction||'기타 도구'])
+      if(get().length>0){
+        const toggle=mount(bar,'bj-tools','',()=>pick('대화 도구',get()),true)
+        if(!toggle.firstChild){toggle.append(icon('more'),node('span','','도구'));toggle.setAttribute('aria-haspopup','dialog')}
+      }else q('.bj-tools',bar)?.remove()
+    }
+    const top=q(topTools)
+    if(top){
+      const get=()=>all(':scope > button:not([data-bj-added])',top).map(b=>[b,nativeLabel(b)]).filter(x=>x[1])
+      const existing=q('.bj-jump',top)
+      if(get().length>=2&&get().length===all(':scope > button:not([data-bj-added])',top).length){
+        mount(top,'bj-jump','대화 탐색',()=>pick('대화 탐색',get()))
+      }else existing?.remove()
+    }
+  }
+  function syncPreferences(){
+    const side=q('[data-liquid-glass-surface] nav:has(>button[class*=navBtn])')
+    if(!side)return
+    const active=q('button[class*=navBtnActive]',side)
+    if(!active||typeof dialogNode.showModal!=='function'){q('.bj-categories',side)?.remove();return}
+    const choose=mount(side,'bj-categories','',()=>pick('설정 항목',all(':scope > button:not([data-bj-added])',side).map(b=>[b,b.textContent.trim()||nativeLabel(b)])),true)
+    const label=active.textContent.trim()+'  ▾'
+    if(choose.textContent!==label)choose.textContent=label
+    choose.setAttribute('aria-label','설정 항목 선택, 현재 '+active.textContent.trim())
+  }
+  function syncLanding(){
+    const wrap=q('[data-component=LandingPageTabs]')
+    if(!wrap)return
+    const native=q(':scope > div > button[aria-haspopup=menu]',wrap)
+    if(!native){q('.bj-view-toggle',wrap)?.remove();return}
+    const toggle=mount(wrap,'bj-view-toggle','',()=>{
+      const expanded=toggle.getAttribute('aria-expanded')!=='true'
+      toggle.setAttribute('aria-expanded',String(expanded))
+      toggle.setAttribute('aria-label',expanded?'보기 옵션 접기':'보기 옵션 열기')
+    })
+    if(!toggle.firstChild){
+      toggle.append(icon('settings'))
+      toggle.setAttribute('aria-label','보기 옵션 열기');toggle.setAttribute('aria-expanded','false')
+    }
+  }
+  const chatSettings=button('설정',settings,'bj-inchat')
+  chatSettings.hidden=true
+  head.append(chatSettings)
+  function adapt(m){
+    chatSettings.hidden=!isChat()||!!m
+    if(isChat())syncActions()
+    if(location.pathname==='/')syncLanding()
+    if(prefs||q('body > div > [data-liquid-glass-surface]'))syncPreferences()
+    if(m==='settings'&&!detail&&!page.hidden){
+      const sig=entries().map(t=>t.id+t.label).join('|')
+      if(sig!==lastTabs&&sig){
+        const section=q('section',page),prev=q('.bj-find input',page)
+        if(section){
+          const focused=prev===doc.activeElement
+          section.replaceChildren();renderSettings(section,prev?.value||'')
+          if(focused)q('.bj-find input',page)?.focus({preventScroll:true})
+        }
+      }
+    }
+    for(const el of added)if(!el.isConnected)added.delete(el)
   }
   function openTab(id,item){
     focusTab=id
@@ -341,10 +556,11 @@ html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=Landi
     head.hidden=!mobile
     attr('bj-mobile',mobile)
     attr('bj-active',valid)
-    if(!valid){bar.hidden=page.hidden=true;attr('bj-dock',false);return}
+    if(!valid){closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
     const open=isOpen(),m=hash(),dialog=q(dlgSel)
     const path=location.pathname
     if(prevPath&&prevPath!==path){
+      closeSheet()
       request++
       if(!m&&active){active='';page.replaceChildren();page.hidden=true}
       if(!m&&detail)closePanels()
@@ -374,7 +590,9 @@ html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=Landi
     attr('bj-detail',detail)
     page.hidden=!m||detail
     attr('bj-cover',!!m)
-    const dock=!!m||!isChat()||!!dialog||open
+    watchWrapper()
+    adapt(m)
+    const dock=!!m||!isChat()||!!dialog||open||prefs&&!!q('[bj-preferences]')
     bar.hidden=!dock
     attr('bj-dock',dock)
     const current=m||(dialog?'room':path==='/'?'home':'')
@@ -384,14 +602,22 @@ html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=Landi
     }
   }
   const observer=new MutationObserver(records=>{
-    if(records.some(r=>r.type==='childList'&&!page.contains(r.target)||r.type==='attributes'&&r.target.firstElementChild&&r.target.querySelector(':scope > [data-lumiverse-surface=viewport-drawer]')))schedule()
+    if(records.some(r=>r.type==='attributes'||(!page.contains(r.target)&&!dialogNode.contains(r.target)&&(!r.target.closest||!r.target.closest('[data-message-prose]')))))schedule()
   })
   observer.observe(doc.body,{subtree:true,childList:true})
-  const watchWrapper=()=>{const wrap=q(drawer)?.parentElement;if(wrap)observer.observe(wrap,{attributes:true,attributeFilter:['class'],childList:true})}
+  let lastWrapper=null, watchedSide=null
+  const watchWrapper=()=>{
+    const wrap=q(drawer)?.parentElement
+    if(wrap&&lastWrapper!==wrap){lastWrapper=wrap;observer.observe(wrap,{attributes:true,attributeFilter:['class'],childList:true})}
+    const side=q('[data-liquid-glass-surface] nav:has(>button[class*=navBtn])')
+    if(side&&watchedSide!==side){watchedSide=side;observer.observe(side,{attributes:true,attributeFilter:['class'],childList:true,subtree:true})}
+    if(!side)watchedSide=null
+  }
   watchWrapper()
   const unwatch=ctx.ui?.events?.onDrawerChange?.(schedule)
   const onHistory=()=>{request++;schedule()}
   function onKey(e){
+    if(dialogNode.open)return
     if(e.key!=='Escape'||e.defaultPrevented||!hash()||detail||q('body > div > div[data-liquid-glass-surface]'))return
     leave();schedule()
   }
@@ -410,11 +636,11 @@ html[bj-active] #bj-page .bj-empty::before,html[bj-active] [data-component=Landi
     window.removeEventListener('resize',schedule)
     window.removeEventListener('keydown',onKey)
     if(hash())changeHash('',true)
-    for(const n of [theme,style,bar,page,logo,head])n.remove()
+    closeSheet()
+    for(const n of [theme,style,bar,page,logo,head,dialogNode,...added])n.remove()
+    added.clear()
     if(oldSheet)oldSheet.disabled=false
     for(const k of ['bj-active','bj-mobile','bj-detail','bj-cover','bj-dock'])root.removeAttribute(k)
     for(const el of all('[bj-list],[bj-preferences]')){el.removeAttribute('bj-list');el.removeAttribute('bj-preferences')}
   }
 }
-
-// Byeolji 3.2  12163                                                                                                                                                                                              
