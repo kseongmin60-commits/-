@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.6.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.7.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -705,6 +705,36 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
  html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){padding:0!important}
  html[bj-active] body [bj54-editor]{max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important}
 }
+/* Home sections share the same baseline and use text alone for selection. */
+.j54-home{container-type:inline-size}
+.j54-home .j54-top{flex-wrap:wrap;column-gap:5px;row-gap:0}
+.j54-home .j57-tabs{display:flex;align-items:center;gap:clamp(11px,3.9cqi,20px);flex:none}
+html[bj-active] body .j54-home .j57-tabs button[role=tab]{
+  min-height:42px;font:inherit;font-weight:650;font-size:clamp(16px,5cqi,21px);letter-spacing:-.035em;
+  line-height:1.35;white-space:nowrap;color:var(--j54-ink);padding:0!important
+}
+html[bj-active] body .j54-home .j57-tabs button[aria-selected=false]{
+  color:color-mix(in srgb,var(--j54-ink) 49%,var(--j54-paper));filter:grayscale(1)
+}
+.j54-home .j54-top .j54-tools{margin-left:auto;flex:none}
+html[bj-active] body .j54-home .j54-top .j54-tools button.j54-ico{width:clamp(25px,7.55cqi,34px)!important}
+@container (width < 318px){
+ .j54-home .j57-tabs{gap:10px}
+ html[bj-active] body .j54-home .j57-tabs button[role=tab]{font-size:15px}
+ html[bj-active] body .j54-home .j54-top .j54-tools button.j54-ico{width:24px!important}
+}
+.j54-home .j54-copy.j57-single{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+.j54-home .j55-entry .j54-copy.j57-single strong{padding-right:0}
+.j54-home .j57-single .j54-detail{min-width:30px;transform:translateY(11px);line-height:1.3}
+.j54-home .j57-person{display:flex;align-items:center}
+html[bj-active] body .j54-home .j57-person .j54-row{flex:1;min-width:0;min-height:69px;padding:11px 1px!important}
+.j54-home .j57-person .j54-ico svg{width:16px;height:16px}
+html[bj-active] body .j54-home .j57-person button.j54-ico{width:38px;justify-items:end;padding-right:4px}
+html[bj-active] body .j54-home .j54-live>button{margin-left:6px;color:var(--j54-act)}
+/* No space or off-screen edge from a closed or restored portrait panel.
+   Keep the actual message avatars and the character editor untouched. */
+html[bj-active]:not([bj57-portrait]) [data-component=ChatView] :is([class*=portraitSide],[class*=panelOuterMobile],[class*=portraitBackdrop]),
+html[bj-active]:not([bj57-dock]) aside[aria-label$=" portrait dock"]:is([class*=mobileDock],[class*=dockedDock],[class*=floatingDock]){display:none!important}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -801,6 +831,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     schedule()
   }
   function home(){
+    if(location.pathname==='/'&&!hash()&&home54?.people())home54.showChats()
     route('/')
     const el=q('[data-component=LandingPage]')
     if(el)el.scrollTop=0
@@ -973,7 +1004,8 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     for(const [control,text] of list){
       const b=button(text,()=>{
         closeSheet()
-        if(control.isConnected&&!control.disabled)control.click()
+        if(control.matches(portraitSel+','+dockSel57))openPortrait57(control)
+        else if(control.isConnected&&!control.disabled)control.click()
         schedule()
       },'bj-choice')
       b.disabled=control.disabled||control.getAttribute('aria-disabled')==='true'
@@ -1017,8 +1049,64 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
   }
   let roomKey='',gesture=null,peekTimer=0,watchNode=null,watchBar=null,watchTab=null
   let popup=null,popupId='',editorTimer=0,selectedName='',selectedId='',pendingName=null
+  // A character editor is a portal without role=dialog. Let the real CloseButton
+  // finish the host's state transition, including when the draft is still loading.
+  function editorModal57(){
+    if(editor54?.modal.isConnected)return editor54.modal
+    const mount=q('[data-spindle-mount=character_editor_tab]')
+    return mount?.parentElement?.parentElement||
+      q('body > [class*=backdrop] > [class*=modal]:has(> [class*=header] > [class*=creatorText] + button[class*=closeBtn]),body > [class*=backdrop] > [class*=modal]:has(> [class*=header] input[class*=nameInput])')
+  }
+  function editorBack57(modal){
+    if(!modal)return null
+    const menu=q('button[class*=mobileActionMenu][aria-expanded=true]',modal)
+    if(menu)return {kind:'editor-actions',close:()=>menu.click()}
+    const close=q(':scope > [class*=header] > button[class*=closeBtn],:scope > [class*=header] > button:last-child',modal)
+    if(close)return {kind:'editor',close:()=>close.click()}
+    return null
+  }
+  // The native toggle uses CSS modules (some versions also set aria-expanded).
+  // A restored open flag must not uncover an old portrait in a different room.
+  const dockSel57='aside[aria-label$=" portrait dock"]:is([class*=mobileDock],[class*=dockedDock],[class*=floatingDock])'
+  const floatingClose57=()=>q('body > div:has(> [class*=imageContainer] [class*=avatarImg]) > [class*=dragHandle] > button[class*=handleBtn][aria-label]')
+  let requested57=null,stale57=null
+  const expanded57=tab=>!!tab&&(tab.matches('[aria-expanded=true],[class*=portraitTabActive]')||
+    tab.parentElement?.matches('[class*=portraitSideOpen]')||
+    !!q('[data-component=ChatView] [class*=panelOuterMobileOpen]'))
+  function clearPortrait57(){
+    requested57=null
+    attr('bj57-portrait',false);attr('bj57-dock',false)
+  }
+  function closePortrait57(){
+    const item=requested57
+    clearPortrait57()
+    if(item?.isConnected&&item.matches(portraitSel)&&expanded57(item)){
+      stale57=item;item.click()
+    }
+    schedule()
+  }
+  function openPortrait57(item){
+    if(!roomKey||!item?.isConnected)return
+    clearPortrait57()
+    requested57=item
+    if(item.matches(portraitSel)){
+      if(!expanded57(item))item.click()
+    }else attr('bj57-dock',true)
+    schedule()
+  }
+  function syncPortrait57(tab){
+    const opened=expanded57(tab)
+    if(!opened)stale57=null
+    if(requested57&&(!requested57.isConnected||editorModal57()||
+       (requested57.matches(portraitSel)&&(!opened||tab!==requested57))))clearPortrait57()
+    if(opened&&requested57!==tab&&stale57!==tab){
+      stale57=tab
+      tab.click()
+    }
+    attr('bj57-portrait',!!opened&&requested57===tab)
+  }
   const peekOff=()=>{clearTimeout(peekTimer);attr('bj-peek',false)}
-  const canRead=()=>alive&&!sideKey&&!!roomKey&&location.pathname===roomKey&&!hash()&&!isOpen()&&!dialogNode.open&&!popup&&!q(dlgSel)&&!q(portraitSel+'[aria-expanded=true]')
+  const canRead=()=>alive&&!sideKey&&!!roomKey&&location.pathname===roomKey&&!hash()&&!isOpen()&&!dialogNode.open&&!popup&&!q(dlgSel)&&!requested57&&!editorModal57()
   function peek(){
     if(!canRead())return
     peekOff()
@@ -1043,7 +1131,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     const select=nativeTop.find(b=>q('svg.lucide-list-checks,[class*="list-checks"]',b)||/메시지\s*선택|선택 모드 종료|select messages|exit selection/i.test(nativeLabel(b)))||getButton('selectMessages')
     add(rightKey,'대화방 정보')
     add(select,sel?'선택 종료':'메시지 선택')
-    add(q(portraitSel),'캐릭터 보기')
+    add(q(portraitSel)||q(dockSel57),'캐릭터 보기')
     for(const b of nativeTop)if(b!==select)add(b,nativeLabel(b)||'대화 탐색')
     for(const b of controls()){
       const id=actionName(b)
@@ -1664,7 +1752,10 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     watchNode=slot;watchBar=actions;watchTab=tab
     if(slot)watchReader.observe(slot,{attributes:true,attributeFilter:['class']})
     if(actions)watchReader.observe(actions,{subtree:true,attributes:true,attributeFilter:['class','title','disabled']})
-    if(tab)watchReader.observe(tab,{attributes:true,attributeFilter:['aria-expanded']})
+    if(tab){
+      watchReader.observe(tab,{attributes:true,attributeFilter:['aria-expanded','class']})
+      if(tab.parentElement)watchReader.observe(tab.parentElement,{attributes:true,attributeFilter:['class']})
+    }
   }
   function unmountChips(){pair.remove();model.b.remove()}
   function refreshChips(area){
@@ -2000,6 +2091,8 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     const room=!m&&view&&typeof dialogNode.showModal==='function'?location.pathname:''
     if(room!==roomKey){
       pendingMessages53=true
+      floatingClose57()?.click()
+      closePortrait57()
       endRoomUI()
       if(room)restoreSize(currentId())
       clearTimeout(editorTimer)
@@ -2014,10 +2107,11 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     const actions=area&&q(chatTools)
     const tab=q(portraitSel)
     bindWatch(slot,actions,tab)
+    syncPortrait57(tab)
     if(pendingMessages53||changedRows53.size)decorateLog53(view)
     refreshChips(area)
     updateFloat(slot)
-    const obscured=!!(isOpen()||q(dlgSel)||q('[bj-preferences]')||tab?.getAttribute('aria-expanded')==='true'||dialogNode.open||popup||q('dialog[open]:not(#bj-tray),[role=dialog][aria-modal=true]'))
+    const obscured=!!(isOpen()||q(dlgSel)||q('[bj-preferences]')||requested57||editorModal57()||dialogNode.open||popup||q('dialog[open]:not(#bj-tray),[role=dialog][aria-modal=true]'))
     updateRails(view,area,obscured)
     if(obscured||sideKey)peekOff()
     // Leave the layout stable when a sheet opens, including on small screens.
@@ -2086,6 +2180,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     if(typeof off==='function')unsubs.push(off)
   }catch{}
   function disposeReader(){
+    clearPortrait57();stale57=null
     disposeRoomUI()
     watchReader.disconnect()
     for(const off of unsubs)try{off()}catch{}
@@ -2173,13 +2268,20 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
 
   function backSurface(){
     if(pop54.open)return {kind:'j54sheet',close:shut54}
-    if(sideKey)return {kind:"room-side",close:()=>closeSide()}
     if(dialogNode.open)return {kind:'tray',close:closeSheet}
     const dlg=q(dlgSel)
     const modal=q('[bj-preferences]')
     const nativeClose=el=>all('button',el).find(b=>/^(닫기|Close|닫기 버튼|Close dialog)$/i.test(b.getAttribute('aria-label')||b.title||'')||b.matches('[class*=closeBtnPos]'))
     const other=all('body > div > [role=dialog],body > div > div[aria-modal=true]').reverse().find(el=>el!==dlg&&!modal?.contains(el)&&!el.hidden&&el.getClientRects().length&&nativeClose(el))
+    const editor=editorModal57()
+    const editorBack=editorBack57(editor)
+    const onTop=el=>el&&editor&&!el.contains(editor)&&(editor.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)
+    if(editorBack&&!onTop(other)&&!onTop(dlg)&&!onTop(modal))return editorBack
     if(other)return {kind:'modal',close:()=>nativeClose(other)?.click()}
+    if(editorBack&&onTop(dlg))return {kind:'picker',close:()=>{const x=nativeClose(dlg);if(x)x.click();else dlg.parentElement?.click()}}
+    const floating=floatingClose57()
+    if(floating&&!editorBack)return {kind:'avatar',close:()=>floating.click()}
+    if(sideKey)return {kind:"room-side",close:()=>closeSide()}
     if(modal)return {kind:'preferences',close:()=>{prefs=false;const x=nativeClose(modal);if(x)x.click();else modal.click()}}
     if(dlg)return {kind:'picker',close:()=>{const x=nativeClose(dlg);if(x)x.click();else dlg.parentElement?.click()}}
     if(isOpen()&&reasonFromList&&isReason53())return {kind:'reason',close:()=>selectPage53('connections')}
@@ -2188,9 +2290,9 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     if(popup)return {kind:'popup',close:closePopup}
     if(home54?.isSelecting()&&!editor54)return {kind:'j54select',close:home54.cancel}
     if(home54?.searching()&&!editor54)return {kind:'find56',close:home54.closeFind}
+    if(home54?.people())return {kind:'people',close:home54.showChats}
     if(!roomKey)return null
-    const portrait=q(portraitSel+'[aria-expanded=true]')
-    if(portrait)return {kind:'portrait',close:()=>portrait.click()}
+    if(requested57)return {kind:'portrait',close:closePortrait57}
     if(pending56)return null
     const menu=q('[data-composer-popover][class*=popoverSlotOpen]')
     if(menu){
@@ -2437,17 +2539,16 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     const landing=location.pathname==='/'&&q('[data-component=LandingPage]')
     const header=landing&&q('[data-component=LandingPageHeader]',landing)
     const shell=header?.parentElement
-    const suite=landing&&q('[data-component=LandingPageCharacterPanel]:not([hidden]),[data-component=LandingPageChatsPanel]:not([hidden])',landing)
-    if(home54&&(!shell||home54.shell!==shell||suite||!home54.box.isConnected))home54.dispose()
+    if(home54&&(!shell||home54.shell!==shell||!home54.box.isConnected))home54.dispose()
     if(nativeHome54&&!nativeHome54.isConnected)nativeHome54=null
-    if(!shell||suite||home54||!ctx.chats?.listRecent||nativeHome54===shell)return
+    if(!shell||home54||!ctx.chats?.listRecent||nativeHome54===shell)return
     if(!q('[data-component=LandingPageMain]',shell))return
     home54=buildHome54(landing,shell,header)
     home54.load()
   }
   function buildHome54(landing,shell,header){
     const box=node('section','j54-home')
-    box.setAttribute('aria-label','채팅 목록')
+    box.setAttribute('aria-label','홈')
     const head=node('div','j54-top'), title=node('h1','','채팅 목록'),tools=node('div','j54-tools')
     const search=node('div','j54-find'),field=node('input'),list=node('div','j54-list')
     const sub=node('div','j54-sub'),note=node('p','j54-note'),more=button('더 보기',()=>{amount+=50;draw()},'j54-more')
@@ -2468,7 +2569,205 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     })
     const findKey=icon54('search','채팅 검색',()=>toggleFind(search.hidden))
     const viewKey=icon54('settings','정렬 및 보기',options)
-    tools.append(findKey,create,folders,edit,trash,viewKey);head.append(title,tools)
+    const tabs=node('div','j57-tabs'),chatPanel=node('div'),peoplePanel=node('div')
+    const chatsKey=button('채팅 목록',()=>switchTab(false)),peopleKey=button('캐릭터 목록',()=>switchTab(true))
+    const peopleTools=node('div','j54-tools'),peopleList=node('div','j54-list')
+    const peopleSearch=node('div','j54-find'),peopleField=node('input')
+    const peopleNote=node('div','j54-note'),peopleInfo=node('div','j54-live')
+    const peopleMore=button('더 보기',()=>loadPeople(true),'j54-more')
+    const peopleFind=icon54('search','캐릭터 검색',()=>findPeople(peopleSearch.hidden))
+    let peopleActive=false,peopleRequest=null,peopleTimer=0,peopleOffset=0,chatScroll=0
+    const rendered=new Set()
+    tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','홈 목록')
+    for(const [key,panel,id] of [[chatsKey,chatPanel,'chats'],[peopleKey,peoplePanel,'characters']]){
+      const active=key===chatsKey
+      key.id='bj57-'+id;panel.id=key.id+'-panel';panel.hidden=!active
+      key.setAttribute('role','tab');key.setAttribute('aria-controls',panel.id)
+      key.setAttribute('aria-selected',String(active));key.tabIndex=active?0:-1
+      panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',key.id)
+      tabs.append(key)
+    }
+    tabs.addEventListener('keydown',e=>{
+      if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return
+      e.preventDefault()
+      const next=e.key==='Home'?false:e.key==='End'?true:!peopleActive
+      switchTab(next);(next?peopleKey:chatsKey).focus({preventScroll:true})
+    })
+    title.hidden=peopleTools.hidden=peopleSearch.hidden=peopleInfo.hidden=peopleMore.hidden=true
+    peopleSearch.id='bj57-find';peopleField.type='search';peopleField.placeholder='캐릭터 검색'
+    peopleField.autocomplete='off';peopleField.setAttribute('aria-label',peopleField.placeholder)
+    peopleInfo.setAttribute('role','status');peopleNote.setAttribute('role','status')
+    peopleFind.setAttribute('aria-controls',peopleSearch.id);peopleFind.setAttribute('aria-expanded','false')
+    peopleField.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopPropagation();findPeople(false)}
+    })
+    peopleField.addEventListener('input',()=>{
+      stopPeople();peopleMore.hidden=true
+      peopleTimer=setTimeout(()=>loadPeople(),200)
+    })
+    function findPeople(open){
+      peopleSearch.hidden=!open;peopleFind.setAttribute('aria-expanded',String(open))
+      if(!open&&peopleField.value){peopleField.value='';loadPeople()}
+      const focus=open?peopleField:peopleFind
+      focus.focus({preventScroll:true})
+      schedule()
+    }
+    function managePeople(){
+      const item=entries().find(t=>t.id==='characters')
+      if(item)openTab(item.id,item)
+      else route('/characters')
+    }
+    peopleSearch.append(peopleField,icon54('bj52Close','검색 닫기',()=>findPeople(false)))
+    peopleTools.append(peopleFind,icon54('characters','캐릭터 관리',managePeople))
+    peoplePanel.append(peopleSearch,peopleInfo,peopleList,peopleNote,peopleMore)
+    tools.append(findKey,create,folders,edit,trash,viewKey)
+    head.append(tabs,title,tools,peopleTools)
+    function switchTab(people){
+      if(!ok()||people===peopleActive||selection)return
+      clearExit55()
+      if(people)chatScroll=landing.scrollTop
+      peopleActive=people
+      for(const [key,panel,bar,active] of [[chatsKey,chatPanel,tools,!people],[peopleKey,peoplePanel,peopleTools,people]]){
+        panel.hidden=bar.hidden=!active
+        key.setAttribute('aria-selected',String(active));key.tabIndex=active?0:-1
+      }
+      if(people){
+        peopleInfo.hidden=true;landing.scrollTop=0
+        loadPeople()
+      }else{
+        stopPeople();peopleSearch.hidden=true;peopleField.value=''
+        peopleFind.setAttribute('aria-expanded','false')
+        landing.scrollTop=chatScroll
+        pump()
+      }
+      schedule()
+    }
+    function stopPeople(){
+      clearTimeout(peopleTimer)
+      peopleRequest?.abort();peopleRequest=null
+      peopleList.removeAttribute('aria-busy')
+    }
+    async function openPerson(c){
+      try{
+        await host.invoke({kind:'modal',id:'character_editor'},{id:c.id})
+      }catch{
+        if(!ok()||!peopleActive)return
+        peopleInfo.hidden=false
+        peopleInfo.replaceChildren(node('span','','캐릭터 설정을 열지 못했어요. 별지의 캐릭터 권한을 확인하세요.'),button('캐릭터 관리',managePeople))
+      }
+      schedule()
+    }
+    async function newChat(c){
+      if(!ok()||!peopleActive)return
+      if(releaseLayer(()=>newChat(c)))return
+      try{
+        await host.invoke({kind:'entity_action',id:'character_chat'},{characterId:c.id,mode:'new'})
+      }catch{
+        if(!ok())return
+        peopleInfo.hidden=false;peopleInfo.textContent='채팅을 열지 못했어요. 채팅 권한을 확인하세요.'
+      }
+      schedule()
+    }
+    function chatsFor(c){
+      const part=sheet54(c.name)
+      part.append(line54('j54plus','새 채팅',()=>{shut54();newChat(c)}))
+      for(const row of allRows)if(row.cid===c.id){
+        part.append(line54('room',row.title,()=>{shut54();route('/chat/:chatId',{chatId:row.id})}))
+      }
+    }
+    // Closing an editor must keep the current search, pagination and scroll anchor.
+    // A name/avatar edit is committed by the host after a two-second debounce.
+    let summaryTimer=0
+    const changedIds=new Set()
+    function afterEditor(editor){
+      if(!ok()||!editor.summaryChanged())return
+      changedIds.add(editor.id)
+      clearTimeout(summaryTimer)
+      summaryTimer=setTimeout(async()=>{
+        if(!ok())return
+        const ids=[...changedIds];changedIds.clear()
+        if(!selection)load()
+        for(const id of ids){
+          if(!ok()||!peopleActive)return
+          const entry=q('button[data-character="'+id+'"]',peopleList)?.parentElement
+          if(!entry)continue
+          try{
+            const c=await ctx.characters.get(id)
+            if(!ok()||!entry.isConnected||!peopleActive||c?.id!==id)continue
+            const batch=doc.createDocumentFragment()
+            rendered.delete(id);appendPerson(c,batch)
+            entry.replaceWith(batch)
+          }catch{}
+        }
+      },2450)
+    }
+    function appendPerson(c,batch,knownImage=''){
+      if(!validId(c?.id)||rendered.has(c.id))return
+      rendered.add(c.id)
+      const name=String(c.name||'').trim()||'이름 없는 캐릭터',person={id:c.id,name}
+      const entry=node('div','j55-entry j57-person'),row=button('',()=>openPerson(person),'j54-row')
+      title54(row,name+' 설정');row.dataset.character=c.id
+      const avatar=node('span','j54-avatar',Array.from(name)[0])
+      avatar.setAttribute('aria-hidden','true')
+      const src=knownImage||(validId(c.image_id)?'/api/v1/images/'+c.image_id+'?size=sm':
+        c.avatar_path?'/api/v1/characters/'+c.id+'/avatar?size=sm':'')
+      if(src){
+        const img=node('img');img.alt='';img.loading='lazy';img.decoding='async'
+        img.addEventListener('error',()=>img.remove(),{once:true});img.src=src;avatar.append(img)
+      }
+      const copy=node('span','j54-copy')
+      copy.append(node('strong','',name));row.append(avatar,copy)
+      const chat=icon54('room',name+' 채팅방',()=>chatsFor(person))
+      chat.setAttribute('aria-haspopup','dialog')
+      entry.append(row,chat);batch.append(entry)
+    }
+    // Query the user's own character summaries only when this tab is visible.
+    // Keep the library separate from recent rooms, including characters with no chats.
+    async function loadPeople(more=false){
+      if(!ok()||!peopleActive)return
+      stopPeople()
+      const req=peopleRequest=new AbortController()
+      const current=()=>ok()&&peopleActive&&req===peopleRequest
+      const term=peopleField.value.trim(),start=more?peopleOffset:0
+      const params=new URLSearchParams({filter:'all',sort:'name',direction:'asc',offset:String(start),limit:'60'})
+      if(term)params.set('search',term)
+      if(!more){peopleOffset=0;rendered.clear();peopleList.replaceChildren()}
+      peopleInfo.hidden=true;peopleMore.hidden=true;peopleNote.hidden=false
+      peopleList.setAttribute('aria-busy','true');peopleNote.textContent='캐릭터 목록을 불러오는 중…'
+      const timer=setTimeout(()=>req.abort(),15000)
+      try{
+        const r=await fetch('/api/v1/characters/summary?'+params,{
+          mode:'same-origin',credentials:'same-origin',cache:'no-store',signal:req.signal,headers:{Accept:'application/json'}
+        })
+        if(!r.ok)throw Error('CHARACTERS_UNAVAILABLE')
+        const page=await r.json()
+        if(!current())return
+        if(!Array.isArray(page?.data))throw Error('CHARACTERS_INVALID')
+        const batch=doc.createDocumentFragment(),before=rendered.size
+        for(const c of page.data)appendPerson(c,batch)
+        peopleList.append(batch)
+        peopleOffset=start+page.data.length
+        peopleMore.hidden=before===rendered.size||peopleOffset>=Number(page.total??peopleOffset)
+        peopleNote.hidden=rendered.size>0
+        peopleNote.textContent=term?'검색 결과가 없어요.':'아직 캐릭터가 없어요.'
+      }catch{
+        if(!current())return
+        if(!more){
+          const batch=doc.createDocumentFragment()
+          for(const row of allRows)if(row.who&&row.who.toLocaleLowerCase().includes(term.toLocaleLowerCase()))
+            appendPerson({id:row.cid,name:row.who},batch,row.image)
+          peopleList.append(batch)
+        }
+        peopleNote.hidden=false
+        peopleNote.replaceChildren(node('span','',more?'다음 목록을 불러오지 못했어요.':rendered.size?
+          '전체 목록을 불러오지 못해 대화한 캐릭터만 표시해요.':'캐릭터 목록을 불러오지 못했어요.'),
+          button('다시 시도',()=>loadPeople(more)),button('캐릭터 관리',managePeople))
+      }finally{
+        clearTimeout(timer)
+        if(current()){peopleList.removeAttribute('aria-busy');peopleRequest=null}
+      }
+    }
+
     search.id='bj56-search';search.hidden=true
     findKey.setAttribute('aria-controls',search.id);findKey.setAttribute('aria-expanded','false')
     function toggleFind(open){
@@ -2498,7 +2797,8 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
       }else b.click()
     })
     search.append(field,historyKey,icon54('bj52Close','검색 닫기',()=>toggleFind(false)))
-    box.append(head,search,sub,status,list,note,more)
+    chatPanel.append(search,sub,status,list,note,more)
+    box.append(head,chatPanel,peoplePanel)
     more.hidden=note.hidden=status.hidden=sub.hidden=true
     shell.setAttribute('bj54-home','');shell.insertBefore(box,header)
     function say(t){
@@ -2518,7 +2818,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','캐릭터별 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.6.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.7.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -2546,6 +2846,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
         if(selection)b.setAttribute('aria-checked',String(selected.has(id)))
         else b.removeAttribute('aria-checked')
       }
+      title.hidden=!selection;tabs.hidden=selection
       setText(title,selection?selected.size+'개 선택':'채팅 목록')
       create.hidden=selection
       edit.replaceChildren(icon(selection?'bj52Close':'j54check'))
@@ -2577,7 +2878,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
       }
     }
     function pump(){
-      if(!ok()||doc.hidden||hash()||inProgress.size>=2)return
+      if(!ok()||peopleActive||doc.hidden||hash()||inProgress.size>=2)return
       for(const [id,cell] of cells){
         if(inProgress.size>=2)break
         if(!cell.visible||inProgress.has(id)||times.has(id))continue
@@ -2645,7 +2946,9 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
       const copy=node('span','j54-copy'),name=node('strong','',row.title)
       name.title=row.title;copy.append(name)
       const subline=node('span','j54-detail'),time=node('time')
-      subline.append(node('span','',row.who!==row.title?row.who:''),time);copy.append(subline)
+      if(row.who&&row.who.normalize()!==row.title.trim().normalize())subline.append(node('span','',row.who))
+      else copy.classList.add('j57-single')
+      subline.append(time);copy.append(subline)
       b.append(avatar,copy);line.append(b)
       if(!selection){
         const menu=icon54('j54more',row.title+' 메뉴',()=>roomMenu(row))
@@ -2794,7 +3097,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
             const title=renamed54.get(id)?.name||roomTitle56(item)
             const image=validId(item.character_image_id)?'/api/v1/images/'+item.character_image_id+'?size=sm':
               item.character_avatar_path&&validId(item.character_id)?'/api/v1/characters/'+item.character_id+'/avatar?size=sm':''
-            items.set(id,{id,title,who,image,created:Number(item.created_at)||0,index:(title+' '+who).toLocaleLowerCase(),message_count:item.message_count})
+            items.set(id,{id,title,who,image,cid:item.character_id,created:Number(item.created_at)||0,index:(title+' '+who).toLocaleLowerCase(),message_count:item.message_count})
           }
           offset+=r.data.length;total=Number(r.total)||0
           if(!r.data.length||items.size===old)break
@@ -2942,7 +3245,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     doc.addEventListener('visibilitychange',resumed)
     window.addEventListener('hashchange',resumed)
     function dispose(){
-      disposed=true;version++
+      disposed=true;version++;stopPeople();clearTimeout(summaryTimer)
       clearInterval(stampTimer);clearTimeout(noticeTimer);clearTimeout(scrollTimer)
       observer?.disconnect();box.remove();shell.removeAttribute('bj54-home')
       doc.removeEventListener('visibilitychange',resumed);window.removeEventListener('hashchange',resumed)
@@ -2950,7 +3253,10 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
       if(pop54.open&&!busy54)shut54()
     }
     return {box,shell,dispose,load,isSelecting:()=>selection,cancel:()=>mode(false),resume:resumed,
-      searching:()=>!search.hidden,closeFind:()=>toggleFind(false)}
+      searching:()=>peopleActive?!peopleSearch.hidden:!search.hidden,
+      closeFind:()=>peopleActive?findPeople(false):toggleFind(false),
+      people:()=>peopleActive,showChats:()=>switchTab(false),
+      edited:afterEditor}
   }
   // Character drafts are owned by the host. Await its writes and compare the persisted fields.
   function syncEditor54(){
@@ -3049,6 +3355,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     }
     function change(e){
       const el=e.target
+      if(el===name||el.matches?.('input[type=file]'))summaryChanged=true
       if(!el.matches?.('textarea,input:not([type=file],[type=search],[type=hidden])'))return
       if(!remember(el))untracked=true
       revision++;attempt++;working=false;save.disabled=false
@@ -3111,7 +3418,8 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
       for(const g of all('[bj54-assist]',modal)){g.removeAttribute('bj54-assist');g.removeAttribute('bj54-hint')}
       if(editor54?.modal===modal)editor54=null
     }
-    return {id,modal,tabs,sync,dispose}
+    let summaryChanged=false
+    return {id,modal,tabs,sync,dispose,summaryChanged:()=>summaryChanged}
   }
   function dispose54(){
     home54?.dispose();editor54?.dispose();renamed54.clear()
@@ -3144,7 +3452,12 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
     syncReader(m)
     syncPanels53()
     syncHome54()
+    const previousEditor=editor54
     syncEditor54()
+    if(previousEditor&&!editor54){
+      floatingClose57()?.click()
+      home54?.edited(previousEditor)
+    }
     if(location.pathname==='/'&&!home54)syncLanding()
     if(prefs||q('body > div > [data-liquid-glass-surface]'))syncPreferences()
     if(m==='settings'&&!detail&&!page.hidden){
@@ -3262,7 +3575,7 @@ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!import
   const unwatch=ctx.ui?.events?.onDrawerChange?.(schedule)
   const onHistory=historyChanged
   function onKey(e){
-    if(dialogNode.open)return
+    if(dialogNode.open||editorModal57())return
     if(e.key==='Escape'&&reasonFromList&&isReason53()&&!e.defaultPrevented&&!q('[aria-modal=true]')){
       e.preventDefault();selectPage53('connections');return
     }
