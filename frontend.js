@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.2. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.5.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -42,6 +42,13 @@ export function setup(ctx) {
   const host=ctx.host?.surfaces
   const style=node('style'),theme=node('style')
   style.id='bj-style'
+  const toolsRowCSS='html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left])'
+  const inputCSS='html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]'
+  const profileCSS='html[bj-active] .connections-stack [data-component=ConnectionItem]'
+  const connectCSS='html[bj-active] .connections-stack'
+  const noticeCSS='html[bj-active] body>div>[role=alert][class*=toast]'
+  const settingsCSS='html[bj-active] [data-lumiverse-surface=viewport-drawer]'
+  const sheetCSS='html[bj-detail] [data-lumiverse-surface=viewport-drawer]'
   style.textContent=`html[bj-active] {
  --bj-bg:var(--lumiverse-bg,Canvas); --bj-paper:var(--lumiverse-bg-elevated,Canvas);
  --bj-fg:var(--lumiverse-text,CanvasText); --bj-brand:var(--lumiverse-primary,#805234);
@@ -96,12 +103,12 @@ html[bj-active] [data-part=drag-region]:has(#bj-logo)>:not(#bj-logo){display:non
 @media(max-width:330px){#bj-page .bj-grid{grid-template-columns:1fr}}
 @media(hover:hover){#bj-page button:hover,#bj-bar button:hover{background:var(--bj-tint)}#bj-logo:hover{text-decoration:underline;text-underline-offset:4px}}
 html[bj-detail] [data-app-root] > div:not([data-duo-drawer]):has(> [data-lumiverse-surface=viewport-drawer]){inset:var(--bj-top) 0 var(--bj-bottom)!important;transform:none!important;transition:none!important;width:100%!important;max-width:none!important;background:var(--bj-bg)!important}
-html[bj-detail] [data-lumiverse-surface=viewport-drawer]{width:100%!important;max-width:none!important;min-width:0!important;box-shadow:none!important;border:none!important;background:var(--bj-bg)!important;transition:none!important}
-html[bj-detail] [data-lumiverse-surface=viewport-drawer]>:is([data-spindle-mount=sidebar],[role=separator]){display:none!important}
-html[bj-detail] [data-lumiverse-surface=viewport-drawer]>:has([data-spindle-mount=drawer_header_actions]){width:100%!important;max-width:940px!important;margin:auto!important;height:100%!important}
-html[bj-detail] [data-lumiverse-surface=viewport-drawer] [class*=panelHeader]:has(>[class*=headerActions])>button:last-child{order:-1}
-html[bj-detail] [data-lumiverse-surface=viewport-drawer] [class*=panelHeader]:has(>[class*=headerActions])>button:last-child:before{content:'‹';font-size:26px}
-html[bj-detail] [data-lumiverse-surface=viewport-drawer] [class*=panelHeader]:has(>[class*=headerActions])>button:last-child svg{display:none}
+${sheetCSS}{width:100%!important;max-width:none!important;min-width:0!important;box-shadow:none!important;border:none!important;background:var(--bj-bg)!important;transition:none!important}
+${sheetCSS}>:is([data-spindle-mount=sidebar],[role=separator]){display:none!important}
+${sheetCSS}>:has([data-spindle-mount=drawer_header_actions]){width:100%!important;max-width:940px!important;margin:auto!important;height:100%!important}
+${sheetCSS} [class*=panelHeader]:has(>[class*=headerActions])>button:last-child{order:-1}
+${sheetCSS} [class*=panelHeader]:has(>[class*=headerActions])>button:last-child:before{content:'‹';font-size:26px}
+${sheetCSS} [class*=panelHeader]:has(>[class*=headerActions])>button:last-child svg{display:none}
 html[bj-active] body>[bj-list]{bottom:var(--bj-bottom)!important;max-height:calc(100% - var(--bj-bottom))!important}
 html[bj-active] body>[bj-list]>[role=dialog]{max-height:100%!important}
 html[bj-active] body>[bj-preferences]{inset:var(--bj-top) 0 var(--bj-bottom)!important;padding:0!important;background:var(--bj-bg)!important}
@@ -181,48 +188,48 @@ html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--
 @media (max-height:580px){html[bj-reader]{--b5-h:44px}}
 @media (max-height:320px){html[bj-reader]{--b5-h:36px}}
 @media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]:after{display:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > :not([data-spindle-mount]){flex:0 0 auto!important;min-width:0!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]){order:0!important;min-height:0!important;padding:0!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]:empty),
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_actions]) > :not([data-spindle-mount]),
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] [data-composer-action=persona] [class*=badge],
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left])>button[class*=attachBtn]{display:none!important}
+${inputCSS}{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
+${inputCSS}:before,${inputCSS}:after{display:none!important}
+${inputCSS} > :not([data-spindle-mount]){flex:0 0 auto!important;min-width:0!important}
+${inputCSS} > div:has(>[data-spindle-mount=chat_actions]){order:0!important;min-height:0!important;padding:0!important}
+${inputCSS} > div:has(>[data-spindle-mount=chat_actions]:empty),
+${inputCSS} > div:has(>[data-spindle-mount=chat_actions]) > :not([data-spindle-mount]),
+${inputCSS} [data-composer-action=persona] [class*=badge],
+${toolsRowCSS}>button[class*=attachBtn]{display:none!important}
 /* One writing surface, two utilities above and a right-aligned send row below. */
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){display:grid!important;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:auto auto 44px!important;align-items:center!important;box-sizing:border-box!important;gap:2px 0!important;width:100%!important;min-width:0!important;padding:4px 10px 9px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]):focus-within{border-color:var(--by4-ring,var(--b5-hot))!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair{display:flex!important;align-items:center!important;gap:2px!important;grid-area:1 / 1 / 2 / 2!important;justify-self:start!important;margin:0 0 0 -4px!important;padding:0!important;height:42px!important;pointer-events:auto}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;cursor:pointer!important;border:none!important;box-shadow:none!important;background:none!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:13px!important;touch-action:manipulation;color:var(--b5-quiet)!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.01em}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button{width:42px!important;height:42px!important;flex:0 0 42px!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button svg{width:20px!important;height:20px!important;stroke-width:1.85!important;pointer-events:none}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button[hidden]{visibility:hidden!important;pointer-events:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:disabled,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:disabled{opacity:.55!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:is(:active,[aria-expanded=true]),html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:is(:active,[aria-expanded=true]){background:var(--bj-tint)!important;color:var(--b5-hot)!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:focus-visible,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:focus-visible{outline:2px solid var(--b5-hot)!important;outline-offset:-2px!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [data-spindle-mount=chat_input_tools_left]{grid-area:1 / 2 / 2 / 3!important;max-width:100%!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [data-spindle-mount=chat_input_tools_right]{grid-area:1 / 3 / 2 / 5!important;max-width:100%!important;justify-self:end}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > div:has(>textarea[name=chat-message]){grid-area:2 / 1 / 3 / -1!important;min-width:0!important;align-self:stretch!important;width:auto!important;height:auto!important;max-height:none!important;margin:0 5px 0 6px!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:max(var(--b5-h),min(32dvh,232px))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(16px,calc(16.5px * var(--lumiverse-font-scale,1)),22px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) textarea[name=chat-message]{overflow-y:auto!important;resize:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model{grid-area:3 / 1 / 4 / 4!important;justify-self:end!important;max-width:100%!important;width:max-content!important;height:44px!important;min-height:44px!important;padding:0 12px!important;color:var(--b5-ink)!important;font-size:clamp(14px,calc(14px * var(--lumiverse-font-scale,1)),18px)!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model>span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > button.bj51-model:after,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:before,html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair button:after{content:none!important;display:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell]{grid-area:3 / 4 / 4 / 5!important;justify-self:end!important;align-self:center!important;width:44px!important;height:44px!important;min-width:0!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
+${toolsRowCSS}{display:grid!important;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:auto auto 44px!important;align-items:center!important;box-sizing:border-box!important;gap:2px 0!important;width:100%!important;min-width:0!important;padding:4px 10px 9px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
+${toolsRowCSS}:focus-within{border-color:var(--by4-ring,var(--b5-hot))!important}
+${toolsRowCSS} > .bj5-pair{display:flex!important;align-items:center!important;gap:2px!important;grid-area:1 / 1 / 2 / 2!important;justify-self:start!important;margin:0 0 0 -4px!important;padding:0!important;height:42px!important;pointer-events:auto}
+${toolsRowCSS} > .bj5-pair button,${toolsRowCSS} > button.bj51-model{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;cursor:pointer!important;border:none!important;box-shadow:none!important;background:none!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:13px!important;touch-action:manipulation;color:var(--b5-quiet)!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.01em}
+${toolsRowCSS} > .bj5-pair button{width:42px!important;height:42px!important;flex:0 0 42px!important}
+${toolsRowCSS} > .bj5-pair button svg{width:20px!important;height:20px!important;stroke-width:1.85!important;pointer-events:none}
+${toolsRowCSS} > .bj5-pair button[hidden]{visibility:hidden!important;pointer-events:none!important}
+${toolsRowCSS} > .bj5-pair button:disabled,${toolsRowCSS} > button.bj51-model:disabled{opacity:.55!important}
+${toolsRowCSS} > .bj5-pair button:is(:active,[aria-expanded=true]),${toolsRowCSS} > button.bj51-model:is(:active,[aria-expanded=true]){background:var(--bj-tint)!important;color:var(--b5-hot)!important}
+${toolsRowCSS} > .bj5-pair button:focus-visible,${toolsRowCSS} > button.bj51-model:focus-visible{outline:2px solid var(--b5-hot)!important;outline-offset:-2px!important}
+${toolsRowCSS} > [data-spindle-mount=chat_input_tools_left]{grid-area:1 / 2 / 2 / 3!important;max-width:100%!important}
+${toolsRowCSS} > [data-spindle-mount=chat_input_tools_right]{grid-area:1 / 3 / 2 / 5!important;max-width:100%!important;justify-self:end}
+${toolsRowCSS} > div:has(>textarea[name=chat-message]){grid-area:2 / 1 / 3 / -1!important;min-width:0!important;align-self:stretch!important;width:auto!important;height:auto!important;max-height:none!important;margin:0 5px 0 6px!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
+${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:max(var(--b5-h),min(32dvh,232px))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(16px,calc(16.5px * var(--lumiverse-font-scale,1)),22px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
+${toolsRowCSS} textarea[name=chat-message]{overflow-y:auto!important;resize:none!important}
+${toolsRowCSS} > button.bj51-model{grid-area:3 / 1 / 4 / 4!important;justify-self:end!important;max-width:100%!important;width:max-content!important;height:44px!important;min-height:44px!important;padding:0 6px 0 9px!important;color:var(--b5-quiet)!important;font-weight:550!important;font-size:clamp(9.5px,calc(9.5px * var(--lumiverse-font-scale,1)),14px)!important}
+${toolsRowCSS} > button.bj51-model>span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+${toolsRowCSS} > button.bj51-model:before,${toolsRowCSS} > button.bj51-model:after,${toolsRowCSS} > .bj5-pair button:before,${toolsRowCSS} > .bj5-pair button:after{content:none!important;display:none!important}
+${toolsRowCSS} > [class*=sendBtnShell]{grid-area:3 / 4 / 4 / 5!important;justify-self:end!important;align-self:center!important;width:44px!important;height:44px!important;min-width:0!important}
+${toolsRowCSS} > [class*=sendBtnShell] > button{position:relative!important;width:31px!important;height:31px!important;min-height:31px!important;min-width:31px!important;padding:0!important;border-radius:50%!important;overflow:visible!important;display:grid!important;place-items:center!important}
 /* The native hold, queue, spinner and stop graphics stay in place. */
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])) > svg{display:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])):before{content:"";display:block!important;width:25px;height:25px;pointer-events:none;background:currentColor;transform:rotate(-11deg);-webkit-mask:var(--bj51-paw) center/contain no-repeat;mask:var(--bj51-paw) center/contain no-repeat}
-@media(max-height:440px){html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]){padding-top:1px!important;padding-bottom:4px!important;row-gap:0!important}html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left]) > .bj5-pair{height:38px!important}}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:absolute!important;inset:auto 0 calc(100% + 6px)!important;width:100%!important;max-height:55dvh!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;background:var(--b5-bg)!important;border-radius:21px!important;color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;z-index:50!important;box-shadow:0 16px 64px #0c12372b!important;pointer-events:auto!important;font-family:var(--b5-font)!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float][popover]{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,450px)!important;max-width:calc(100vw - 22px)!important;max-height:min(74dvh,570px)!important;height:fit-content!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float]::backdrop{background:#101a364c}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > .bj5-cap{display:flex!important;align-items:center;gap:6px;padding:9px 10px 9px 17px;flex:none;border-bottom:1px solid var(--b5-line)}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > .bj5-cap strong{flex:1;font-size:16px;color:var(--b5-ink)}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] .bj5-cap button{cursor:pointer;padding:0 9px!important;width:auto!important;height:38px!important;min-width:0!important;border-radius:12px!important;border:none!important;background:var(--bj-tint)!important;color:var(--bj-hot)!important;font:600 14px/1.4 var(--b5-font)!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] .bj5-cap [hidden]{display:none!important}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;flex:1 1 auto}
-html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]>div{box-sizing:border-box!important;border:0!important;box-shadow:none!important;max-height:none!important;background:transparent!important;padding:12px!important;overflow:visible!important}
+${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])) > svg{display:none!important}
+${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])):before{content:"";display:block!important;width:18px;height:18px;pointer-events:none;background:currentColor;transform:rotate(-11deg);-webkit-mask:var(--bj51-paw) center/contain no-repeat;mask:var(--bj51-paw) center/contain no-repeat}
+@media(max-height:440px){${toolsRowCSS}{padding-top:1px!important;padding-bottom:4px!important;row-gap:0!important}${toolsRowCSS} > .bj5-pair{height:38px!important}}
+${inputCSS} > [data-composer-popover][bj5-float]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:absolute!important;inset:auto 0 calc(100% + 6px)!important;width:100%!important;max-height:55dvh!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;background:var(--b5-bg)!important;border-radius:21px!important;color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;z-index:50!important;box-shadow:0 16px 64px #0c12372b!important;pointer-events:auto!important;font-family:var(--b5-font)!important}
+${inputCSS} > [data-composer-popover][bj5-float][popover]{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,450px)!important;max-width:calc(100vw - 22px)!important;max-height:min(74dvh,570px)!important;height:fit-content!important}
+${inputCSS} > [data-composer-popover][bj5-float]::backdrop{background:#101a364c}
+${inputCSS} > [data-composer-popover][bj5-float] > .bj5-cap{display:flex!important;align-items:center;gap:6px;padding:9px 10px 9px 17px;flex:none;border-bottom:1px solid var(--b5-line)}
+${inputCSS} > [data-composer-popover][bj5-float] > .bj5-cap strong{flex:1;font-size:16px;color:var(--b5-ink)}
+${inputCSS} > [data-composer-popover][bj5-float] .bj5-cap button{cursor:pointer;padding:0 9px!important;width:auto!important;height:38px!important;min-width:0!important;border-radius:12px!important;border:none!important;background:var(--bj-tint)!important;color:var(--bj-hot)!important;font:600 14px/1.4 var(--b5-font)!important}
+${inputCSS} > [data-composer-popover][bj5-float] .bj5-cap [hidden]{display:none!important}
+${inputCSS} > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;flex:1 1 auto}
+${inputCSS} > [data-composer-popover][bj5-float] > [class*=popoverSlotInner]>div{box-sizing:border-box!important;border:0!important;box-shadow:none!important;max-height:none!important;background:transparent!important;padding:12px!important;overflow:visible!important}
 
 /* 5.2 • the handles stay outside the scrolling transcript. */
 html[bj-reader] [data-component=InputArea] .bj52-books svg{color:var(--b5-hot)}
@@ -234,13 +241,6 @@ html[bj-reader] #bj52-rails,html[bj-reader] #bj52-slide,html[bj-reader] #bj52-no
 }
 #bj52-rails[hidden],#bj52-slide[hidden],#bj52-slide [hidden],#bj52-rails [hidden],#bj52-note[hidden],html:not([bj-reader]) :is(#bj52-rails,#bj52-slide,#bj52-note){display:none!important}
 #bj52-rails{position:fixed;inset-inline:0;top:var(--r-mid,40%);height:0;pointer-events:none;z-index:37}
-#bj52-rails .bj52-handle{position:absolute;top:-29px;display:grid;place-items:center;width:38px;height:58px;border:0;box-shadow:none;padding:0;color:var(--r-act);margin:0;background:none;pointer-events:auto;touch-action:manipulation;cursor:pointer;isolation:isolate}
-#bj52-rails .bj52-handle:before{content:"";position:absolute;inset:6px 10px 6px -1px;background:var(--r-paper);border:1px solid var(--r-line);border-radius:0 15px 15px 0;box-shadow:1px 3px 11px #1727530a;z-index:-1}
-#bj52-rails .bj52-left{left:0;padding-right:12px}
-#bj52-rails .bj52-right{right:0;padding-left:12px}
-#bj52-rails .bj52-right:before{inset:6px -1px 6px 10px;border-radius:15px 0 0 15px}
-#bj52-rails .bj52-handle:active:before{background:var(--bj-tint)}
-#bj52-rails .bj52-handle svg{width:16px;height:16px;stroke-width:1.75}
 #bj52-rails .bj52-moon{display:block;position:absolute;top:0;left:50%;width:92px;height:62px;transform:translate(-50%,-50%);color:color-mix(in srgb,var(--b5-hot) 48%,var(--b5-bg));pointer-events:none;user-select:none}
 #bj52-slide{position:fixed;inset:0;z-index:92;background:#09142d38;display:flex;isolation:isolate;overscroll-behavior:contain;animation:bj52-fade .14s ease-out}
 #bj52-slide *{box-sizing:border-box}
@@ -291,10 +291,318 @@ html[bj52-size][bj-reader] body [data-component=MessageList] [data-message-id] :
 html[bj52-size][bj-reader] body [data-component=MessageList] [data-message-id] :is([data-message-prose],[class*=prose]) :is(p,blockquote,li,em,strong){font-size:inherit!important}
 html[bj-reader] .lmb-root[bj52-shelf] .lmb-entry-preview{max-height:none!important;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.68;font-size:var(--bj52-size,15px)}
 html[bj-active][bj-reader] body [data-component=InputArea] textarea[name=chat-message]::placeholder{color:var(--b5-quiet)!important;-webkit-text-fill-color:var(--b5-quiet)!important;opacity:.91!important}
-html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-handle:not(:focus-visible):not(:hover){width:24px;background:none}
-html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-handle:not(:focus-visible):not(:hover) svg{visibility:hidden}
-html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-handle:not(:focus-visible):not(:hover):before{inset:9px auto 9px 2px;width:4px;border:0;border-radius:5px;box-shadow:none;background:var(--r-act);opacity:.40}
-html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visible):not(:hover):before{left:auto;right:2px}
+/* 5.3 · The visible controls shrink independently of their touch targets. */
+html[bj-reader] body [data-component=InputArea] [class*=sendBtnShell]{display:grid!important;place-items:center!important}
+html[bj-reader] body [data-component=InputArea] [class*=sendBtnShell]>button:after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:auto}
+html[bj-reader] body [data-component=InputArea] [class*=sendBtnShell]>button>[class*=sendBtnIcon]{display:grid;place-items:center;margin:0!important}
+html[bj-reader] body [data-component=InputArea] .bj51-model>span{font-size:inherit!important;line-height:1.45!important;color:inherit!important;letter-spacing:.01em}
+#bj52-rails .bj52-handle{position:absolute;top:-23px;width:25px;height:46px;border:none!important;margin:0;padding:0;background:transparent!important;pointer-events:auto;touch-action:manipulation;cursor:pointer;box-shadow:none!important}
+#bj52-rails .bj52-left{left:0}
+#bj52-rails .bj52-right{right:0}
+#bj52-rails .bj52-handle:before{content:"";position:absolute;top:11px;width:3px;height:24px;border-radius:8px;background:#8c8c8c;opacity:.32;transition:opacity .15s}
+#bj52-rails .bj52-left:before{left:2px}
+#bj52-rails .bj52-right:before{right:2px}
+#bj52-rails .bj52-handle:is(:active,:focus-visible):before{opacity:.9}
+#bj52-rails .bj52-handle svg{display:none}
+html[bj-reader] :is([data-component=MinimalMessage],[data-component=BubbleMessage])[data-message-id] :is([class*=metaPill],[class*=metaWrap]){display:none!important}
+html[bj-reader] [data-component=MinimalMessage][data-part=user]:before,html[bj-reader] [data-component=MinimalMessage][data-part=user]:after{content:none!important;display:none!important}
+html[bj-reader] :is([data-component=MinimalMessage],[data-component=BubbleMessage]):has(.bj53-more)>:is([class*=actionsWrap],[data-component=BubbleActions]){display:none!important}
+html[bj-reader] [data-message-id] [class*=header]:has(>.bj53-more){position:relative!important;box-sizing:border-box;min-height:34px;align-items:center!important;flex-direction:row!important;padding-right:42px!important;max-width:100%;width:100%;min-width:0}
+html[bj-reader] [data-message-id] [class*=header]:has(>.bj53-more) :is([class*=name],[class*=headerLeft]){max-width:100%;min-width:0;overflow-wrap:anywhere}
+html[bj-reader] [data-message-id] [class*=header]>.bj53-more{position:absolute!important;top:50%;right:-3px;transform:translateY(-50%);width:42px!important;height:42px!important;display:grid!important;place-items:center;cursor:pointer;padding:0!important;box-shadow:none!important;background:none!important;color:var(--by4-soft,var(--bj-mid))!important;border:0!important;border-radius:50%;touch-action:manipulation}
+html[bj-reader] [data-message-id] button.bj53-more svg{width:19px;height:19px;stroke-width:3.2;pointer-events:none}
+html[bj-reader] [data-message-id] [class*=header]>.bj53-more:is(:active,:focus-visible){background:var(--bj-tint)!important}
+html[bj-active] #bj-tray[bj53-message]{width:min(440px,100%);border-radius:23px 23px 0 0;max-height:min(80dvh,590px)}
+#bj-tray .bj53-sheet{padding:0 17px calc(12px + var(--bj-safe))}
+#bj-tray .bj53-sheet .bj-tray-head{padding:10px 0 5px 10px;border-bottom:1px solid color-mix(in srgb,var(--bj-fg) 9%,transparent)}
+#bj-tray .bj53-sheet .bj-tray-head h2{font-size:16px;letter-spacing:-.025em}
+#bj-tray .bj53-sheet .bj-dismiss{display:grid;place-items:center}
+#bj-tray .bj53-list{display:flex;flex-direction:column;padding-top:4px}
+#bj-tray .bj53-item{display:flex;align-items:center;justify-content:flex-start!important;padding-inline:11px;text-align:start;width:100%;gap:15px;font-size:15px;font-weight:500;min-height:46px;color:var(--bj-fg);background:none;line-height:1.45}
+#bj-tray .bj53-item svg{width:18px;height:18px;flex-shrink:0;color:var(--bj-mid);stroke-width:1.7}
+#bj-tray .bj53-item.bj53-danger,#bj-tray .bj53-item.bj53-danger svg{color:color-mix(in srgb,#f04f54 74%,var(--bj-fg))}
+#bj-tray .bj53-item.bj53-danger{margin-top:5px;border-top:1px solid color-mix(in srgb,var(--bj-fg) 9%,transparent);border-radius:0}
+#bj-tray .bj53-item:is(:focus-visible,:active){background:var(--bj-tint)}
+html[bj-reader][bj-detail][bj-mobile]:not([bj-peek]) [data-app-root]>div:not([data-duo-drawer]):has(>[data-lumiverse-surface=viewport-drawer]){top:var(--b5-top)!important}
+/* Replace both older back-arrow decorations with a single chevron. */
+html[bj-active][bj-detail] [data-lumiverse-surface=viewport-drawer] [class*=panelHeader]:has(>[class*=headerActions])>button:last-child{display:grid!important;place-content:center!important;padding:0!important;position:static!important}
+html[bj-active][bj-detail] [data-lumiverse-surface=viewport-drawer] [class*=panelHeader]:has(>[class*=headerActions])>button:last-child:before{content:""!important;box-sizing:border-box;height:10px;width:10px;border:0;border-left:1.7px solid currentColor;border-bottom:1.7px solid currentColor;display:block;transform:rotate(45deg);margin-left:3px}
+html[bj-active] [bj53-tabs]{display:flex;align-items:center;gap:4px!important;padding:4px 9px!important;min-height:52px!important;flex-wrap:nowrap}
+html[bj-active] [bj53-tabs] [class*=panelHeaderMain]>h2{display:none!important}
+html[bj-active] [bj53-tabs] [class*=panelHeaderMain]{gap:1px;overflow:visible}
+html[bj-active] [bj53-tabs] [class*=headerActions]{margin-left:auto;min-width:0}
+.bj53-switch,.bj53-top-actions,.bj53-extra{display:flex;align-items:center;gap:0;max-width:100%}
+${settingsCSS} :is(.bj53-create,.bj53-tab,.bj53-fold,.bj53-vars,.bj53-more-reason){appearance:none!important;display:flex;align-items:center;justify-content:center;font-family:inherit!important;color:var(--bj-mid);background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;margin:0;padding:0;min-width:0;touch-action:manipulation;line-height:1.4}
+html[bj-active] [bj53-tabs] button.bj53-tab{position:relative;font-size:16px!important;font-weight:500;letter-spacing:-.025em;min-width:49px;min-height:42px;white-space:nowrap}
+html[bj-active] [bj53-tabs] button.bj53-tab[aria-pressed=true]{font-weight:730;color:var(--bj-fg)}
+html[bj-active] [bj53-tabs] button.bj53-tab[aria-pressed=true]:after{content:"";position:absolute;inset:auto 9px -5px;background:var(--bj-brand);height:2px;border-radius:3px}
+html[bj-active] [bj53-tabs] button.bj53-tab:disabled{opacity:.42}
+${settingsCSS} button.bj53-create{width:39px;height:42px;color:var(--bj-hot);padding:0!important;border-radius:12px}
+html[bj-active] button.bj53-create svg{width:18px!important;height:18px!important;stroke-width:1.75;pointer-events:none}
+html[bj-active] button.bj53-create:first-child svg{width:20px!important;height:20px!important}
+html[bj-active] button.bj53-create:disabled{opacity:.42}
+${settingsCSS} :is(.bj53-create,.bj53-tab,.bj53-fold,.bj53-vars):active{background:var(--bj-tint)!important}
+${settingsCSS} button.bj53-vars{padding:0 8px;font-size:13px;color:var(--bj-hot);min-height:40px;font-weight:620}
+html[bj-active] .bj53-current{font-size:13px;font-weight:570;color:var(--bj-hot);max-width:min(40vw,190px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:6px}
+@media(max-width:365px){
+ html[bj-active] [bj53-tabs]{gap:1px!important;padding-inline:5px!important}
+ html[bj-active] [bj53-tabs] button.bj53-create{width:35px}
+ html[bj-active] [bj53-tabs] [class*=guideButton]{display:none}
+}
+${connectCSS}{--bj53-line:color-mix(in srgb,var(--bj-fg) 10%,transparent);display:flex;flex-direction:column;gap:0!important;max-width:740px;width:100%;min-width:0;margin:0 auto;padding:3px 4px 20px;box-sizing:border-box}
+${connectCSS} [bj53-proxied]{display:none!important}
+${connectCSS}>:first-child{margin:0 0 14px;min-width:0}
+${connectCSS}>:first-child input{font-size:14px!important;min-width:0}
+${connectCSS}>[class*=manager]{margin-bottom:15px}
+${connectCSS} [class*=collection]{min-width:0}
+${connectCSS} [class*=items]{gap:5px}
+${connectCSS}>section:has(.bj53-fold){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--bj53-line)!important}
+${connectCSS}>section>.bj53-fold{justify-content:space-between!important;min-height:49px;font-size:14px;font-weight:570;letter-spacing:-.01em;padding-inline:5px!important;color:var(--bj-fg)!important}
+${connectCSS} .bj53-fold svg,.bj53-more-reason svg{width:16px;height:16px;stroke-width:1.7;color:var(--bj-mid)}
+${connectCSS} .bj53-fold[aria-expanded=true] svg,.bj53-more-reason[aria-expanded=true] svg{transform:rotate(180deg)}
+${connectCSS}>section:has(>.bj53-fold)>h3,
+${connectCSS}>section:has(>.bj53-fold[aria-expanded=false])>:not(.bj53-fold){display:none!important}
+${connectCSS}>section:has(>.bj53-fold[aria-expanded=true])>:not(.bj53-fold,.bj53-extra,h3){grid-column:1/-1;min-width:0;padding-bottom:11px}
+${connectCSS}>section>.bj53-extra{margin-left:8px}
+${connectCSS}>section>.bj53-extra .bj53-create{height:38px;width:36px}
+${profileCSS}:has(>[class*=itemRow]){border-radius:15px;min-width:0;border:1px solid transparent}
+${profileCSS}[class*=itemActive]{background:color-mix(in srgb,var(--bj-brand) 6%,var(--bj-paper))!important;border:1px solid color-mix(in srgb,var(--bj-brand) 19%,var(--bj-paper))!important}
+${profileCSS}>[class*=itemRow]{gap:0!important;padding:1px 4px;min-width:0}
+${profileCSS} [class*=itemBtn]{gap:9px;min-width:0;padding:11px 6px}
+${profileCSS} [class*=itemIcon]{width:28px;height:28px;flex:0 0 28px;border:none!important;background:transparent!important;color:var(--bj-mid);border-radius:50%!important}
+${profileCSS} [class*=itemName]{font-size:14.5px;letter-spacing:-.018em;font-weight:650}
+${profileCSS} [class*=itemMeta]{font-size:12px;line-height:1.6;color:var(--bj-mid);direction:ltr}
+${profileCSS} [bj53-label]{font-size:0!important;line-height:0!important;display:block}
+${profileCSS} [bj53-label]:before{content:attr(bj53-label);display:block;font-size:12px;line-height:1.6;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+${profileCSS} [class*=itemReasoningMeta],${profileCSS} [class*=itemCachingMeta]{display:none!important}
+${profileCSS} [class*=itemActions]{gap:0;display:flex}
+${profileCSS} [class*=itemActions]>button{border:0!important;box-shadow:none!important;min-width:34px!important;width:34px!important;height:40px!important;padding:0!important;display:grid;place-items:center;background:none!important;color:var(--bj-mid)}
+${profileCSS} [class*=itemActions]>button svg{width:16px;height:16px;stroke-width:1.75}
+${profileCSS} [class*=creditsBar]:not([class*=creditsHidden],[class*=nanoGpt]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 27px;align-items:center;gap:4px 14px;margin:0 12px!important;border-top:1px solid var(--bj53-line);padding:8px 0 10px!important}
+${profileCSS} [class*=creditsBar]:not([class*=nanoGpt])>[class*=creditCell]{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap;flex-direction:row;min-width:0;padding:0!important;border:none!important}
+${profileCSS} [class*=creditsBar]:not([class*=nanoGpt])>[class*=creditCell]:first-child{grid-column:1/3}
+${connectCSS} [class*=creditLabel]{font-size:11px;line-height:1.45;color:var(--bj-mid);letter-spacing:0}
+${connectCSS} [class*=creditValue]{font-size:12px;line-height:1.45;font-weight:540;min-width:0;white-space:normal!important;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+${connectCSS} [class*=creditsBar]:not([class*=nanoGpt])>[class*=creditsRefresh]{grid-row:1;grid-column:3;margin:0!important;width:27px;height:27px;display:grid;place-items:center;padding:0!important}
+${connectCSS} [class*=testMessage]{padding:6px 12px 10px;overflow-wrap:anywhere}
+@media(max-width:375px){
+ ${profileCSS} [class*=itemIcon]{display:none!important}
+ ${profileCSS} [class*=itemActions]>button{min-width:32px!important;width:32px!important}
+}
+html[bj-active] [class*=reasoningContent]:has(>.bj53-more-reason){display:flex;flex-direction:column;gap:12px;min-width:0}
+html[bj-active] [class*=reasoningContent]:has(>.bj53-more-reason)>[bj53-api]{order:-4}
+html[bj-active] [class*=reasoningContent]:has(>.bj53-more-reason)>[bj53-effort]{order:-3}
+html[bj-active] [class*=reasoningContent]:has(>.bj53-more-reason)>[class*=bindingBanner]{order:-2}
+html[bj-active] [class*=reasoningContent]>.bj53-more-reason{order:-1;width:100%;justify-content:space-between;padding:9px 0;font-size:14px;color:var(--bj-hot)}
+html[bj-active] [class*=reasoningContent]:not([bj53-expanded]):has(>.bj53-more-reason)>:not([bj53-api],[bj53-effort],[class*=bindingBanner],.bj53-more-reason){display:none!important}
+html[bj-active] [class*=reasoningContent] :is([class*=toggleDesc],[class*=bindingBannerText]){font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+html[bj-active] [class*=reasoningContent] select[name=reasoning-effort]{min-height:43px;max-width:100%;font-size:15px}
+/* Native transient messages keep their dismiss, progress and action behavior. */
+html[bj-active] body>div:has(>[role=alert][class*=toast]>[class*=iconWrap]){
+ position:fixed!important;inset:calc(var(--app-interactive-safe-top,env(safe-area-inset-top,0px)) + 9px) 0 auto!important;transform:none!important;margin:auto!important;max-width:min(394px,calc(100% - 30px))!important;width:100%!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;pointer-events:none;gap:7px;z-index:10050!important
+}
+${noticeCSS}:has(>[class*=iconWrap]){
+ --notice:var(--bj-brand);display:flex;box-sizing:border-box;align-items:flex-start;pointer-events:auto!important;min-width:0!important;width:100%!important;max-width:none!important;
+ border-radius:15px!important;border:1px solid color-mix(in srgb,var(--notice) 23%,var(--bj-paper))!important;box-shadow:0 5px 24px #1624481a!important;background:color-mix(in srgb,var(--notice) 4%,var(--bj-paper))!important;
+ color:var(--bj-fg)!important;padding:10px 11px!important;gap:9px!important;max-height:min(31dvh,195px);overflow:auto!important;overscroll-behavior:contain
+}
+${noticeCSS}[class*=error]{--notice:color-mix(in srgb,#ec4958 79%,var(--bj-fg))}
+${noticeCSS}[class*=success]{--notice:color-mix(in srgb,#159a72 76%,var(--bj-fg))}
+${noticeCSS}[class*=warning]{--notice:color-mix(in srgb,#d28a20 80%,var(--bj-fg))}
+${noticeCSS} [class*=iconWrap]{color:var(--notice)!important}
+${noticeCSS} [class*=iconWrap] svg{width:17px;height:17px}
+${noticeCSS} [class*=body]{min-width:0;flex:1}
+${noticeCSS} [class*=body]>div{font:500 12.5px/1.5 var(--by4-f,system-ui)!important;color:var(--bj-fg)!important;overflow-wrap:anywhere;word-break:keep-all}
+${noticeCSS} [class*=body]>[class*=title]{font-weight:700!important;font-size:13px!important}
+${noticeCSS} button{background:transparent!important;border:0!important;color:var(--bj-hot)!important}
+${noticeCSS} [class*=closeBtn]{margin:-5px -5px -5px 0;width:30px;height:30px;display:grid;place-content:center}
+${noticeCSS} [class*=progressBar]{background:var(--notice)!important;opacity:.44}
+${noticeCSS} [class*=progressTrack]{height:2px!important}
+html[bj-reader] #bj52-note{bottom:auto;top:calc(10px + var(--b5-top));font-size:13px;line-height:1.45;padding:10px 14px}
+html[bj-reader][data-theme-mode=dark] body [data-component=InputArea] [class*=sendBtnShell]>button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]){
+ background:var(--by4-ink-btn,#b7c9ff)!important;color:var(--by4-on,#121d3c)!important
+}
+/* A room is one line of the list. The host's grouped view stays mounted for history and character actions. */
+html[bj-active] body [bj54-home]>:is([data-component=LandingPageHeader],[data-component=LandingPageTabs],[data-component=LandingPageMain]){display:none!important}
+.j54-home,#bj54-pop,[bj54-editor],.j54-return{
+ --j54-ink:var(--by4-ink,var(--bj-fg));--j54-paper:var(--by4-sheet,var(--bj-paper));--j54-dim:var(--by4-soft,var(--bj-mid));--j54-act:var(--by4-accent,var(--bj-hot));
+ --j54-hair:color-mix(in srgb,var(--j54-ink) 12%,transparent);--j54-gray:color-mix(in srgb,var(--j54-ink) 65%,var(--j54-paper));
+ font-family:var(--by4-f,system-ui,sans-serif);color:var(--j54-ink);line-height:1.45;letter-spacing:-.018em
+}
+.j54-home{margin:0 auto;width:100%;max-width:700px;box-sizing:border-box;min-width:0;padding:0 0 30px}
+html[bj-active] body :where(.j54-home,#bj54-pop) button,html[bj-active] body button:is(.j54-return,.j54-ico,.j54-save,.j54-tabmenu,.j54-help){
+ appearance:none!important;font-family:inherit;font-size:15px;line-height:1.45;letter-spacing:inherit;cursor:pointer;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:inherit;padding:0;margin:0;min-width:0;touch-action:manipulation
+}
+html[bj-active] body :is(.j54-home,#bj54-pop) button:active,button.j54-ico:active{opacity:.6}
+html[bj-active] body :is(.j54-home,#bj54-pop) [hidden]{display:none!important}
+.j54-home :is(svg,time),#bj54-pop svg{flex:none}
+.j54-top,.j54-tools,.j54-find,.j54-sub,.j54-folder,.j54-cap,.j54-foot{display:flex;align-items:center;min-width:0}
+.j54-top,.j54-cap,.j54-sub{justify-content:space-between}
+.j54-top{gap:4px;min-height:48px}
+.j54-top h1{font-size:clamp(22px,6.4vw,26px);font-weight:700;margin:0;white-space:nowrap;letter-spacing:-.032em;line-height:1.3}
+html[bj-active] body :is(.j54-home,#bj54-pop) button.j54-ico{display:grid;place-items:center;width:clamp(39px,11vw,46px);height:44px;flex:none;color:var(--j54-dim)}
+.j54-ico svg{width:20px;height:20px;stroke-width:1.65}
+html[bj-active] body .j54-tools button.j54-ico:first-child{color:var(--j54-act)}
+html[bj-active] body :is(.j54-home,#bj54-pop) button.j54-danger{color:color-mix(in srgb,#e43d4c 73%,var(--j54-ink))}
+html[bj-active] body :is(#bj54-pop,.j54-home) button.j54-on{color:var(--j54-act);font-weight:650}
+.j54-find{margin-top:10px;gap:0;border-bottom:1px solid var(--j54-hair);padding:0 0 2px;color:var(--j54-gray)}
+.j54-find:focus-within{border-color:var(--j54-act)}
+.j54-find>svg{width:18px;height:18px;margin-left:2px}
+html[bj-active] .j54-find>input,#bj54-pop .j54-form>input{appearance:none!important;background:none!important;box-shadow:none!important;border:0!important;outline:none!important;color:var(--j54-ink)!important;font:400 15px/1.5 var(--by4-f,system-ui)!important;height:42px;min-width:0;padding:0 8px!important;flex:1}
+.j54-find input::placeholder{color:var(--j54-gray)}
+
+.j54-find button svg{width:18px;height:18px}
+.j54-sub{min-height:44px;color:var(--j54-dim);gap:12px;font-size:12px}
+html[bj-active] body .j54-home .j54-sub button{display:flex;align-items:center;min-height:42px;font-size:13px;gap:7px;color:var(--j54-act);overflow:hidden;white-space:nowrap}
+.j54-sub button span{overflow:hidden;text-overflow:ellipsis}
+.j54-sub>:last-child{flex:none}
+.j54-sub svg{width:16px;height:16px}
+.j54-list{display:block;width:100%}
+html[bj-active] body .j54-home button.j54-row{box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;min-height:80px;text-align:left;position:relative;padding:15px 1px!important}
+html[bj-active] body .j54-home button.j54-row+.j54-row{border-top:1px solid var(--j54-hair)!important}
+.j54-avatar{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--j54-act) 10%,var(--j54-paper));color:var(--j54-act);position:relative;overflow:hidden;font-size:19px;font-weight:600}
+.j54-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.j54-copy{min-width:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.j54-copy strong,.j54-detail>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.j54-copy strong{font-size:clamp(16px,calc(17px * var(--by4-scale,1)),22px);letter-spacing:-.018em;color:var(--j54-ink);font-weight:650;line-height:1.36}
+.j54-detail{display:flex;min-height:17px;align-items:flex-end;justify-content:space-between;gap:10px;font-size:13px;color:var(--j54-dim)}
+.j54-detail time{margin-left:auto;color:var(--j54-gray);font-size:11.5px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:0}
+.j54-tick{box-sizing:border-box;width:19px;height:19px;border:1.4px solid var(--j54-dim);border-radius:50%;display:grid;place-content:center;color:transparent;flex:none}
+.j54-tick svg{width:15px;height:15px;stroke-width:2.4}
+[aria-checked=true]>.j54-tick{border-color:var(--j54-act);color:var(--j54-act)}
+.j54-live{font-size:13px;color:var(--j54-act);padding:10px 0;overflow-wrap:anywhere}
+.j54-note{padding:12vh 0 0;text-align:center;color:var(--j54-dim);font-size:15px;display:flex;flex-direction:column;gap:15px}
+html[bj-active] body .j54-home button.j54-more,html[bj-active] body button.j54-return{display:flex;align-items:center;justify-content:center;width:100%;gap:9px;min-height:44px;color:var(--j54-act)}
+#bj54-pop{position:fixed;box-sizing:border-box;max-width:none;max-height:min(76dvh,650px);width:min(100%,470px);padding:0;inset:auto 0 0;margin:0 auto;background:var(--j54-paper);border:0;box-shadow:none;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain}
+#bj54-pop:not([open]){display:none!important}
+#bj54-pop::backdrop{background:#10192f59}
+#bj54-pop[aria-busy=true]{pointer-events:none;opacity:.86}
+#bj54-pop>section{padding:8px 22px calc(12px + var(--bj-safe,0px))}
+#bj54-pop h2{font-size:18px;font-weight:700;margin:0}
+#bj54-pop .j54-cap{position:sticky;top:0;z-index:1;min-height:54px;border-bottom:1px solid var(--j54-hair);margin-bottom:5px;background:var(--j54-paper)}
+#bj54-pop .j54-cap button{margin-right:-9px}
+html[bj-active] body #bj54-pop .j54-line{display:flex;align-items:center;min-height:49px;width:100%;text-align:left;gap:14px;overflow-wrap:anywhere}
+.j54-line svg{width:19px;height:19px}
+.j54-line small{font-size:12px;color:var(--j54-gray);margin-left:auto}
+#bj54-pop p,#bj54-pop li{font-size:14px;color:var(--j54-dim);overflow-wrap:anywhere;margin:8px 0}
+#bj54-pop .j54-names{padding:0 0 0 19px;max-height:32dvh;overflow:auto}
+#bj54-pop .j54-names li{color:var(--j54-ink)}
+#bj54-pop .j54-form>input{width:100%;border-bottom:1px solid var(--j54-act)!important;border-radius:0!important;margin:12px 0;box-sizing:border-box;font-size:16px!important}
+.j54-foot{justify-content:flex-end;gap:24px}
+html[bj-active] body #bj54-pop .j54-foot button{min-height:46px;font-weight:600}
+html[bj-active] body #bj54-pop .j54-foot>button:first-child:nth-last-child(3){margin-right:auto}
+.j54-form small{color:var(--j54-gray)}
+@media(max-width:359px){
+ .j54-top h1{font-size:21px}
+ html[bj-active] body .j54-tools button.j54-ico{width:36px}
+ html[bj-active] body .j54-home button.j54-row{gap:10px}
+ .j54-avatar{width:39px;height:39px;flex-basis:39px}
+ .j54-detail{gap:5px;font-size:12px}
+ .j54-detail time{font-size:11px}
+}
+.j55-entry{position:relative;min-width:0}
+.j55-entry+.j55-entry,.j55-folder+.j55-folder,.j55-folder+.j55-normal,.j55-section+.j55-normal{border-top:1px solid var(--j54-hair)}
+.j55-entry:has(.j55-actions) .j54-copy strong{padding-right:42px}
+html[bj-active] body .j54-home .j55-entry button.j55-actions{position:absolute;top:1px;right:0;display:flex;align-items:center;justify-content:flex-end;color:var(--j54-dim);width:44px;height:41px;opacity:1;padding-right:1px;z-index:1}
+.j55-actions svg{stroke-width:3.4;width:19px;height:19px}
+html[bj-active] body .j54-home .j55-section,html[bj-active] body .j54-home .j55-fold{font:inherit;color:var(--j54-dim);margin:0;display:flex;gap:7px;align-items:center;justify-content:flex-start;min-height:45px;box-sizing:border-box;width:100%;text-align:left;min-width:0;font-weight:650;font-size:13.5px;opacity:1}
+html[bj-active] body .j54-home .j55-section{min-height:49px;padding:5px 1px 0;letter-spacing:-.02em}
+.j55-section small,.j55-fold small{font-size:12px;letter-spacing:0;font-weight:400;color:var(--j54-gray);flex:none}
+.j55-section>svg,.j55-fold>svg:last-child{margin-left:auto;width:17px;height:17px}
+.j55-section[aria-expanded=true]>svg,.j55-fold[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+.j55-fhead{display:flex;align-items:center;gap:4px}
+html[bj-active] body .j54-home .j55-fold{font-size:15px;flex:1;gap:10px;min-height:46px;font-weight:550;color:var(--j54-ink)}
+.j55-fold>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.j55-fold>svg:first-child{width:18px;height:18px;color:var(--j54-act);stroke-width:1.65}
+.j55-fold>svg:last-child,.j55-fhead .j54-ico svg{width:16px;height:16px;color:var(--j54-gray)}
+html[bj-active] body .j54-home .j55-fhead button.j54-ico{display:flex;justify-content:flex-end;width:38px}
+.j55-folder .j55-entry{margin-left:12px}
+.j55-folder .j54-avatar{width:35px;height:35px;flex-basis:35px;font-size:16px}
+.j55-empty{font-size:13px;display:block;padding:4px 0 15px 28px;color:var(--j54-gray)}
+.j54-detail time{white-space:nowrap}
+.j54-detail>span{min-width:0}
+.j54-home .j54-note{padding-top:5vh}
+#bj54-pop .j54-cap h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#bj54-pop .j55-version{font-size:12px;color:var(--j54-gray);padding-block:14px 4px;margin:5px 0 0;border-top:1px solid var(--j54-hair)}
+@media(max-width:360px){.j55-folder .j55-entry{margin-left:5px}}
+html[bj-active] body #bj54-pop .j54-line{justify-content:flex-start;min-width:0}
+html[bj-active] body #bj54-pop .j54-line span{min-width:0;overflow-wrap:anywhere}
+html[bj-active] body #bj54-pop .j54-line svg{flex-shrink:0}
+/* Retain the native editor and all field handlers. */
+html[bj-active] body [bj54-editor]{
+ --j54-side:clamp(17px,5.4vw,30px);
+ border:0!important;background:var(--j54-paper)!important;box-shadow:0 12px 52px #0b193623!important;box-sizing:border-box;backdrop-filter:none!important
+}
+[bj54-editor] *{box-sizing:border-box}
+[bj54-editor]>[class*=header]{padding:15px var(--j54-side) 9px!important;gap:9px!important;min-width:0;border:0!important;background:transparent!important;align-items:center!important}
+[bj54-editor] [class*=avatarZone],[bj54-editor] [class*=avatarImg]{height:40px!important;width:40px!important;border:0!important;box-shadow:none!important}
+[bj54-editor] [class*=avatarFallback]{background:color-mix(in srgb,var(--j54-act) 8%,var(--j54-paper))!important;color:var(--j54-act)!important}
+html[bj-active] body [bj54-editor] input[class*=nameInput]{color:var(--j54-ink)!important;border:0!important;background:transparent!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.02em;box-shadow:none!important;height:38px!important;padding:2px 0!important;min-width:0}
+[bj54-editor] :is([class*=creatorText],[class*=savingIndicator]){font-size:12px!important;color:var(--j54-dim)!important}
+[bj54-editor] [class*=savingIndicator]{display:none!important}
+html[bj-active] [bj54-editor]>[class*=header] :is([class*=headerActions]>button,button:last-child:not([class*=export])){border:0!important;box-shadow:none!important;background:none!important;color:var(--j54-dim)!important;min-width:31px!important;width:35px!important;height:39px!important;padding:0!important}
+[bj54-editor]>[class*=header]>[class*=headerActions]{gap:0!important}
+[bj54-editor]>[class*=header] button svg{height:18px;width:18px;stroke-width:1.65}
+html[bj-active] [bj54-editor]>[class*=tabBar]{display:flex;gap:0;padding:0 calc(var(--j54-side) - 3px)!important;border:0!important;border-bottom:1px solid var(--j54-hair)!important;scrollbar-width:none;justify-content:space-between;align-items:stretch;overflow:auto!important;background:transparent!important}
+[bj54-editor]>[class*=tabBar]::-webkit-scrollbar{display:none}
+html[bj-active] body [bj54-editor]>[class*=tabBar]>button{
+ border-radius:0!important;box-shadow:none!important;background:transparent!important;position:relative;padding:0 3px!important;font-size:14.5px!important;color:var(--j54-dim)!important;
+ font-weight:500!important;min-height:46px;border:0!important;display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;line-height:1.4;letter-spacing:-.018em
+}
+html[bj-active] body [bj54-editor]>[class*=tabBar]>button:nth-of-type(n+4):not(.j54-tabmenu){display:none!important}
+html[bj-active] body [bj54-editor]>[class*=tabBar]>button:is([class*=tabActive],.j54-current){color:var(--j54-act)!important;font-weight:700!important}
+[bj54-editor]>[class*=tabBar]>button:is([class*=tabActive],.j54-current):after{content:"";position:absolute;height:2px;bottom:0;left:2px;right:2px;background:var(--j54-act)}
+.j54-tabmenu span{max-width:21vw;overflow:hidden;text-overflow:ellipsis}
+.j54-tabmenu svg{height:15px;width:15px;margin-left:3px}
+html[bj-active] body [bj54-editor]>[class*=tabContent]{min-height:0;min-width:0;gap:0!important;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--j54-side) 22px!important;scroll-padding:12px 0 26px;background:transparent!important}
+[bj54-editor]>[class*=tabContent]>:not([class*=fieldGroup]){margin-block:10px}
+[bj54-editor]>[class*=tabContent]>[class*=fieldGroup]{padding:16px 0 12px;min-width:0;gap:6px!important;flex-shrink:0}
+[bj54-editor]>[class*=tabContent]>[class*=fieldGroup]+[class*=fieldGroup]{border-top:1px solid var(--j54-hair)}
+[bj54-editor] [class*=fieldLabel]:not([class*=fieldLabelRow]){font-size:15.5px!important;letter-spacing:-.015em;font-weight:650!important;display:inline-flex;align-items:center;gap:4px;color:var(--j54-ink)!important}
+[bj54-editor] :is([class*=headerRow],[class*=fieldLabelRow]){min-height:32px;gap:3px;flex-wrap:wrap}
+[bj54-editor] [class*=fieldGroup] :is([class*=headerRow],[class*=fieldLabelRow]) button{
+ border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--j54-dim)!important;
+ padding:3px 4px!important;display:inline-flex;align-items:center;gap:4px;font-size:12px!important;min-height:30px;font-weight:500!important
+}
+[bj54-editor] [class*=fieldGroup] [class*=headerActions]{display:flex;gap:4px;flex-wrap:wrap}
+[bj54-editor] [class*=fieldGroup] button:disabled{opacity:.53}
+html[bj-active] body [bj54-editor] button.j54-help{width:27px;min-height:30px;color:var(--j54-gray)!important;display:inline-grid;place-items:center}
+.j54-help svg{width:15px;height:15px}
+[bj54-assist]:not([bj54-hint])>[class*=fieldHelper]{display:none!important}
+[bj54-assist]>[class*=fieldHelper]{font-size:13px!important;color:var(--j54-dim)!important;line-height:1.55}
+html[bj-active] body [bj54-editor] textarea[class*=fieldTextarea]{
+ background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;resize:vertical;min-height:84px;max-height:48dvh;
+ font-size:max(16px,calc(16px * var(--by4-scale,1)))!important;line-height:1.7!important;color:var(--j54-ink)!important;
+ padding:4px 31px 7px 0!important;letter-spacing:-.012em;word-break:normal;overflow-wrap:anywhere;outline:none!important;width:100%
+}
+html[bj-active] body [bj54-editor] textarea[class*=fieldTextarea][rows="5"]{min-height:122px}
+html[bj-active] body [bj54-editor] :is(textarea[class*=fieldTextarea],input[class*=nameInput]):focus{box-shadow:0 1px var(--j54-act)!important}
+[bj54-editor] textarea::placeholder{color:var(--j54-gray)!important;opacity:.95!important}
+[bj54-editor] textarea[class*=fieldTextarea]~button,[bj54-editor] [class*=expandBtn]{color:var(--j54-dim)!important;border:none!important;background:transparent!important;box-shadow:none!important}
+[bj54-editor] .j54-state{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;border-top:1px solid var(--j54-hair);padding:3px var(--j54-side) calc(4px + env(safe-area-inset-bottom,0px));background:var(--j54-paper)}
+.j54-state>span{font-weight:400;font-size:12.5px;color:var(--j54-dim);word-break:keep-all;overflow-wrap:anywhere}
+.j54-state [data-flag=ok]{color:var(--by4-teal,var(--j54-act))}
+.j54-state [data-flag=error]{color:color-mix(in srgb,#ed3d4f 70%,var(--j54-ink))}
+html[bj-active] body [bj54-editor] button.j54-save{display:flex;min-height:45px;min-width:63px;align-items:center;justify-content:flex-end;gap:6px;font-size:16px;font-weight:700;color:var(--j54-act)}
+.j54-save svg{width:18px;height:18px;stroke-width:2}
+.j54-save:disabled{opacity:.65}
+@media(max-width:700px){
+ html[bj-active] [bj54-editor]>[class*=header]{flex-wrap:nowrap!important;gap:5px!important}
+ [bj54-editor] [class*=headerActions] [class*=desktopHeaderAction]{display:none!important}
+ [bj54-editor] [class*=headerActions] [class*=mobileActionMenu]{display:inline-flex!important}
+ [bj54-editor]>[class*=header]>button:last-child{margin-right:-6px}
+ html[bj-active] body [bj54-editor] textarea[class*=fieldTextarea]{resize:none}
+}
+@media(max-width:359px){
+ html[bj-active] body [bj54-editor]>[class*=tabBar]>button{font-size:13px!important}
+ [bj54-editor] [class*=fieldGroup] :is([class*=headerRow],[class*=fieldLabelRow]) button{font-size:11px!important;padding-inline:2px!important}
+}
+html[bj-active] body:has([bj54-editor]) :is(#bj-bar,#bj-head){visibility:hidden!important;pointer-events:none!important}
+html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){position:fixed!important;inset:0!important;z-index:10001!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box}
+@media(max-width:700px){
+ html[bj-active] body [class*=backdrop]:has(>[bj54-editor]){padding:0!important}
+ html[bj-active] body [bj54-editor]{max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important}
+}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -345,6 +653,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
   const dismissDrawer=()=>q('[data-spindle-mount=drawer_header_actions]')?.parentElement?.nextElementSibling?.click()
   const general=()=>q('[data-spindle-mount=sidebar_bottom] + button')
   function closePanels(){
+    reasonFromList=false
     closeSide(false)
     closeSheet()
     if(isOpen())dismissDrawer()
@@ -444,8 +753,8 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
         for(const item of r.data){
           if(!validId(item.id))continue
           const b=button('',()=>route('/chat/:chatId',{chatId:item.id}),'bj-chat')
-          const title=node('span','',item.character_name||item.name||'대화방')
-          if(item.name&&item.name!==item.character_name)title.append(node('small','',item.name))
+          const title=node('span','',item.name||item.character_name||'대화방')
+          if(item.character_name&&item.name!==item.character_name)title.append(node('small','',item.character_name))
           b.append(title,node('small','',(item.message_count||0)+'개 메시지'))
           body.append(b)
         }
@@ -553,6 +862,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
   doc.body.append(dialogNode)
   function pick(title,list){
     if(!list.length||dialogNode.open)return
+    dialogNode.removeAttribute('bj53-message')
     const sheet=node('section'),cap=node('div','bj-tray-head'),name=node('h2','',title)
     name.id='bj-tray-name'
     const close=button('닫기',closeSheet,'bj-dismiss')
@@ -599,6 +909,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     if(!name||/^(?:연결|선택|전환|connection|none|없음)$/i.test(name))return '모델 선택'
     if(/(?:^|[\s/:_.-])carbon(?:$|[\s/:_.()-])|카본/i.test(name))return 'Carbon'
     const short=name.split('/').pop().replace(/:(?:free|flex|nitro|floor|exacto|tee|batch|online|extended)$/i,'').replace(/-(?:20\d{6}|20\d\d-\d\d-\d\d|\d{4})$/,'')
+    if(/(?:^|[-_\s])gemma(?:\d|[-_\s]|$)/i.test(short))return 'Gemma'
     if(/^deepseek[-\s]/i.test(short))return short.split(/[\s-]+/).map((x,i)=>i?x[0]?.toUpperCase()+x.slice(1):'DeepSeek').join(' ')
     return short.replace(/[-_]/g,' ').replace(/\b(?:flash|pro|mini|sonnet|opus|gemini|claude|haiku|lite)\b/gi,x=>x[0].toUpperCase()+x.slice(1)).replace(/\bgpt\b/ig,'GPT').trim()||'모델 선택'
   }
@@ -628,6 +939,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     const top=q(topTools)
     const nativeTop=top?all(':scope > button',top):[]
     const select=nativeTop.find(b=>q('svg.lucide-list-checks,[class*="list-checks"]',b)||/메시지\s*선택|선택 모드 종료|select messages|exit selection/i.test(nativeLabel(b)))||getButton('selectMessages')
+    add(infoKey,'대화방 정보')
     add(select,sel?'선택 종료':'메시지 선택')
     add(q(portraitSel),'캐릭터 보기')
     for(const b of nativeTop)if(b!==select)add(b,nativeLabel(b)||'대화 탐색')
@@ -689,8 +1001,12 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
   moon.setAttribute('class','bj52-moon');moon.setAttribute('viewBox','0 0 96 58')
   moon.setAttribute('stroke-width','1.55')
   const leftKey=iconKey('room','채팅 목록 열기',()=>openSide('left'),'bj52-handle bj52-left')
-  const rightKey=iconKey('bj52Info','대화방 정보 열기',()=>openSide('right'),'bj52-handle bj52-right')
+  const infoKey=button('대화방 정보',()=>openSide('right'))
+  infoKey.hidden=true
+  rails.append(infoKey)
+  const rightKey=iconKey('loom','프리셋 설정 열기',openRoomPresets,'bj52-handle bj52-right')
   for(const b of [leftKey,rightKey]){b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',shade.id)}
+  rightKey.removeAttribute('aria-controls')
   rails.append(leftKey,moon,rightKey)
   doc.body.append(rails,shade,notice)
   let sideKey='',sideEpoch=0,findTimer=0,noteTimer=0,shelfTimer=0,shelfActive=null
@@ -976,8 +1292,9 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
         const context=originChat()
         if(context.chatId&&context.chatId!==id)throw Error('ROOM_CHANGED')
         const updated=await ctx.chats.update(id,{name})
+        if(updated?.id===id&&updated.name===name)renamed54.set(id,{name,at:millis54(updated.updated_at)||Date.now()})
         if(!here())return
-        if(!updated||updated.id!==id||typeof updated.name!=='string')throw Error('NO_CONFIRMATION')
+        if(!updated||updated.id!==id||updated.name!==name)throw Error('NO_CONFIRMATION')
         input.value=initial=updated.name
         status('방 이름을 저장했어요.')
       }catch(e){
@@ -1128,15 +1445,310 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     person.b.disabled=!liveBtn(extras)&&!liveBtn(p)&&!personaEntry()
     model.b.disabled=!liveBtn(m)&&!entries().some(x=>x.id==='connections')
     model.b.title=raw||m?.title||'모델 전환'
-    model.b.setAttribute('aria-label','창작 모델 변경 · '+modelName)
+    model.b.setAttribute('aria-label','창작 모델 변경 · '+(raw||modelName))
     person.b.setAttribute('aria-label','페르소나 설정 · '+name)
     if(pair.parentNode!==row)row.prepend(pair)
     if(model.b.parentNode!==row)row.insertBefore(model.b,q(':scope > [class*=sendBtnShell]',row))
   }
+  // 5.3. Controls are views onto the host's current buttons. No API keys, prompts or settings are copied.
+  const msg53=':is([data-component=MinimalMessage],[data-component=BubbleMessage])[data-message-id]'
+  const msgBar53=':scope > [class*=actionsWrap],:scope > [data-component=BubbleActions]'
+  const msgButtons53=card=>{
+    const parent=q(msgBar53,card)
+    return parent?all('button',parent).filter(b=>!b.hidden&&!b.closest('[hidden]')):[]
+  }
+  let pendingMessages53=true
+  const changedRows53=new Set()
+  function inspectAdded53(records){
+    if(!roomKey||pendingMessages53)return
+    for(const r of records){
+      if(r.type!=='childList'||!r.target.closest||r.target.closest('[data-message-prose],#bj-tray,[data-component=InputArea]'))continue
+      const row=r.target.closest(msg53)
+      if(row){changedRows53.add(row);continue}
+      for(const n of r.addedNodes){
+        if(n.nodeType!==1||n.matches('.bj53-more,svg'))continue
+        if(n.matches(msg53))changedRows53.add(n)
+        else if(n.childElementCount&&n.closest('[data-component=ChatView]'))for(const m of all(msg53,n))changedRows53.add(m)
+        else if(n.matches('[data-component=ChatView]')||q('[data-component=ChatView]',n))pendingMessages53=true
+      }
+    }
+  }
+  function decorateLog53(view){
+    const rows=pendingMessages53?all(msg53,view):changedRows53
+    pendingMessages53=false
+    for(const card of rows){
+      if(!card.isConnected)continue
+      const hdr=q('[data-spindle-mount=message_header]',card)?.parentElement||q(':scope > [class*=bubble] > [class*=header]',card)
+      const old=q('.bj53-more',card)
+      if(!hdr||!msgButtons53(card).length){old?.remove();continue}
+      if(old&&old.parentElement===hdr)continue
+      old?.remove()
+      const b=iconKey('more','메시지 메뉴',e=>{
+        e.stopPropagation()
+        if(!dialogNode.open&&card.isConnected)logMenu53(card)
+      },'bj53-more')
+      b.setAttribute('aria-haspopup','dialog')
+      b.setAttribute('aria-controls','bj-tray')
+      hdr.append(b)
+    }
+    changedRows53.clear()
+  }
+  // Generate the menu only on demand. Reuse the original actions even for copy, fork and deletion.
+  function logMenu53(card){
+    const id=card.dataset.messageId
+    const sheet=node('section','bj53-sheet'), list=node('div','bj53-list'), cap=node('div','bj-tray-head')
+    const title=node('h2','','메시지 메뉴')
+    title.id='bj-tray-name'
+    cap.append(title,iconKey('bj52Close','닫기',closeSheet,'bj-dismiss'))
+    sheet.append(cap,list)
+    const native=msgButtons53(card)
+    if(!native.length)return
+    for(const original of native){
+      const label=original.title||nativeLabel(original)||'추가 기능'
+      const glyph=q('svg',original)
+      const danger=/삭제|delete/i.test(label)||glyph?.matches('[class*=trash]')
+      const b=button('',()=>{
+        const active=card.isConnected&&card.dataset.messageId===id&&card.contains(original)&&liveBtn(original)
+        closeSheet()
+        if(active)original.click()
+        else if(roomKey)notifyRoom('메시지가 변경됐어요. 메뉴를 다시 열어 주세요.')
+        schedule()
+      },'bj53-item')
+      b.disabled=!liveBtn(original)
+      if(danger)b.classList.add('bj53-danger')
+      const g=glyph?.cloneNode(true)||icon('more')
+      g.removeAttribute('id');g.setAttribute('aria-hidden','true')
+      b.append(g,node('span','',label));list.append(b)
+    }
+    peekOff()
+    dialogNode.setAttribute('bj53-message','')
+    dialogNode.replaceChildren(sheet)
+    dialogNode.showModal()
+    dialogNode.scrollTop=0
+    schedule()
+  }
+  function openRoomPresets(){
+    if(!canRead())return
+    peekOff()
+    const target=entries().find(t=>t.id==='loom')
+    if(target){openTab('loom',target);return}
+    const variables=getButton('promptVariables')
+    if(liveBtn(variables))variables.click()
+    else notifyRoom('프리셋 탭을 찾지 못했어요. 설정에서 프리셋을 표시해 주세요.')
+  }
+  // The preset editor and the reasoning editor have different host tab IDs (loom / presets).
+  const route53=id=>all(tabSel).find(b=>b.dataset.tabId===id)
+  const pane53=()=>q(drawer+' [data-spindle-mount=drawer_header_actions]')?.parentElement?.parentElement
+  const stack53=()=>q(drawer+' .connections-stack')
+  const isReason53=()=>isOpen()&&!stack53()&&!!(q(drawer+' [name="reasoning-effort"]')||route53('presets')?.matches('[class*=tabBtnActive]'))
+  let reasonFromList=false,header53=null,restoreScroll53=0,returnList53=false
+  const switch53=node('div','bj53-switch'), actions53=node('div','bj53-top-actions')
+  const modelTab53=button('연결',()=>selectPage53('connections'),'bj53-tab')
+  const thinking53=button('추론',()=>selectPage53('presets'),'bj53-tab')
+  switch53.append(modelTab53,thinking53)
+  const reasonModel53=node('span','bj53-current')
+  const vars53=button('프롬프트 변수',()=>{
+    const b=getButton('promptVariables')
+    if(liveBtn(b))b.click()
+  },'bj53-vars')
+  function editing53(stack){
+    return !!q('[class*=formActions],input[type=password],form,[class*=collection] input:not([type=checkbox],[type=hidden],[type=radio],[type=file],[type=range])',stack)
+  }
+  function selectPage53(id){
+    const trigger=route53(id)
+    if(!trigger||trigger.disabled)return
+    if(id==='presets'){
+      if(!stack53())return
+      if(editing53(stack53())){
+        thinking53.title='연결 편집을 저장하거나 취소한 뒤 열어 주세요'
+        return
+      }
+      restoreScroll53=header53?.nextElementSibling?.scrollTop||0
+      reasonFromList=true
+    }else{
+      if(stack53())return
+      returnList53=reasonFromList
+      reasonFromList=false
+    }
+    trigger.click();schedule()
+  }
+  function resetHeader53(){
+    bindConnections53(null)
+    header53?.removeAttribute('bj53-tabs')
+    header53?.removeAttribute('bj53-preset')
+    for(const n of [switch53,actions53,vars53,reasonModel53])n.remove()
+    header53=null
+  }
+  function back53(e){
+    if(!reasonFromList||!isReason53()||!header53||!e.target.closest)return
+    if(e.target.closest('button')===header53.lastElementChild){
+      e.stopImmediatePropagation();e.preventDefault();selectPage53('connections')
+    }
+  }
+  doc.addEventListener('click',back53,true)
+  function drawCreates53(bar,here){
+    if(!bar){if(here.childElementCount)here.replaceChildren();here._bj53bar=null;return}
+    const buttons=all('button',bar)
+    const sig=buttons.map(b=>nativeLabel(b)+':'+!!b.disabled).join('|')
+    if(here._bj53bar===bar&&here._bj53sig===sig&&buttons.every((b,i)=>here.children[i]?._bj53native===b))return
+    here._bj53sig=sig;here._bj53bar=bar
+    here.replaceChildren()
+    for(const action of buttons){
+      const name=nativeLabel(action)
+      const proxy=button('',()=>{
+        if(action.isConnected&&liveBtn(action)){
+          action.click()
+          if(here===actions53&&header53?.nextElementSibling)header53.nextElementSibling.scrollTop=0
+          schedule()
+        }
+      },'bj53-create')
+      proxy._bj53native=action
+      proxy.append(q('svg',action)?.cloneNode(true)||icon('other'))
+      proxy.title=name;proxy.setAttribute('aria-label',name)
+      proxy.disabled=action.disabled;here.append(proxy)
+    }
+    bar.toggleAttribute('bj53-proxied',!!buttons.length)
+  }
+  function section53(s){
+    const title=q(':scope > h3',s)
+    if(!title)return
+    let fold=q(':scope > .bj53-fold',s)
+    if(!fold){
+      fold=button('',()=>{
+        const open=fold.getAttribute("aria-expanded")!=="true"
+        s.toggleAttribute("bj53-expanded",open)
+        s.toggleAttribute("bj53-closed",!open&&!!s.closest("[bj53-searching]"))
+        fold.setAttribute('aria-expanded',String(open))
+      },'bj53-fold')
+      fold.append(node('span','',title.textContent),icon('bj53Down'))
+      fold.setAttribute('aria-expanded','false')
+      s.prepend(fold)
+    }
+    const toolbar=q('[class*=toolbar]:has([class*=createBtn])',s)
+    if(toolbar){
+      let block=q(':scope > .bj53-extra',s)
+      if(!block){block=node('div','bj53-extra');s.insertBefore(block,title)}
+      drawCreates53(toolbar,block)
+    }
+  }
+  paths.bj53Down='m6 9 6 6 6-6'
+  let watchingStack53=null
+  const watchConnections53=new MutationObserver(schedule)
+  function bindConnections53(stack){
+    if(watchingStack53===stack)return
+    if(watchingStack53)delete watchingStack53._bj53query
+    watchConnections53.disconnect()
+    watchingStack53=stack
+    if(stack)watchConnections53.observe(stack,{subtree:true,attributes:true,attributeFilter:['hidden','disabled'],characterData:true})
+  }
+  function labelConnections53(stack){
+    for(const meta of all('[data-component=ConnectionItem] [class*=itemMeta]',stack)){
+      const full=meta.textContent.trim()
+      // Keep provider and full ID in the host DOM. Shorten only the secondary line.
+      const match=/^openrouter\s+\/\s+(?:[^/\s]+\/)?(.+)$/i.exec(full)
+      if(!match){meta.removeAttribute('bj53-label');continue}
+      if(meta.getAttribute('bj53-label')!==match[1])meta.setAttribute('bj53-label',match[1])
+    }
+  }
+  function search53(){
+    const stack=stack53()
+    if(!stack)return
+    const query=q(':scope > input,:scope > :first-child input',stack)?.value?.trim()||''
+    const changed=stack._bj53query!==query
+    stack._bj53query=query
+    if(stack.hasAttribute('bj53-searching')!==!!query)stack.toggleAttribute('bj53-searching',!!query)
+    for(const s of all(':scope > section',stack)){
+      const fold=q('.bj53-fold',s)
+      if(!fold)continue
+      const hasMatch=!!query&&!!q('[class*=entry]:not([hidden]),[data-connection-placement=recent]>div:not([hidden])',s)
+      s.toggleAttribute('bj53-hit',!!query&&hasMatch)
+      if(changed||!query)s.removeAttribute('bj53-closed')
+      const forced=!!query&&hasMatch&&!s.hasAttribute('bj53-closed')
+      fold.setAttribute('aria-expanded',String(forced||s.hasAttribute('bj53-expanded')))
+    }
+  }
+  const onSearch53=e=>{if(e.target.closest?.('.connections-stack'))schedule()}
+  doc.addEventListener('input',onSearch53,true)
+  function reasonFields53(){
+    const area=q(drawer+' [class*=reasoningContent]')
+    if(!area)return
+    const effort=q('select[name=reasoning-effort]',area)?.parentElement
+    const api=q(':scope > [class*=tagRow] + [class*=toggleRow] + [class*=toggleRow]',area)
+    if(!effort||!api)return
+    api.setAttribute('bj53-api','')
+    effort.setAttribute('bj53-effort','')
+    let toggle=q('.bj53-more-reason',area)
+    if(!toggle){
+      toggle=button('',()=>{
+        const open=area.toggleAttribute('bj53-expanded')
+        toggle.setAttribute('aria-expanded',String(open))
+      },'bj53-more-reason')
+      toggle.append(node('span','','세부 설정'),icon('bj53Down'))
+      toggle.setAttribute('aria-expanded','false')
+      area.append(toggle)
+    }
+  }
+  function syncPanels53(){
+    const head=isOpen()&&pane53()
+    if(!head){
+      resetHeader53();reasonFromList=false;returnList53=false
+      return
+    }
+    if(head!==header53){resetHeader53();header53=head}
+    const controls=head.querySelector('[data-spindle-mount=drawer_header_actions]')?.parentElement
+    const main=q(':scope > [class*=panelHeaderMain]',head)
+    const stack=stack53()
+    bindConnections53(stack)
+    const reason=isReason53()
+    const loom=route53('loom')?.matches('[class*=tabBtnActive]')
+    if(!controls||!main)return
+    if(!stack&&!reason){
+      switch53.remove();actions53.remove();reasonModel53.remove();head.removeAttribute('bj53-tabs')
+      if(loom&&liveBtn(getButton('promptVariables'))&&roomKey){
+        if(vars53.parentElement!==controls)controls.append(vars53)
+        head.toggleAttribute('bj53-preset',true)
+      }else{vars53.remove();head.removeAttribute('bj53-preset')}
+      return
+    }
+    vars53.remove();head.removeAttribute('bj53-preset')
+    if(switch53.parentElement!==main)main.prepend(switch53)
+    head.setAttribute('bj53-tabs',reason?'reason':'connections')
+    modelTab53.setAttribute('aria-pressed',String(!reason));thinking53.setAttribute('aria-pressed',String(reason))
+    modelTab53.disabled=!route53('connections')
+    thinking53.disabled=!route53('presets')||!!(stack&&editing53(stack))
+    thinking53.title=thinking53.disabled?'편집을 저장하거나 취소한 뒤 추론 설정을 열어 주세요':'현재 연결의 추론 설정 열기'
+    if(reason){
+      actions53.remove()
+      if(reasonModel53.parentElement!==controls)controls.append(reasonModel53)
+      setText(reasonModel53,activeModel()?modelTitle(activeModel()):'')
+      reasonFields53()
+      return
+    }
+    reasonModel53.remove()
+    if(actions53.parentElement!==controls)controls.append(actions53)
+    const bar=all('[class*=toolbar]:has([class*=createBtn])',stack).find(b=>!b.closest('.connections-stack > section'))
+    drawCreates53(bar,actions53)
+    for(const s of all(':scope > section',stack))section53(s)
+    labelConnections53(stack)
+    search53()
+    if(returnList53&&bar){returnList53=false;head.nextElementSibling.scrollTop=restoreScroll53}
+  }
+  function dispose53(){
+    resetHeader53()
+    doc.removeEventListener('input',onSearch53,true)
+    doc.removeEventListener('click',back53,true)
+    changedRows53.clear()
+    for(const n of all('.bj53-more,.bj53-fold,.bj53-extra,.bj53-more-reason'))n.remove()
+    for(const attr of ['bj53-label','bj53-proxied','bj53-expanded','bj53-api','bj53-effort','bj53-searching','bj53-hit','bj53-closed']){
+      for(const n of all('['+attr+']'))n.removeAttribute(attr)
+    }
+  }
+
   function syncReader(m){
     const view=isChat()&&q('[data-component=ChatView]')
     const room=!m&&view&&typeof dialogNode.showModal==='function'?location.pathname:''
     if(room!==roomKey){
+      pendingMessages53=true
       endRoomUI()
       if(room)restoreSize(currentId())
       clearTimeout(editorTimer)
@@ -1151,6 +1763,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     const actions=area&&q(chatTools)
     const tab=q(portraitSel)
     bindWatch(slot,actions,tab)
+    if(pendingMessages53||changedRows53.size)decorateLog53(view)
     refreshChips(area)
     updateFloat(slot)
     const obscured=!!(isOpen()||q(dlgSel)||q('[bj-preferences]')||tab?.getAttribute('aria-expanded')==='true'||dialogNode.open||popup||q('dialog[open]:not(#bj-tray),[role=dialog][aria-modal=true]'))
@@ -1281,7 +1894,34 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     retryTimer=window.setTimeout(schedule,100)
     return true
   }
+  // Back remains native. An Android host with the optional patch reads this token
+  // only in response to a real hardware/gesture Back. No page-to-native close API.
+  let exitSerial55=0
+  function clearExit55(){
+    const box=home54?.box
+    if(box)box.removeAttribute('data-bj55-home')
+  }
+  function syncExit55(){
+    const h=home54,b=h?.box
+    if(!b)return
+    if(!alive||!b.isConnected||doc.hidden||location.pathname!=='/'||location.hash||hash()||
+       h.isSelecting()||editor54||busy54||opening||detail||prefs||layerMark||settling||releasing||
+       backSurface()||q('dialog[open],[bj54-editor],[aria-modal=true]:not([hidden])')||
+       !b.getClientRects().length||q('.j54-find input',b)?.value){
+      clearExit55();return
+    }
+    if(!b.hasAttribute('data-bj55-home'))b.setAttribute('data-bj55-home',String(Date.now())+'-'+(++exitSerial55))
+  }
+  function rearm55(){clearExit55();schedule()}
+  const interrupts55=['click','input','keydown','visibilitychange']
+  for(const n of interrupts55)doc.addEventListener(n,rearm55,true)
+  function forget55(){
+    for(const n of interrupts55)doc.removeEventListener(n,rearm55,true)
+    clearExit55()
+  }
+
   function backSurface(){
+    if(pop54.open)return {kind:'j54sheet',close:shut54}
     if(sideKey)return {kind:"room-side",close:()=>closeSide()}
     if(dialogNode.open)return {kind:'tray',close:closeSheet}
     const dlg=q(dlgSel)
@@ -1291,9 +1931,11 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     if(other)return {kind:'modal',close:()=>nativeClose(other)?.click()}
     if(modal)return {kind:'preferences',close:()=>{prefs=false;const x=nativeClose(modal);if(x)x.click();else modal.click()}}
     if(dlg)return {kind:'picker',close:()=>{const x=nativeClose(dlg);if(x)x.click();else dlg.parentElement?.click()}}
+    if(isOpen()&&reasonFromList&&isReason53())return {kind:'reason',close:()=>selectPage53('connections')}
     if(isOpen())return {kind:'drawer',close:()=>{opening=false;dismissDrawer()}}
     if(hash())return null
     if(popup)return {kind:'popup',close:closePopup}
+    if(home54?.isSelecting()&&!editor54)return {kind:'j54select',close:home54.cancel}
     if(!roomKey)return null
     const portrait=q(portraitSel+'[aria-expanded=true]')
     if(portrait)return {kind:'portrait',close:()=>portrait.click()}
@@ -1363,6 +2005,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     }catch{}
   }
   function historyChanged(){
+    clearExit55()
     if(!alive)return
     const former=layerMark,fromClick=releasing,go=afterRelease,url=pageUrl()
     const state=history.state||{},marker=state[bk]
@@ -1410,6 +2053,758 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     if(choose.textContent!==label)choose.textContent=label
     choose.setAttribute('aria-label','설정 항목 선택, 현재 '+active.textContent.trim())
   }
+  // 5.4. Use individual chat IDs, never the grouped character ID, for navigation and removal.
+  Object.assign(paths,{
+    j54write:'M14 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M17.5 3.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z',
+    j54check:'M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M9 11l3 3 9-10',
+    j54folder:'M3 7V5.5A1.5 1.5 0 0 1 4.5 4h5L12 7h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z',
+    j54move:'M3 10V5.5A1.5 1.5 0 0 1 4.5 4h5L12 7h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V16m-1-3h11m-3-3 3 3-3 3',
+    j54delete:'M3 6h18M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7',
+    j54plus:'M12 4v16M4 12h16',j54all:'M4 6h16M4 12h16M4 18h16',
+    j54sort:'M6 5v14l-3-3M18 19V5l3 3M6 19l3-3M18 5l-3 3',
+    j54bubble:'M13 18H8l-5 3V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4m-1 8 3 3m-2-6a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+    j54more:'M5 12h.01M12 12h.01M19 12h.01',j54help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2C12 12.5 12 13 12 14m0 3h.01'
+  })
+  const pop54=node('dialog'),folderKey54='home:folders'
+  pop54.id='bj54-pop';pop54.setAttribute('aria-labelledby','bj54-caption')
+  doc.body.append(pop54)
+  let home54=null,editor54=null,busy54=false,nativeHome54=null
+  const renamed54=new Map()
+  const icon54=(key,title,fn)=>iconKey(key,title,fn,'j54-ico')
+  const title54=(el,title)=>{el.title=title;el.setAttribute('aria-label',title)}
+  const line54=(pic,label,fn)=>{
+    const b=button('',fn,'j54-line')
+    b.append(icon(pic),node('span','',label))
+    return b
+  }
+  function shut54(){
+    if(busy54)return
+    if(pop54.open)pop54.close()
+    schedule()
+  }
+  const escape54=e=>{if(e.key==='Escape'&&pop54.open&&!e.isComposing){e.preventDefault();e.stopPropagation();shut54()}}
+  window.addEventListener('keydown',escape54,true)
+  pop54.addEventListener('cancel',e=>{e.preventDefault();shut54()})
+  pop54.addEventListener('click',e=>{if(e.target===pop54)shut54()})
+  pop54.addEventListener('close',()=>{if(!pop54.open)pop54.replaceChildren();schedule()})
+  function sheet54(title){
+    const page=node('section'),cap=node('div','j54-cap'),h=node('h2','',title)
+    h.id='bj54-caption'
+    cap.append(h,icon54('bj52Close','닫기',shut54))
+    page.append(cap);pop54.replaceChildren(page)
+    if(!pop54.open)pop54.showModal()
+    pop54.scrollTop=0
+    schedule()
+    return page
+  }
+  const pad54=n=>String(n).padStart(2,'0')
+  const millis54=v=>{
+    const n=Number(v)
+    if(!Number.isFinite(n))return typeof v==='string'?Date.parse(v):0
+    return n<1e11?n*1000:n
+  }
+  function stamp54(t,now=Date.now()){
+    const d=new Date(t)
+    if(!(t>0)||isNaN(d.getTime()))return ''
+    const age=Math.max(0,now-t)
+    return age<86400000?Math.floor(age/3600000)+'시간 전':
+      d.getFullYear()+'년 '+pad54(d.getMonth()+1)+'월 '+pad54(d.getDate())+'일'
+  }
+  // Only inspect visible rooms, in pairs. No message content is written to disk.
+  async function response54(row,ok){
+    if(row.message_count===0||!ctx.chats.getMessages)return 0
+    let end=null,limit=3
+    const seen=new Set()
+    while(ok()){
+      const opt=end===null?{tail:true,limit}:{offset:Math.max(0,end-limit),limit:Math.min(limit,end)}
+      const r=await ctx.chats.getMessages(row.id,opt)
+      if(!ok())return 0
+      const data=r?.data
+      if(!data?.length)return 0
+      for(let i=data.length-1;i>=0;i--){
+        const m=data[i],x=m.extra||{}
+        if(m.chat_id&&m.chat_id!==row.id)continue
+        if(!(m.is_user===false||m.is_user===0)||x.is_system||m.is_system||m.role==='system'||x.type==='system'||x.is_narrator_system)continue
+        if(typeof m.content==='string'&&!m.content.trim()&&!x.attachments?.length)continue
+        const t=millis54(m.swipe_dates?.[m.swipe_id]||m.send_date||m.created_at)
+        if(t>0)return t
+      }
+      const start=r.offset==null?(end===null?Number(r.total||row.message_count)-data.length:opt.offset):Number(r.offset)
+      if(!start||start<0||seen.has(start)||end!==null&&start>=end)return 0
+      seen.add(start);end=start;limit=Math.min(limit*4,80)
+    }
+    return 0
+  }
+  function syncHome54(){
+    const landing=location.pathname==='/'&&q('[data-component=LandingPage]')
+    const header=landing&&q('[data-component=LandingPageHeader]',landing)
+    const shell=header?.parentElement
+    const suite=landing&&q('[data-component=LandingPageCharacterPanel]:not([hidden]),[data-component=LandingPageChatsPanel]:not([hidden])',landing)
+    if(home54&&(!shell||home54.shell!==shell||suite||!home54.box.isConnected))home54.dispose()
+    if(nativeHome54&&!nativeHome54.isConnected)nativeHome54=null
+    if(!shell||suite||home54||!ctx.chats?.listRecent||nativeHome54===shell)return
+    if(!q('[data-component=LandingPageMain]',shell))return
+    home54=buildHome54(landing,shell,header)
+    home54.load()
+  }
+  function buildHome54(landing,shell,header){
+    const box=node('section','j54-home')
+    box.setAttribute('aria-label','채팅 목록')
+    const head=node('div','j54-top'), title=node('h1','','채팅 목록'),tools=node('div','j54-tools')
+    const search=node('div','j54-find'),field=node('input'),list=node('div','j54-list')
+    const sub=node('div','j54-sub'),note=node('p','j54-note'),more=button('더 보기',()=>{amount+=50;draw()},'j54-more')
+    const status=node('div','j54-live')
+    status.setAttribute('role','status')
+    let allRows=[],shown=[],selection=false,groups=[],foldersOK=false,sort='recent',query='',amount=50,version=0,disposed=false,noticeTimer=0,scrollTimer=0
+    const selected=new Set(),byId=new Map(),times=new Map(),cells=new Map(),inProgress=new Set()
+    const ok=()=>!disposed&&alive&&box.isConnected&&location.pathname==='/'
+    const create=icon54('j54write','새 채팅',()=>{
+      const action=q('button[class*=taglineBtn]',header)||q(':scope > :first-child button',header)
+      if(liveBtn(action))action.click();else route('/characters')
+    })
+    const edit=icon54('j54check','채팅 선택',()=>mode(!selection))
+    const folders=icon54('j54folder','폴더',()=>folderSheet())
+    const trash=icon54('j54delete','채팅 삭제',()=>{
+      if(selected.size)confirmDelete()
+      else{mode(true);say('삭제할 방을 체크하고 휴지통을 한 번 더 누르세요.')}
+    })
+    tools.append(create,folders,edit,trash);head.append(title,tools)
+    field.type='search';field.autocomplete='off';field.placeholder='채팅방 또는 캐릭터 검색'
+    field.setAttribute('aria-label',field.placeholder)
+    field.addEventListener('input',()=>{query=field.value.trim().toLocaleLowerCase();selected.clear();amount=50;draw()})
+    const historyKey=icon54('j54bubble','대화 내용 검색',()=>{
+      const b=q('button[class*=historySearchBtn]',shell)
+      if(!b){say('전체 대화 검색을 찾지 못했어요.');return}
+      const native=q('[data-component=LandingPageTabs] input',shell)
+      if(native&&native.value!==field.value){
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(native,field.value)
+        native.dispatchEvent(new Event('input',{bubbles:true}))
+        requestAnimationFrame(()=>{if(ok()&&b.isConnected)b.click()})
+      }else b.click()
+    })
+    search.append(icon('search'),field,historyKey,icon54('settings','정렬 및 보기',options))
+    box.append(head,search,sub,status,list,note,more)
+    more.hidden=note.hidden=status.hidden=sub.hidden=true
+    shell.setAttribute('bj54-home','');shell.insertBefore(box,header)
+    function say(t){
+      clearTimeout(noticeTimer);setText(status,t);status.hidden=!t
+      if(t)noticeTimer=setTimeout(()=>{status.hidden=true},4200)
+    }
+    function mode(on){
+      selection=on;selected.clear();say('');draw()
+    }
+    function options(){
+      const p=sheet54('정렬 및 보기')
+      for(const [value,label] of [['recent','최근 활동순'],['name','방 이름순'],['created','새로 만든 순']]){
+        const b=line54(sort===value?'bj52Check':'j54sort',label,()=>{sort=value;amount=50;shut54();draw()})
+        if(sort===value)b.classList.add('j54-on')
+        p.append(b)
+      }
+      p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
+      const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
+      if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
+      p.append(line54('j54more','캐릭터별 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.5.0'))
+    }
+    function observeHidden(){
+      let rounds=0
+      const check=()=>{
+        if(!ok())return
+        if(q('body>[role=dialog][open],body>div [aria-modal=true],body>div [role=dialog]')&&++rounds<600){setTimeout(check,450);return}
+        load()
+      }
+      setTimeout(check,650)
+    }
+    function nativeList(){
+      shut54()
+      nativeHome54=shell;dispose()
+      const back=line54('j54all','방별 목록으로 돌아가기',()=>{back.remove();nativeHome54=null;schedule()})
+      back.classList.add('j54-return');shell.insertBefore(back,header);schedule()
+    }
+    function view(){
+      const out=allRows.filter(r=>!query||r.index.includes(query))
+      if(sort==='name')out.sort((a,b)=>a.title.localeCompare(b.title,'ko',{numeric:true}))
+      if(sort==='created')out.sort((a,b)=>b.created-a.created)
+      return out
+    }
+    function refreshChoice(){
+      for(const [id,{b}] of cells){
+        if(selection)b.setAttribute('aria-checked',String(selected.has(id)))
+        else b.removeAttribute('aria-checked')
+      }
+      setText(title,selection?selected.size+'개 선택':'채팅 목록')
+      create.hidden=selection
+      edit.replaceChildren(icon(selection?'bj52Close':'j54check'))
+      title54(edit,selection?'선택 취소':'채팅 선택')
+      const moving=selection&&selected.size>0
+      folders.replaceChildren(icon(moving?'j54move':'j54folder'));title54(folders,moving?'폴더로 이동':'폴더 관리')
+      title54(trash,moving?'선택한 채팅 삭제':'채팅 삭제')
+      trash.classList.toggle('j54-danger',moving)
+      sub.hidden=!selection
+      sub.replaceChildren()
+      if(selection){
+        const every=shown.length>0&&shown.every(x=>selected.has(x.id))
+        const allKey=line54(every?'bj52Check':'j54check',every?'선택 해제':'전체 선택 ('+shown.length+')',()=>{
+          selected.clear()
+          if(!every)for(const x of shown)selected.add(x.id)
+          refreshChoice()
+        })
+        sub.append(allKey,node('span','',moving?'이동 또는 삭제':'방을 선택하세요'))
+      }
+    }
+    function displayTime(id){
+      const cell=cells.get(id)
+      if(!cell)return
+      const t=times.get(id)
+      setText(cell.time,stamp54(t))
+      if(t>0){
+        cell.time.dateTime=new Date(t).toISOString()
+        cell.time.title='마지막 답변 · '+new Date(t).toLocaleString('ko-KR',{hour12:false})
+      }
+    }
+    function pump(){
+      if(!ok()||doc.hidden||hash()||inProgress.size>=2)return
+      for(const [id,cell] of cells){
+        if(inProgress.size>=2)break
+        if(!cell.visible||inProgress.has(id)||times.has(id))continue
+        const row=cell.row,turn=version
+        inProgress.add(id)
+        const current=()=>ok()&&turn===version
+        response54(row,current).then(t=>{if(current()){times.set(id,t);displayTime(id)}}).catch(()=>{if(current())times.set(id,0)})
+          .finally(()=>{inProgress.delete(id);if(ok())pump()})
+      }
+    }
+    const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{
+      for(const e of es){const c=cells.get(e.target.dataset.room)
+        if(c&&c.b===e.target)c.visible=e.isIntersecting}
+      pump()
+    },{root:landing,rootMargin:'96px'}):null
+    // Section expansion is a view preference. Folder membership stays in 5.4 storage.
+    let archiveOpen=true, expanded=new Set(), havePrefs=false
+    const foldKey='home:folds'
+    let writeQueue=Promise.resolve()
+    function keepView(){
+      if(query||!foldersOK||!havePrefs)return
+      const value={open:archiveOpen,folders:groups.map(x=>x.id).filter(id=>expanded.has(id))}
+      writeQueue=writeQueue.then(()=>ctx.settings.set(foldKey,value))
+        .catch(()=>{if(ok())say('접기 상태를 저장하지 못했어요.')})
+    }
+    function reveal(id){
+      if(id){archiveOpen=true;expanded.add(id)}
+      field.value=query='';amount=50
+      keepView()
+    }
+    function jumpTo(id){
+      requestAnimationFrame(()=>{
+        if(!ok())return
+        const to=id?all('.j55-folder',list).find(el=>el.dataset.fid===id):q('.j55-normal',list)
+        to?.scrollIntoView({block:'nearest'})
+      })
+    }
+    function makeSection(title,total,fold,fn){
+      const head=fn?button('',fn,'j55-section'):node('h2','j55-section j55-normal')
+      head.append(node('span','',title),node('small','',String(total)))
+      if(fn){
+        head.setAttribute('aria-expanded',String(fold))
+        head.append(icon('bj53Down'))
+      }
+      return head
+    }
+    function addRoom(row,where){
+      const line=node('div','j55-entry')
+      const b=button('',()=>{
+        if(!selection){route('/chat/:chatId',{chatId:row.id});return}
+        if(selected.has(row.id))selected.delete(row.id);else selected.add(row.id)
+        refreshChoice()
+      },'j54-row')
+      b.dataset.room=row.id
+      if(selection){
+        b.setAttribute('role','checkbox')
+        const check=node('span','j54-tick');check.append(icon('bj52Check'));b.append(check)
+      }
+      const avatar=node('span','j54-avatar',Array.from(row.who||row.title)[0])
+      avatar.setAttribute('aria-hidden','true')
+      if(row.image){
+        const img=node('img');img.alt='';img.loading='lazy';img.decoding='async'
+        img.addEventListener('error',()=>img.remove(),{once:true});img.src=row.image;avatar.append(img)
+      }
+      const copy=node('span','j54-copy'),name=node('strong','',row.title)
+      name.title=row.title;copy.append(name)
+      const subline=node('span','j54-detail'),time=node('time')
+      subline.append(node('span','',row.who!==row.title?row.who:''),time);copy.append(subline)
+      b.append(avatar,copy);line.append(b)
+      if(!selection){
+        const menu=icon54('j54more',row.title+' 메뉴',()=>roomMenu(row))
+        menu.classList.add('j55-actions')
+        menu.setAttribute('aria-haspopup','dialog')
+        line.append(menu)
+      }
+      where.append(line)
+      cells.set(row.id,{b,time,row,visible:!observer})
+      displayTime(row.id)
+    }
+    function draw(){
+      if(!ok())return
+      observer?.disconnect();cells.clear()
+      const matches=view(),batch=doc.createDocumentFragment(),buckets=new Map(),regular=[]
+      for(const room of matches){
+        const key=byId.get(room.id)
+        if(!key)regular.push(room)
+        else{
+          if(!buckets.has(key))buckets.set(key,[])
+          buckets.get(key).push(room)
+        }
+      }
+      shown=[]
+      let truncated=false
+      function addRows(rows,where){
+        for(const row of rows.slice(0,amount)){
+          shown.push(row);addRoom(row,where)
+        }
+        if(rows.length>amount)truncated=true
+      }
+      const available=groups.filter(f=>!query||buckets.has(f.id))
+      const unfolded=query?true:archiveOpen
+      if(!query||available.length){
+        const head=makeSection('보관함',available.length,unfolded&&!!available.length,()=>{
+          if(!available.length){editFolder(null);return}
+          archiveOpen=!archiveOpen;keepView();draw()
+        })
+        if(query){head.disabled=true;head.lastChild.remove()}
+        if(!available.length){head.lastChild.replaceWith(icon('j54plus'));title54(head,'보관함에 새 폴더 만들기')}
+        batch.append(head)
+        if(unfolded)for(const f of available){
+          const rows=buckets.get(f.id)||[],opened=query?true:expanded.has(f.id)
+          const part=node('section','j55-folder'),bar=node('div','j55-fhead')
+          part.dataset.fid=f.id
+          const toggle=button('',()=>{
+            if(opened)expanded.delete(f.id);else expanded.add(f.id)
+            keepView();draw()
+          },'j55-fold')
+          toggle.setAttribute('aria-expanded',String(opened))
+          toggle.append(icon('j54folder'),node('span','',f.name),node('small','',String(rows.length)),icon('bj53Down'))
+          if(query){toggle.disabled=true;toggle.lastChild.remove()}
+          bar.append(toggle)
+          if(!selection)bar.append(icon54('j54write',f.name+' 폴더 편집',()=>editFolder(f)))
+          part.append(bar)
+          if(opened){
+            if(rows.length)addRows(rows,part)
+            else part.append(node('span','j55-empty','아직 보관한 방이 없어요.'))
+          }
+          batch.append(part)
+        }
+      }
+      if(!query||regular.length){
+        batch.append(makeSection('채팅방',regular.length))
+        addRows(regular,batch)
+      }
+      for(const id of selected)if(!cells.has(id))selected.delete(id)
+      list.replaceChildren(batch)
+      for(const c of cells.values())observer?.observe(c.b)
+      note.hidden=query?!!matches.length:!!regular.length
+      note.replaceChildren()
+      if(!note.hidden)note.append(node('span','',query?'검색 결과가 없어요.':matches.length?'모든 채팅방이 보관함에 있어요.':'아직 대화가 없어요.'))
+      more.hidden=!truncated
+      refreshChoice();pump()
+    }
+    function roomMenu(room){
+      if(!ok()||busy54||selection||!allRows.includes(room))return
+      const page=sheet54(room.title)
+      const edit=line54('j54write','방 이름 변경',()=>renameRoom(room))
+      const move=line54('j54folder',byId.has(room.id)?'폴더 이동 · 꺼내기':'보관함으로 이동',()=>folderSheet(new Set([room.id])))
+      const del=line54('j54delete','채팅방 삭제',()=>confirmDelete(room))
+      del.classList.add('j54-danger');page.append(edit,move,del)
+    }
+    function renameRoom(room){
+      const page=sheet54('방 이름 변경'),form=node('form','j54-form')
+      const input=node('input'),tip=node('small'),actions=node('div','j54-foot')
+      input.value=room.title;input.placeholder='새 방 이름';input.setAttribute('aria-label','새 방 이름')
+      input.autocomplete='off';input.enterKeyHint='done'
+      const done=button('저장',()=>{},'j54-on');done.type='submit'
+      tip.textContent='캐릭터 이름은 그대로 유지돼요.';tip.setAttribute('role','status')
+      actions.append(button('취소',shut54),done);form.append(input,tip,actions);page.append(form)
+      input.focus();input.select()
+      form.addEventListener('submit',async e=>{
+        e.preventDefault()
+        const name=input.value.trim()
+        if(!name){tip.textContent='방 이름을 입력하세요.';input.focus();return}
+        if(!ok()||!page.isConnected||busy54||!allRows.includes(room))return
+        if(name===room.title){shut54();return}
+        busy54=true;input.disabled=done.disabled=true
+        pop54.setAttribute('aria-busy','true')
+        tip.textContent='저장 중…'
+        try{
+          const saved=await ctx.chats.update(room.id,{name})
+          if(saved?.id!==room.id||saved.name!==name)throw Error('UNCONFIRMED')
+          renamed54.set(room.id,{name,at:millis54(saved.updated_at)||Date.now()})
+          room.title=name;room.index=(name+' '+room.who).toLocaleLowerCase()
+          if(!ok())return
+          if(query&&!room.index.includes(query))reveal(byId.get(room.id))
+        }catch{
+          tip.textContent='방 이름을 저장하지 못했어요. 채팅 권한을 확인하세요.'
+          input.disabled=done.disabled=false;input.focus()
+          return
+        }finally{busy54=false;pop54.removeAttribute('aria-busy')}
+        if(ok()){shut54();draw();say('방 이름을 변경했어요.')}
+      })
+    }
+    function indexFolders(){
+      byId.clear()
+      for(const f of groups)for(const id of f.rooms)byId.set(id,f.id)
+    }
+    function validateGroups(data){
+      if(data==null)return []
+      if(!Array.isArray(data)||data.some(f=>!f||typeof f.name!=='string'||!validId(f.id)||!Array.isArray(f.rooms)||f.rooms.some(id=>!validId(id))))throw Error('FOLDER_DATA')
+      return data
+    }
+    async function load(){
+      if(!ok()||busy54)return
+      const turn=++version
+      const current=()=>ok()&&turn===version
+      const items=new Map()
+      let offset=0,total=0
+      if(!allRows.length){note.hidden=false;note.textContent='채팅 목록을 불러오는 중…'}
+      try{
+        const pref=ctx.settings?.get&&!havePrefs?Promise.resolve().then(()=>ctx.settings.get(foldKey)).catch(()=>null):null
+        const listGroups=ctx.settings?.get?Promise.resolve().then(()=>ctx.settings.get(folderKey54)).then(validateGroups).catch(()=>null):null
+        do{
+          const r=await ctx.chats.listRecent({limit:100,offset,sort:'recent',direction:'desc'})
+          if(!current())return
+          if(!Array.isArray(r?.data))throw Error('NO_ROOMS')
+          const old=items.size
+          for(const item of r.data){
+            if(!validId(item.id)||item.metadata?.temporary||item.metadata?.hidden_from_recent)continue
+            const id=item.id,who=String(item.character_name||'').trim()
+            const saved=renamed54.get(id)
+            if(saved&&(item.name===saved.name||millis54(item.updated_at)>saved.at))renamed54.delete(id)
+            const title=String(renamed54.get(id)?.name||item.name||'').trim()||who||'이름 없는 대화방'
+            const image=validId(item.character_image_id)?'/api/v1/images/'+item.character_image_id+'?size=sm':
+              item.character_avatar_path&&validId(item.character_id)?'/api/v1/characters/'+item.character_id+'/avatar?size=sm':''
+            items.set(id,{id,title,who,image,created:Number(item.created_at)||0,index:(title+' '+who).toLocaleLowerCase(),message_count:item.message_count})
+          }
+          offset+=r.data.length;total=Number(r.total)||0
+          if(!r.data.length||items.size===old)break
+        }while(offset<total)
+        const [data,folds]=await Promise.all([listGroups,pref])
+        if(!current())return
+        allRows=[...items.values()];foldersOK=!!data&&!!ctx.settings?.set;groups=data||[]
+        if(!havePrefs){
+          archiveOpen=folds?.open!==false
+          expanded=new Set(Array.isArray(folds?.folders)?folds.folders.filter(validId):[])
+          havePrefs=true
+        }
+        indexFolders();times.clear();selection=false;selected.clear();draw()
+      }catch{
+        if(!current())return
+        if(allRows.length){say('목록을 새로고침하지 못했어요.');return}
+        note.hidden=false
+        note.replaceChildren(node('span','','목록을 불러오지 못했어요.'),button('다시 시도',load),button('기본 목록 열기',nativeList))
+      }
+    }
+    async function writeGroups(next){
+      if(!foldersOK||busy54||!ok())return false
+      busy54=true;pop54.setAttribute('aria-busy','true')
+      try{
+        const latest=validateGroups(await ctx.settings.get(folderKey54))
+        if(JSON.stringify(groups)!==JSON.stringify(latest)){
+          groups=latest;indexFolders()
+          throw Error('CHANGED')
+        }
+        await ctx.settings.set(folderKey54,next)
+        if(!ok())return false
+        groups=next;indexFolders()
+        return true
+      }catch(e){
+        if(ok()){
+          if(pop54.open)pop54.close()
+          draw()
+          say(e?.message==='CHANGED'?'폴더가 변경되어 다시 불러왔어요. 한 번 더 선택하세요.':'폴더 저장에 실패했어요. 다시 시도하세요.')
+        }
+        return false
+      }finally{busy54=false;pop54.removeAttribute('aria-busy');schedule()}
+    }
+    function moved(next,target,ids){
+      return next.map(f=>{
+        const rooms=f.rooms.filter(id=>!ids.has(id))
+        if(f.id===target)rooms.push(...ids)
+        return {...f,rooms}
+      })
+    }
+    function folderSheet(one){
+      if(!foldersOK){say('보관함을 읽지 못했어요. 정렬 및 보기에서 새로고침하세요.');return}
+      const ids=new Set(one instanceof Set?one:selected),moving=ids.size>0
+      const p=sheet54(moving?ids.size+'개 대화방 이동':'보관함')
+      async function choose(id){
+        if(!moving){reveal(id);shut54();mode(false);jumpTo(id);return}
+        if(await writeGroups(moved(groups,id,ids))){
+          reveal(id);shut54();mode(false);jumpTo(id)
+          say(id?ids.size+'개 방을 보관했어요.':ids.size+'개 방을 채팅방 목록으로 옮겼어요.')
+        }
+      }
+      if(moving&&[...ids].some(id=>byId.has(id)))p.append(line54('j54move','보관함에서 꺼내기',()=>choose('')))
+      for(const f of groups){
+        const line=node('div','j54-folder')
+        const b=line54('j54folder',f.name,()=>choose(f.id))
+        b.append(node('small','',String(allRows.filter(r=>byId.get(r.id)===f.id).length)));line.append(b)
+        if(!moving)line.append(icon54('j54write',f.name+' 폴더 편집',()=>editFolder(f)))
+        p.append(line)
+      }
+      const add=line54('j54plus',moving?'새 폴더를 만들어 이동':'새 폴더',()=>editFolder(null,ids))
+      add.classList.add('j54-on');p.append(add)
+    }
+    function editFolder(f,ids=new Set()){
+      if(!foldersOK){say('보관함을 불러오지 못했어요. 목록을 새로고침하세요.');return}
+      const p=sheet54(f?'폴더 편집':'새 폴더')
+      const form=node('form','j54-form'),input=node('input'),tip=node('small'),row=node('div','j54-foot')
+      input.placeholder='폴더 이름';input.setAttribute('aria-label','폴더 이름')
+      input.value=f?.name||'';input.maxLength=48
+      const save=button(f?'저장':ids.size?'만들고 이동':'만들기',()=>{},'j54-on')
+      save.type='submit'
+      if(f){
+        const remove=button('폴더 삭제',()=>{
+          const inner=sheet54('폴더를 삭제할까요?')
+          inner.append(node('p','',f.name+' 폴더에 있는 방은 아래 채팅방 목록에 남아요.'))
+          const actions=node('div','j54-foot')
+          actions.append(button('취소',folderSheet),button('폴더만 삭제',async()=>{
+            if(await writeGroups(groups.filter(x=>x!==f))){shut54();mode(false);say('폴더만 삭제했어요.')}
+          },'j54-danger'))
+          inner.append(actions)
+        },'j54-danger')
+        row.append(remove)
+      }
+      row.append(button('취소',folderSheet),save)
+      form.append(input,tip,row);p.append(form)
+      input.focus();input.select()
+      form.addEventListener('submit',async e=>{
+        e.preventDefault()
+        const name=input.value.trim()
+        if(!name||groups.some(x=>x.id!==f?.id&&x.name.toLowerCase()===name.toLowerCase())||['보관함','채팅방'].includes(name)){
+          tip.textContent='다른 폴더 이름을 입력하세요.';return
+        }
+        const id=f?.id||'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)
+        const next=f?groups.map(x=>x===f?{...x,name}:x):[...groups,{id,name,rooms:[]}]
+        if(!await writeGroups(ids.size?moved(next,id,ids):next))return
+        if(ids.size){reveal(id);shut54();mode(false);jumpTo(id);say(ids.size+'개 대화방을 옮겼어요.')}
+        else{archiveOpen=true;keepView();shut54();draw();jumpTo(id)}
+      })
+    }
+    function confirmDelete(one){
+      const rows=one?(allRows.includes(one)?[one]:[]):shown.filter(r=>selected.has(r.id))
+      if(!rows.length||busy54)return
+      const p=sheet54('대화방 '+rows.length+'개를 삭제할까요?')
+      const names=node('ul','j54-names')
+      for(const r of rows)names.append(node('li','',r.title+(r.who&&r.title!==r.who?' · '+r.who:'')))
+      const actions=node('div','j54-foot'),msg=node('p','','선택한 방의 대화 기록이 삭제돼요. 캐릭터는 그대로 남아요.')
+      const yes=button(rows.length+'개 삭제',async()=>{
+        if(!ok()||busy54||!pop54.open||!p.isConnected)return
+        busy54=true;pop54.setAttribute('aria-busy','true')
+        const done=new Set()
+        try{
+          for(const r of rows){
+            if(!ok()||!p.isConnected||(one?r!==one:!selected.has(r.id)))break
+            try{await ctx.chats.delete(r.id);done.add(r.id);renamed54.delete(r.id)}
+            catch(e){if(/PERMISSION|denied|forbidden/i.test(String(e?.message||e)))break}
+          }
+        }finally{busy54=false;pop54.removeAttribute('aria-busy')}
+        if(!ok())return
+        allRows=allRows.filter(r=>!done.has(r.id))
+        for(const id of done){selected.delete(id);times.delete(id)}
+        const remaining=rows.length-done.size
+        if(remaining===0)selection=false
+        let cleaned=true
+        if(foldersOK&&[...done].some(id=>byId.has(id)))cleaned=await writeGroups(moved(groups,'',done))
+        if(!ok())return
+        shut54();draw()
+        say(remaining?done.size+'개 삭제 · '+remaining+'개 실패. 남은 방과 채팅 권한을 확인하세요.':
+          done.size+'개 대화방을 삭제했어요.'+(cleaned?'':' 폴더 정리는 실패했어요.'))
+      },'j54-danger')
+      actions.append(button('취소',shut54),yes)
+      p.append(names,msg,actions)
+    }
+    let stampTimer=setInterval(()=>{
+      if(ok()&&!doc.hidden&&!hash()){for(const id of cells.keys())displayTime(id);pump()}
+    },10000)
+    const resumed=()=>{if(ok()&&!doc.hidden&&!hash()){for(const id of cells.keys())displayTime(id);pump()}}
+    doc.addEventListener('visibilitychange',resumed)
+    window.addEventListener('hashchange',resumed)
+    function dispose(){
+      disposed=true;version++
+      clearInterval(stampTimer);clearTimeout(noticeTimer);clearTimeout(scrollTimer)
+      observer?.disconnect();box.remove();shell.removeAttribute('bj54-home')
+      doc.removeEventListener('visibilitychange',resumed);window.removeEventListener('hashchange',resumed)
+      if(home54?.box===box)home54=null
+      if(pop54.open&&!busy54)shut54()
+    }
+    return {box,shell,dispose,load,isSelecting:()=>selection,cancel:()=>mode(false),resume:resumed}
+  }
+  // Character drafts are owned by the host. Await its writes and compare the persisted fields.
+  function syncEditor54(){
+    const a=q('[data-spindle-mount=character_editor_tab]')
+    const tabs=a?.parentElement,modal=tabs?.parentElement
+    const id=(a?.dataset.spindleScope||'').match(/^character-editor:([^:]+):tab$/)?.[1]
+    if(editor54&&(!modal||editor54.modal!==modal||editor54.id!==id||editor54.tabs!==tabs))editor54.dispose()
+    if(!modal||!validId(id)||id==='none'||!q('input[class*=nameInput]',modal))return
+    if(!editor54)editor54=buildEditor54(modal,tabs,id)
+    editor54?.sync()
+  }
+  function buildEditor54(modal,tabs,id){
+    const name=q('input[class*=nameInput]',modal),header=q(':scope>[class*=header]',modal)
+    const content=q(':scope>[class*=tabContent]',modal)
+    if(!header||!content||!name)return null
+    const strip=node('div','j54-state'),status=node('span','', '자동 저장 켜짐'),save=button('',manual,'j54-save')
+    save.append(icon('bj52Check'),node('span','','저장'));title54(save,'저장하고 입력 내용 확인')
+    status.setAttribute('role','status');strip.append(status,save)
+    const menu=button('',openTabs,'j54-tabmenu'),label=node('span','','더보기')
+    menu.append(label,icon('bj53Down'));menu.setAttribute('aria-label','캐릭터 편집 탭 더보기')
+    modal.setAttribute('bj54-editor','')
+    modal.append(strip);tabs.append(menu)
+    let revision=0,timer=0,pendingAt=0,attempt=0,disposed=false,working=false,untracked=false
+    const dirty=new Map(),buttons=()=>all(':scope > button:not(.j54-tabmenu)',tabs)
+    const activeIndex=()=>buttons().findIndex(b=>b.matches('[class*=tabActive],[aria-selected=true]'))
+    const current=()=>alive&&!disposed&&modal.isConnected&&!!q('[data-spindle-mount=character_editor_tab][data-spindle-scope="character-editor:'+id+':tab"]',tabs)
+    function message(s,flag=''){
+      setText(status,s);status.dataset.flag=flag;status.title=s
+    }
+    function openTabs(){
+      const page=sheet54('캐릭터 설정')
+      const n=activeIndex()
+      buttons().forEach((b,i)=>{
+        const line=line54(n===i?'bj52Check':'',b.textContent.trim(),()=>{
+          shut54();if(current()&&liveBtn(b))b.click()
+        })
+        if(n!==i)line.firstChild.style.visibility='hidden'
+        else line.classList.add('j54-on')
+        line.disabled=b.disabled;page.append(line)
+      })
+    }
+    function sync(){
+      const tabsNow=buttons(),pos=activeIndex()
+      const currentTitle=pos>=3?tabsNow[pos].textContent.trim():'더보기'
+      setText(label,currentTitle);menu.classList.toggle('j54-current',pos>=3)
+      for(const el of all('[class*=fieldGroup]',content)){
+        const help=q(':scope>[class*=fieldHelper]',el)
+        const caption=q('[class*=fieldLabel]:not([class*=fieldLabelRow])',el)
+        if(!help||!caption||q('.j54-help',caption))continue
+        const b=icon54('j54help',caption.textContent.trim()+' 설명',e=>{
+          e.preventDefault();e.stopPropagation()
+          b.setAttribute('aria-expanded',String(el.toggleAttribute('bj54-hint')))
+        })
+        b.classList.add('j54-help');b.setAttribute('aria-expanded','false')
+        caption.append(b);el.setAttribute('bj54-assist','')
+      }
+    }
+    function keyFor(el){
+      if(el===name)return 'name'
+      const tab=activeIndex()
+      if(!content.contains(el))return ''
+      const group=el.closest('[class*=fieldGroup]')
+      if(!group)return ''
+      const list=all('[class*=fieldGroup]',content).filter(g=>q('textarea[class*=fieldTextarea]',g))
+      const i=list.indexOf(group)
+      if(el.matches('textarea[class*=fieldTextarea]')){
+        if(tab===0){
+          const variants=all('[class*=variantBar] button[class*=variantTab]',group)
+          const vi=variants.findIndex(b=>b.matches('[class*=variantTabActive]'))
+          const k=['description','personality','scenario'][i]
+          if(k)return vi>0?k+'/'+(vi-1):k
+        }
+        if(tab===1)return ['system_prompt','post_history_instructions'][i]||''
+        if(tab===2)return ['first_mes','mes_example'][i]||''
+        if(tab===3&&i===0)return 'creator_notes'
+      }
+      if(tab===3&&el.matches('input[class*=fieldInput]')){
+        const index=all('input[class*=fieldInput]',content).indexOf(el)
+        return ['alternate_character_name','creator'][index]||''
+      }
+      return ''
+    }
+    function valueOf(record,key){
+      if(key==='alternate_character_name')return record.extensions?.alternate_character_name||''
+      if(key.includes('/')){
+        const [field,index]=key.split('/')
+        return record.extensions?.alternate_fields?.[field]?.[Number(index)]?.content
+      }
+      return record[key]
+    }
+    const normalized=s=>String(s??'').replace(/\r\n?/g,'\n')
+    function remember(el){
+      const k=keyFor(el)
+      if(k)dirty.set(k,k==='name'||k==='alternate_character_name'?el.value.trim():el.value)
+      return k
+    }
+    function change(e){
+      const el=e.target
+      if(!el.matches?.('textarea,input:not([type=file],[type=search],[type=hidden])'))return
+      if(!remember(el))untracked=true
+      revision++;attempt++;working=false;save.disabled=false
+      clearTimeout(timer)
+      pendingAt=Date.now()
+      if(!name.value.trim()){message('이름을 입력하세요.','error');return}
+      message('자동 저장 대기 중…')
+      timer=setTimeout(()=>verify(false),2250)
+    }
+    async function manual(){
+      if(!current()||working)return
+      if(!name.value.trim()){name.focus();message('이름을 입력하세요.','error');return}
+      if(modal.contains(doc.activeElement))doc.activeElement.blur()
+      remember(name)
+      for(const el of all('textarea[class*=fieldTextarea]',content))remember(el)
+      await verify(true)
+    }
+    async function verify(explicit){
+      if(!current()||working)return
+      clearTimeout(timer)
+      const stamp=++attempt,rev=revision,valid=()=>current()&&stamp===attempt&&rev===revision
+      const check=new Map(dirty)
+      working=true;save.disabled=true
+      message(explicit?'저장 중…':'저장 확인 중…')
+      try{
+        try{if(explicit&&ctx.ui?.characterEditor?.flush){
+          const editor=ctx.ui.characterEditor
+          const state=await editor.getState?.()
+          if(valid()&&state?.open&&state.characterId===id)await editor.flush()
+        }}catch{/* The optional extension fields are separate from the core editor. */}
+        if(!valid())return
+        if(!check.size){message('기타 설정은 앱에서 자동 저장해요.');return}
+        const wait=Math.max(0,pendingAt+2100-Date.now())
+        for(const ms of [wait,420,850,1750]){
+          if(ms)await new Promise(resolve=>setTimeout(resolve,ms))
+          if(!valid())return
+          let record
+          try{record=await ctx.characters.get(id)}catch{continue}
+          if(!valid())return
+          if(!record||record.id!==id)continue
+          if([...check].every(([key,wanted])=>normalized(valueOf(record,key))===normalized(wanted))){
+            dirty.clear();pendingAt=0
+            const now=new Date(),clock=pad54(now.getHours())+':'+pad54(now.getMinutes())
+            message((untracked?'기본 입력 저장됨':'저장됨')+' · '+clock,'ok')
+            return
+          }
+        }
+        if(valid())message('저장 미확인 · 입력값을 확인하세요.','error')
+      }catch{if(valid())message('저장을 확인하지 못했어요.','error')}
+      finally{if(valid()){working=false;save.disabled=false}}
+    }
+    const changedTab=new MutationObserver(schedule)
+    for(const b of buttons())changedTab.observe(b,{attributes:true,attributeFilter:['class','aria-selected']})
+    modal.addEventListener('input',change,true)
+    function dispose(){
+      disposed=true;clearTimeout(timer);changedTab.disconnect();dirty.clear()
+      modal.removeEventListener('input',change,true)
+      strip.remove();menu.remove();modal.removeAttribute('bj54-editor')
+      for(const b of all('.j54-help',modal))b.remove()
+      for(const g of all('[bj54-assist]',modal)){g.removeAttribute('bj54-assist');g.removeAttribute('bj54-hint')}
+      if(editor54?.modal===modal)editor54=null
+    }
+    return {id,modal,tabs,sync,dispose}
+  }
+  function dispose54(){
+    home54?.dispose();editor54?.dispose();renamed54.clear()
+    for(const b of all('.j54-return'))b.remove()
+    if(pop54.open)pop54.close()
+    window.removeEventListener('keydown',escape54,true)
+    pop54.remove()
+  }
+
   function syncLanding(){
     const wrap=q('[data-component=LandingPageTabs]')
     if(!wrap)return
@@ -1431,7 +2826,10 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
   function adapt(m){
     chatSettings.hidden=!isChat()||!!m
     syncReader(m)
-    if(location.pathname==='/')syncLanding()
+    syncPanels53()
+    syncHome54()
+    syncEditor54()
+    if(location.pathname==='/'&&!home54)syncLanding()
     if(prefs||q('body > div > [data-liquid-glass-surface]'))syncPreferences()
     if(m==='settings'&&!detail&&!page.hidden){
       const sig=entries().map(t=>t.id+t.label).join('|')
@@ -1484,7 +2882,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     head.hidden=!mobile
     attr('bj-mobile',mobile)
     attr('bj-active',valid)
-    if(!valid){syncReader("inactive");closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
+    if(!valid){home54?.dispose();editor54?.dispose();resetHeader53();syncReader("inactive");closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
     const open=isOpen(),m=hash(),dialog=q(dlgSel)
     const path=location.pathname
     if(prevPath&&prevPath!==path){
@@ -1521,6 +2919,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     watchWrapper()
     adapt(m)
     syncBack()
+    syncExit55()
     const dock=!!m||!isChat()||!!dialog||(open&&!shelfActive)||prefs&&!!q('[bj-preferences]')
     bar.hidden=!dock
     attr('bj-dock',dock)
@@ -1531,6 +2930,7 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
     }
   }
   const observer=new MutationObserver(records=>{
+    inspectAdded53(records)
     if(records.some(r=>r.type==='attributes'||(!page.contains(r.target)&&!dialogNode.contains(r.target)&&(!r.target.closest||!r.target.closest('[data-message-prose]')))))schedule()
   })
   observer.observe(doc.body,{subtree:true,childList:true})
@@ -1547,6 +2947,9 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
   const onHistory=historyChanged
   function onKey(e){
     if(dialogNode.open)return
+    if(e.key==='Escape'&&reasonFromList&&isReason53()&&!e.defaultPrevented&&!q('[aria-modal=true]')){
+      e.preventDefault();selectPage53('connections');return
+    }
     if(e.key!=='Escape'||e.defaultPrevented||!hash()||detail||q('body > div > div[data-liquid-glass-surface]'))return
     const surface=backSurface()
     if(surface){surface.close();schedule();return}
@@ -1561,6 +2964,9 @@ html[bj-reader] #bj52-rails:has(.bj52-moon[hidden]) .bj52-right:not(:focus-visib
   return ()=>{
     alive=false
     clearBack()
+    forget55()
+    dispose54()
+    dispose53()
     disposeReader()
     if(frame)cancelAnimationFrame(frame)
     unwatch?.()
