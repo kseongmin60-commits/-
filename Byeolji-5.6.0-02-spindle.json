@@ -1,0 +1,13 @@
+{
+  "version": "5.6.0",
+  "name": "별지 내비게이션",
+  "identifier": "byeolji_nav",
+  "author": "Byeolji",
+  "github": "",
+  "homepage": "",
+  "description": "별지 내비게이션 · 5.6.0 · 대화방 정보와 숨김 설정, 입력창 바로가기, 캐릭터 이름으로 새 채팅, 접이식 검색",
+  "permissions": [
+    "chats"
+  ],
+  "entry_frontend": "frontend.js"
+}
