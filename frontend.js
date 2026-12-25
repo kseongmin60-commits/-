@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.7.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.7.1. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -735,6 +735,25 @@ html[bj-active] body .j54-home .j54-live>button{margin-left:6px;color:var(--j54-
    Keep the actual message avatars and the character editor untouched. */
 html[bj-active]:not([bj57-portrait]) [data-component=ChatView] :is([class*=portraitSide],[class*=panelOuterMobile],[class*=portraitBackdrop]),
 html[bj-active]:not([bj57-dock]) aside[aria-label$=" portrait dock"]:is([class*=mobileDock],[class*=dockedDock],[class*=floatingDock]){display:none!important}
+/* Lumiverse CharacterRow is shared by the settings drawer and native browser.
+   Align the whole info block, including entries with no creator or tags. */
+html[bj-active] :is([class*=browser i],[class*=scrollContainer i] [data-index])
+  [role=button][class*=row i]:has(> [class*=avatar i] + [class*=info i] > [class*=name i]){
+  align-items:center!important
+}
+html[bj-active] body .j54-home .j57-person .j54-row,
+html[bj-active] body .j54-home .j57-person .j54-copy{
+  align-items:center!important;align-self:center!important
+}
+/* ChatHeads is a separate body portal. Its last bubble drops data-head-idx
+   while exiting. Suppress both states without changing generation/read state
+   or the dimensions used by the host to remember the position. */
+html[bj-active] body > div:not([data-app-root]):has(
+  > [data-chat-id][data-head-idx],
+  > [data-chat-id][class*=head i] > [class*=avatar i]
+){
+  visibility:hidden!important;pointer-events:none!important;opacity:0!important
+}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -2818,7 +2837,7 @@ html[bj-active]:not([bj57-dock]) aside[aria-label$=" portrait dock"]:is([class*=
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.7.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.7.1'))
     }
     function observeHidden(){
       let rounds=0
