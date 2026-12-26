@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.17.1. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.18.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -1142,7 +1142,7 @@ html[bj-active] #bj-tray:has(>.bj63-stop){
 #bj-tray .bj63-detail summary{padding:9px 0;font-size:13px;cursor:pointer;color:var(--bj-mid)}
 #bj-tray .bj63-bill p{margin:10px 0 0}
 #bj-tray .bj63-retry{margin:8px 0 0;color:var(--bj-hot);background:var(--bj-tint)}
-/* 5.17.1 • Compact punctuation and reply metadata */
+/* 5.18.0 • Compact punctuation and reply metadata */
 html[bj-reader] [data-message-id][data-part=character] .dem-tail{display:none!important}
 ${toolsRowCSS}{
  --bj67-rule:color-mix(in srgb,var(--b5-ink) 18%,var(--b5-bg));
@@ -1273,6 +1273,26 @@ ${toolsRowCSS} > .bj5-pair button{width:30px!important;flex-basis:30px!important
 ${toolsRowCSS} > .bj5-pair button svg{width:14px!important;height:14px!important}
 ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!important;stroke-width:2!important}
 @media(max-width:300px){${toolsRowCSS} > .bj5-pair button{width:25px!important;flex-basis:25px!important}}
+${toolsRowCSS} .bj68-left:empty{display:none!important}
+${toolsRowCSS} > .bj5-pair:has(> [data-bj-count]){grid-column:1 / 4!important;justify-self:stretch!important}
+${toolsRowCSS} > .bj5-pair button.bj52-books[data-bj-count]{
+ order:1!important;flex:0 0 auto!important;margin-left:auto!important;margin-right:2px!important;
+ width:auto!important;height:23px!important;gap:4px!important;padding:0 9px!important;
+ color:var(--b5-bg)!important;background:var(--b5-hot)!important;border-radius:99px!important;
+ white-space:nowrap;position:relative!important;font-size:11.5px!important;line-height:1!important;
+ font-variant-numeric:tabular-nums;font-weight:650!important
+}
+${toolsRowCSS} > .bj5-pair button.bj52-books[data-bj-count] svg{color:inherit!important;stroke-width:1.8!important;width:13px!important;height:13px!important}
+${toolsRowCSS} > .bj5-pair button.bj52-books[data-bj-count] .bj68-left{color:inherit!important;font:inherit!important;pointer-events:none}
+${toolsRowCSS} > .bj5-pair button.bj52-books[data-bj-count]::after{content:''!important;display:block!important;position:absolute;inset:-4px -2px}
+@media(max-width:340px){
+ ${toolsRowCSS} > .bj5-pair:has(> [data-bj-count]) > button:not(.bj52-books){width:26px!important;flex-basis:26px!important}
+ ${toolsRowCSS} > .bj5-pair button.bj52-books[data-bj-count]{gap:3px!important;padding:0 6px!important;font-size:11px!important}
+}
+@media(max-width:300px){
+ ${toolsRowCSS} > .bj5-pair:has(> [data-bj-count]) > button:not(.bj52-books){width:23px!important;flex-basis:23px!important}
+ ${toolsRowCSS} > .bj5-pair button.bj52-books[data-bj-count]{margin-right:5px!important}
+}
 
 `
   doc.head.append(theme,style)
@@ -1723,6 +1743,112 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
   }
   const shelfKey=iconKey('bj52Book','루미북스 요약 보기',readShelf,'bj52-books')
   pair.append(shelfKey)
+  // The shelf remains the host's native button. Listen for LumiBooks' UI state
+  // and reduce it immediately. Never store message bodies or request a summary.
+  const chapterBadge68=node('span','bj68-left')
+  chapterBadge68.setAttribute('aria-hidden','true')
+  shelfKey.append(chapterBadge68)
+  let book68=null,bookTimer68=0
+  const chapterWhen68=(entries,id)=>Array.isArray(entries)&&entries.some(x=>x?.chatId===id&&x.kind==='chapter')
+  function showChapter68(){
+    const b=book68?.id===currentId()&&isChat()?book68:null
+    let label='',hint='루미북스 요약 보기'
+    if(b&&!b.disabled){
+      if(b.busy){label='정리 중';hint='챕터 정리 중'}
+      else if(b.pending){label='검토';hint='챕터 미리보기 확인 대기'}
+      else if(b.manual){label='수동';hint='챕터 자동 정리 꺼짐'}
+      else if(b.token){label=b.ready?'대기':'토큰';hint=b.ready?'챕터 정리 조건 충족':'토큰 기준 정리 · 남은 턴 수 가변'}
+      else{
+        const left=Math.max(0,b.left-b.extra),turns=Math.ceil(left/2)
+        label=left?(turns>999?'999+':String(turns))+'턴':'대기'
+        hint=left?'다음 챕터 정리까지 약 '+turns+'턴 · '+left+'개 메시지 남음':'챕터 정리 조건 충족'
+      }
+      hint+=' · 루미북스 요약 보기'
+    }
+    setText(chapterBadge68,label)
+    if(shelfKey.title!==hint){shelfKey.title=hint;shelfKey.setAttribute('aria-label',hint)}
+    shelfKey.toggleAttribute('data-bj-count',!!label)
+  }
+  function reconcileRoom68(){
+    if(book68&&(!isChat()||currentId()!==book68.id))book68=null
+    showChapter68()
+  }
+  function acceptBook68(event){
+    const msg=event?.data
+    if(!alive||!isChat()||!msg||!event.extensionId)return
+    if(msg.type==='busy'){
+      if(book68?.source===event.extensionId&&book68.id===currentId()){
+        book68.busy=chapterWhen68(msg.entries,book68.id)
+        showChapter68()
+      }
+      return
+    }
+    if(msg.type!=='state')return
+    // Extension IDs may be installation UUIDs. Accept only a LumiBooks-shaped
+    // chapter snapshot for this chat, including the coverage and profile.
+    const s=msg.state,id=currentId(),p=s?.activeProfile
+    if(!id||s?.activeChatId!==id||!p||!s.coverage||!s.settings||!Array.isArray(s.chapters)||!Array.isArray(s.messages))return
+    if(!Number.isInteger(p.windowValue)||p.windowValue<=0||!Number.isInteger(p.lagValue)||p.lagValue<0)return
+    const token=p.windowUnit==='tokens'||(p.lagUnit==='tokens'&&p.lagValue>0)
+    // Locate the first unfiled run. A later chapter or explicit exclusion
+    // closes a shorter gap. The newest lag messages still have to stay raw.
+    let count=0,start=0,target=null
+    for(const m of s.messages){
+      if(!m?.id)return
+      const eligible=m.role!=='system'&&!m.is_system&&!m.excluded
+      if(m.covered||m.excluded){
+        if(target==null&&count>start)target=count
+        if(eligible)count++
+        start=count
+      }else if(eligible){
+        count++
+        if(count-start===p.windowValue&&target==null)target=count
+      }
+    }
+    const size=s.messages.length
+    if(Number.isInteger(s.coverage.totalMessages)&&s.coverage.totalMessages!==size)return
+    book68={id,source:event.extensionId,token,ready:!!s.coverage.windowAvailable,
+      disabled:s.settings.enabled===false,manual:!s.settings.cacheFriendly&&(p.autoCreate===false||p.autoCreateChapter===false),
+      busy:chapterWhen68(s.busy,id),pending:chapterWhen68(s.pendingPreviews,id),
+      left:(target??(start+p.windowValue))+p.lagValue-count,extra:0,prior:0,
+      end:s.messages[size-1]?.id||null}
+    showChapter68()
+    queueChapter68()
+  }
+  function queueChapter68(){
+    clearTimeout(bookTimer68)
+    const b=book68
+    if(!b||b.token||b.disabled||b.manual||b.id!==currentId())return
+    // State is not published for every normal answer. Advance only over new
+    // message ids after the confirmed boundary, never per generation or swipe.
+    bookTimer68=setTimeout(()=>{
+      if(!alive||book68!==b||b.id!==currentId())return
+      try{
+        const recent=ctx.messages?.getRecent?.(12)
+        if(!Array.isArray(recent)||!recent.length||recent.some(m=>!m?.id||(m.chat_id&&m.chat_id!==b.id)))return
+        const i=b.end?recent.findIndex(m=>m.id===b.end):-1
+        if(b.end&&i<0)return
+        if(!b.end&&recent[0].index_in_chat>0)return
+        // Recount the mutable tail, including replaced draft ids and deleted replies.
+        // Only advance the anchor past settled older messages on a long window.
+        const added=recent.slice(i+1)
+        const eligible=m=>!m.is_system&&m.role!=='system'&&m.extra?.spindle_role!=='system'&&!m.metadata?.lmb_excluded&&!m.extra?.lmb_excluded
+        b.extra=b.prior+added.filter(eligible).length
+        if(added.length>=7){
+          b.end=added[3].id
+          b.prior+=added.slice(0,4).filter(eligible).length
+        }
+        showChapter68()
+      }catch{}
+    },160)
+  }
+  function listenChapter68(){
+    const listen=(key,fn)=>{try{const off=ctx.events?.on?.(key,fn);if(typeof off==='function')unsubs.push(off)}catch{}}
+    listen('SPINDLE_FRONTEND_MSG',acceptBook68)
+    for(const key of ['MESSAGE_SENT','MESSAGE_DELETED'])listen(key,e=>{if(!e?.chatId||e.chatId===currentId())queueChapter68()})
+    listen('USER_LOGGED_OUT',()=>{book68=null;showChapter68()})
+    unsubs.push(()=>{clearTimeout(bookTimer68);book68=null})
+  }
   // Invoke the native tools and extras. Do not change the chat or run any generation here.
   paths.bj67Note='M20 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7M17 3l4 4M9 15l1-4 8-8q1-1 2 0l1 1q1 1 0 2l-8 8-4 1Z'
   paths.bj67Play='M6.5 4.4Q6.5 2.5 8.3 3.6L20 11Q21.5 12 20 13L8.3 20.4Q6.5 21.5 6.5 19.6Z'
@@ -1788,8 +1914,6 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       }
       if(rec.cost!=null){
         group.known++;group.sum+=rec.cost
-        const calc=estimate67(rec,usage,metrics,label)
-        if(calc.discount){t.flexSaved+=rec.cost-calc.net;t.flexCount++}
       }
     }
   }
@@ -1815,7 +1939,6 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       const won=node('span','bj63-krw')
       main.append(node('strong','',t.cost.known?usd(t.cost.sum):'금액 미기록'),won)
       body.append(sub,main)
-      if(t.flexCount)body.append(node('div','bj63-note','기록 금액 기준 · Carbon Flex 예상 할인 '+count(t.flexCount)+'건 반영 시 '+usd(t.cost.sum-t.flexSaved)))
       if(missing)body.append(node('div','bj63-note',t.cost.known?'금액이 기록된 '+count(t.cost.known)+'건의 합계예요. 미기록 '+count(missing)+'건은 제외했어요.':'저장된 응답에 비용 정보가 없어요. 확인 가능한 토큰만 표시해요.'))
       const list=node('dl','bj63-lines')
       for(const [key,label] of [['input','입력'],['cached','입력 중 캐시 읽기'],['output','출력']]){
@@ -1843,7 +1966,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
         const convert=()=>{
           const v=rate.value.trim().replaceAll(',','')
           const valid=/^\d+(\.\d*)?$/.test(v)&&Number(v)>0&&Number(v)<1000000
-          won.textContent=valid?(t.flexCount?'Flex 반영 예상 ':'약 ')+count(Math.round((t.cost.sum-t.flexSaved)*Number(v)))+'원':''
+          won.textContent=valid?'약 '+count(Math.round(t.cost.sum*Number(v)))+'원':''
           return valid
         }
         rate.value=String(rate67())
@@ -1863,7 +1986,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       reload.disabled=true
       const progress=node('p','bj63-note','저장된 응답을 확인하고 있어요…')
       body.replaceChildren(progress)
-      const t={count:0,rerolls:0,flexSaved:0,flexCount:0,models:new Map()}
+      const t={count:0,rerolls:0,models:new Map()}
       for(const k of ['cost','input','output','cached'])t[k]={sum:0,known:0}
       let offset=0,total=null
       const seen=new Set()
@@ -3274,7 +3397,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.17.1'))
+    if(side==='right')heading.append(node('span','bj61-version','5.18.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -3883,24 +4006,27 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
     try{const n=Number(localStorage.getItem('byeolji.receipt.usdkrw')?.replaceAll(',',''));if(n>0&&n<1e6)return n}catch{}
     return 1334.75 // user's last displayed USD/KRW rate; adjustable, not a live quote
   }
-  const flexKey67='byeolji.receipt.carbonFlexEstimate'
-  function flex67(){try{return localStorage.getItem(flexKey67)!=='off'}catch{return true}}
+  // Recorded cost is final. A reference figure is only used for the crossed-out price.
+  const compareKey68='byeolji.receipt.showCarbonStandard'
+  function compare68(){
+    try{return (localStorage.getItem(compareKey68)??localStorage.getItem('byeolji.receipt.carbonFlexEstimate'))!=='off'}
+    catch{return false}
+  }
   const isCarbon67=model=>/^(?:google\/)?gemini-4-carbon(?:[:-][\w-]+)?$|^carbon(?: flex)?$/i.test(model||'')
-  function estimate67(rec,usage,metrics,label,flex=flex67()){
-    const raw=usage?.provider_raw||{}
-    const tier=String(raw.service_tier||usage?.service_tier||metrics?.serviceTier||'').toLowerCase()
-    const carbon=isCarbon67(label)
-    const provider=String(metrics?.provider||'').toLowerCase()
-    const eligible=carbon&&(!provider||provider.includes('openrouter'))&&(!tier||tier==='flex'||tier==='auto')
-    // Never halve an already-discounted recorded cost. Only estimate for a
-    // matching USD list-rate record and an opted-in Carbon Flex profile.
-    const {input,output,cached,cost}=rec
-    const known=[input,output,cached,cost].every(Number.isFinite)&&input>=cached&&cost>0
-    const list=known?((input-cached)*2+cached*.10+output*10)/1e6:0
-    const close=n=>known&&Math.abs(cost-n)<=Math.min(.0000051,list*.02)
-    const discount=eligible&&flex&&close(list)
-    const billed=eligible&&flex&&close(list/2)
-    return {discount,net:discount?cost/2:cost,was:discount?cost:billed?list:null,eligible,carbon}
+  function comparison68(rec,usage,metrics,label,write){
+    if(!/^(?:google\/)?gemini-4-carbon(?:[:-]flex)?$|^carbon(?: flex)?$/i.test(label))return
+    const raw=usage.provider_raw||{}
+    const provider=String(metrics.provider||'').toLowerCase()
+    const tier=String(raw.service_tier||usage.service_tier||metrics.serviceTier||'').toLowerCase()
+    if((provider&&!provider.includes('openrouter'))||(tier&&!['flex','auto'].includes(tier))||raw.is_byok||write>0)return
+    const {input,cached,output,cost}=rec
+    if(![input,cached,output].every(Number.isSafeInteger)||input<cached||!(cost>0))return
+    // OpenRouter Carbon USD per million, as of 2026-12-27. Cache hits are part of input.
+    // Suppress the comparison if pricing changes or the saved amount includes other charges.
+    const fresh=input-cached
+    const flex=(fresh*2+cached*.1+output*10)/1e6
+    if(Math.abs(cost-flex)>Math.min(.0000051,flex*.02))return
+    return (fresh*4+cached*.2+output*20)/1e6
   }
   const clock67=new Intl.DateTimeFormat('ko-KR',{year:'2-digit',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})
   function record67(m){
@@ -3914,8 +4040,8 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
     const date=new Date(when)
     const at=when>0&&Number.isFinite(+date)?clock67.format(date):''
     const clock=at?[String(date.getFullYear()).padStart(4,'0'),pad54(date.getMonth()+1),pad54(date.getDate())].join('.')+' '+rec.stamp.slice(0,5):''
-    const numbers=estimate67(rec,u,metrics,label,true)
-    return {...rec,write,model,at,clock,...numbers,slot:m.swipe_id??0}
+    const standard=comparison68(rec,u,metrics,label,write)
+    return {...rec,write,model,at,clock,standard,slot:m.swipe_id??0}
   }
   let paper67=null,receiptFrame67=0,later67=0,dirty67=true
   const lines67=new Set(),recent67=new Map(),pages67=new Map()
@@ -4033,6 +4159,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
         const off=ctx.events?.on?.(key,payload=>{
           if(!alive||!roomKey||payload?.chatId&&payload.chatId!==currentId())return
           const mid=payload?.messageId||payload?.message?.id
+          if(key==='GENERATION_ENDED'||key==='GENERATION_METRICS_READY'||key==='MESSAGE_SWIPED')queueChapter68()
           if(!mid||mid===paper67?.id)closeTicket67()
           if(mid){pages67.delete(mid);recent67.delete(mid)}
           else {pages67.clear();recent67.clear()}
@@ -4121,39 +4248,41 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       dl.append(node('dt','',label),node('dd','',fmt67(value)))
     }
     const total=node('div','bj67-sum'),desc=node('span'),old=node('s'),price=node('strong')
-    const raw=node('small'),rate=node('input'),rateLabel=node('label','','1달러 환율'),flex=node('input')
-    const radio=node('label','','Carbon Flex 예상 할인')
+    const raw=node('small'),rate=node('input'),rateLabel=node('label','','1달러 환율'),compare=node('input')
+    const toggle=node('label','','표준가 비교 표시')
     const note=node('small')
     total.append(desc,old,price)
     body.append(dl,total,prefs)
     const paint=()=>{
       const fx=Number(rate.value.replaceAll(',','').trim())
       const valid=Number.isFinite(fx)&&fx>0&&fx<1000000
-      const calc=flex.checked&&rec.discount,net=calc?rec.net:rec.cost
       const money=n=>valid?'₩'+fmt67(Math.round(n*fx)):usd67(n)
-      old.hidden=!(flex.checked&&rec.was!=null)
-      old.textContent=old.hidden?'':money(rec.was)
-      desc.textContent=calc?'Flex 예상':valid&&net!=null?'예상 합계':'합계'
-      price.textContent=net==null?'미기록':money(net)
-      price.classList.toggle('bj67-none',net==null||price.textContent.length>9)
-      note.textContent=calc?'표준 단가와 일치하는 기록에 50% 할인을 가정했어요. 실제 청구액은 다를 수 있어요.':!old.hidden?'기록된 할인 금액을 그대로 사용했어요.':'저장된 비용 기준이에요.'
+      price.textContent=rec.cost==null?'미기록':money(rec.cost)
+      old.hidden=!compare.checked||rec.standard==null||!valid||money(rec.standard)===price.textContent
+      old.textContent=old.hidden?'':money(rec.standard)
+      if(!old.hidden)old.title='표준 단가로 계산한 비교 금액'
+      desc.textContent='합계'
+      price.classList.toggle('bj67-none',rec.cost==null||price.textContent.length>9)
+      note.textContent=rec.standard!=null?'기록 금액이 Flex 단가와 일치해요. '+(old.hidden?'추가 할인 없이 표시해요.':'취소선은 비교용 표준가예요.'):'저장된 비용을 그대로 표시해요.'
       return valid
     }
     if(rec.cost!=null){
-      raw.textContent='기록된 비용  '+usd67(rec.cost)
+      raw.textContent='기록 금액  '+usd67(rec.cost)
       rate.type='text';rate.inputMode='decimal';rate.value=String(rate67());rate.maxLength=10;rate.setAttribute('aria-label','1달러당 원화 환율')
       rateLabel.append(rate)
-      flex.type='checkbox';flex.checked=flex67()
       rate.addEventListener('input',()=>{
         if(paint())try{localStorage.setItem('byeolji.receipt.usdkrw',rate.value)}catch{}
       })
       rate.addEventListener('blur',()=>{if(!paint()){rate.value=String(rate67());paint()}})
-      flex.addEventListener('change',()=>{
-        try{localStorage.setItem(flexKey67,flex.checked?'on':'off')}catch{}
-        paint()
-      })
       prefs.append(raw,rateLabel)
-      if(rec.eligible){radio.append(flex);prefs.append(radio)}
+      if(rec.standard!=null){
+        compare.type='checkbox';compare.checked=compare68()
+        compare.addEventListener('change',()=>{
+          try{localStorage.setItem(compareKey68,compare.checked?'on':'off')}catch{}
+          paint()
+        })
+        toggle.append(compare);prefs.append(toggle)
+      }
       prefs.append(note)
     }
     paint()
@@ -4516,6 +4645,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       peekOff();endFloat();unmountChips()
       gesture=null;pendingName=null;selectedName=selectedId=''
       roomKey=room
+      reconcileRoom68()
     }
     attr('bj-reader',!!room)
     if(paper67&&(!paper67.anchor.isConnected||!room||paper67.card.dataset.messageId!==paper67.id))closeTicket67()
@@ -4592,6 +4722,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
   for(const [name,fn] of listeners)doc.addEventListener(name,fn,{capture:true,passive:name.startsWith('pointer')})
   const unsubs=[]
   listenReceipts67()
+  listenChapter68()
   for(const key of ['connections.active','persona.activeId']){
     try{
       const off=ctx.state?.subscribe?.(key,schedule)
@@ -5246,7 +5377,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.17.1'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.18.0'))
     }
     function observeHidden(){
       let rounds=0

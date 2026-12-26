@@ -1,11 +1,11 @@
 {
-  "version": "5.17.1",
+  "version": "5.18.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.17.1 · 답변 날짜와 시각, 글자 수, 간결한 영수증 아이콘과 작은 대사·지문 버튼",
+  "description": "별지 내비게이션 · 5.18.0 · 루미북스 챕터 정리까지 남은 턴과 기록된 비용 기준 영수증",
   "permissions": [
     "chats",
     "characters"
