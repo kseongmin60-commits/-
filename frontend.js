@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.11.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.12.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -841,7 +841,7 @@ ${toolsRowCSS} > button.bj59-stars{
 ${toolsRowCSS} > button.bj59-stars:active{color:var(--b5-hot)!important}
 ${toolsRowCSS} > button.bj59-stars:focus-visible{outline:1px solid var(--b5-hot);outline-offset:-2px}
 ${toolsRowCSS} > button.bj59-stars:before,${toolsRowCSS} > button.bj59-stars:after{content:none!important}
-${toolsRowCSS} > button.bj59-stars svg{width:17px!important;height:17px!important;stroke-width:1.9!important;pointer-events:none}
+${toolsRowCSS} > button.bj59-stars svg{width:15.3px!important;height:15.3px!important;stroke-width:2.15!important;pointer-events:none}
 
 /* An editor stays mounted in the original folder. Both recent and regular lists
    can have the same profile, so reveal the branch of the actual selection. */
@@ -967,11 +967,6 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
 #bj52-slide .bj60-steps .bj60-step{font-size:17px;min-height:32px;min-width:32px;color:var(--r-act)}
 #bj52-slide .bj60-px{font-variant-numeric:tabular-nums;font-size:12.5px}
 #bj52-slide .bj60-italics label{width:100%;padding-left:7px}
-#bj52-slide .bj60-colors{display:flex;align-items:center;gap:4px;margin-left:-5px}
-#bj52-slide input.bj60-color{box-sizing:border-box;width:30px;min-width:30px;height:32px;padding:6px 5px;background:none;border:0;cursor:pointer}
-#bj52-slide .bj60-color::-webkit-color-swatch-wrapper{padding:0}
-#bj52-slide .bj60-color::-webkit-color-swatch{border-radius:50%;border:1px solid var(--r-line)}
-#bj52-slide .bj60-color::-moz-color-swatch{border-radius:50%;border:1px solid var(--r-line)}
 #bj52-slide[data-side=right] .bj60-preview{font-weight:400;letter-spacing:-.012em;word-break:keep-all;margin:6px 0 0;border-radius:11px;line-height:1.6;max-height:8.3em;overflow:auto}
 #bj52-slide .bj60-end{min-height:35px;gap:5px}
 #bj52-slide .bj60-end small{font-size:11.5px;margin:0;word-break:keep-all}
@@ -999,9 +994,61 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
 #bj52-slide .bj61-actions{display:flex;justify-content:space-between}
 #bj52-slide .bj61-actions button:first-child{color:var(--r-muted)}
 #bj52-slide .bj61-copybox{display:block;box-sizing:border-box;width:100%;height:126px;background:var(--r-soft);color:var(--r-fg);border:0;border-radius:8px;padding:7px;font-size:12px}
-#bj52-slide .bj61-width{min-height:34px;font-size:13px}
-#bj52-slide .bj61-width>.bj60-select{flex:0 0 111px}
-#bj52-slide .bj61-width select{text-align-last:right}
+/* Inline reader controls. No OS color dialog. */
+#bj52-slide .bj62-colors{padding:4px 0;margin-block:5px;border-block:1px solid var(--r-line)}
+#bj52-slide .bj62-color-row,#bj52-slide .bj62-photoRow{min-height:36px;font-size:13px;gap:6px}
+#bj52-slide .bj62-color-row>span{margin-right:auto}
+#bj52-slide .bj62-color-row button{min-height:36px;font-size:13px}
+#bj52-slide button.bj62-fold{gap:5px;margin-right:auto}
+#bj52-slide .bj62-fold svg{height:13px;width:13px;color:var(--r-muted)}
+#bj52-slide .bj62-fold[aria-expanded=true] svg{transform:rotate(180deg)}
+#bj52-slide .bj62-tone{gap:10px;padding:0 3px;justify-content:flex-end;min-width:88px}
+#bj52-slide .bj62-tone span{color:var(--r-muted);font:500 11px/1.5 var(--b5-font);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#bj52-slide .bj62-tone[aria-expanded=true] span{color:var(--r-act)}
+#bj52-slide :is(.bj62-tone,.bj62-chip) i{display:block;border-radius:50%;height:19px;width:19px;border:1px solid color-mix(in srgb,var(--r-fg) 10%,transparent)}
+#bj52-slide .bj62-tone[aria-expanded=true] i,#bj52-slide .bj62-chip[aria-pressed=true] i{outline:1.5px solid var(--r-act);outline-offset:2px}
+#bj52-slide .bj62-color-row .bj60-italics{display:flex;width:auto;font-size:12px;color:var(--r-muted)}
+#bj52-slide .bj62-color-row .bj60-italics label{gap:7px;padding:0;font-size:12px}
+#bj52-slide .bj62-tray,#bj52-slide .bj62-symbols{padding:8px 9px 4px;background:var(--r-soft);margin:2px 0 6px;border-radius:13px}
+#bj52-slide .bj62-palette{display:grid;grid-template-columns:repeat(8,1fr);gap:0}
+#bj52-slide button.bj62-chip{min-height:33px;width:100%;background:none;min-width:0}
+#bj52-slide .bj62-chip i{width:21px;height:21px}
+#bj52-slide .bj62-links,#bj52-slide .bj62-pairs,#bj52-slide .bj62-meta{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#bj52-slide .bj62-links{margin:4px 2px 0;border-top:1px solid var(--r-line)}
+#bj52-slide .bj62-links button{font-size:12px;color:var(--r-muted);border-radius:5px}
+#bj52-slide .bj62-links button:last-child,#bj52-slide .bj62-links [aria-pressed=true],#bj52-slide .bj62-links [aria-expanded=true]{font-weight:650;color:var(--r-act)}
+#bj52-slide .bj62-links button:first-child{font-weight:500}
+#bj52-slide .bj62-sv{position:relative;touch-action:none;cursor:crosshair;height:115px;border-radius:9px;margin:7px 3px;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)}
+#bj52-slide .bj62-sv i{position:absolute;top:50%;left:50%;border:2px solid white;box-shadow:0 1px 4px #14142877,0 0 0 1px #14142844;border-radius:50%;width:14px;height:14px;transform:translate(-50%,-50%);pointer-events:none}
+#bj52-slide .bj62-meta{gap:15px;margin:8px 0 7px 4px}
+#bj52-slide input.bj62-hue{border:none;cursor:pointer;touch-action:none;flex:1;background:transparent;height:28px;padding:0}
+#bj52-slide input.bj62-hue::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f33,#ff0,#0f0,#0ff,#00f,#f0f,#f33);height:7px;border-radius:7px}
+#bj52-slide input.bj62-hue::-moz-range-track{background:linear-gradient(90deg,#f33,#ff0,#0f0,#0ff,#00f,#f0f,#f33);height:7px;border-radius:7px}
+#bj52-slide input.bj62-hue::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-3.5px;border-radius:50%;background:white;box-shadow:0 1px 5px #14142866}
+#bj52-slide input.bj62-hex{font:500 13px/1.3 monospace;letter-spacing:.02em;height:32px;width:85px;text-align:center;border:0;background:var(--r-paper);border-radius:8px;padding:0}
+#bj52-slide .bj62-marks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bj52-slide .bj62-marks label{font-size:11.5px;color:var(--r-muted);min-width:0;text-align:left}
+#bj52-slide .bj62-marks input{line-height:1.2;height:33px;text-align:center;color:var(--r-fg);margin-top:4px;padding:0 5px;border:none;background:var(--r-paper);border-radius:8px}
+#bj52-slide .bj62-pairs{margin-top:3px}
+#bj52-slide button.bj62-pair{flex:1;min-height:32px;letter-spacing:0;white-space:nowrap;background:none;color:var(--r-muted)}
+#bj52-slide .bj62-pair[aria-pressed=true]{font-weight:700;color:var(--r-act)}
+#bj52-slide .bj62-digits,#bj52-slide .bj62-widthSet,#bj52-slide .bj62-measure{display:flex;align-items:center;justify-content:center;gap:2px}
+#bj52-slide .bj62-digits small{font-size:10px;opacity:.75}
+#bj52-slide .bj62-digits input.bj60-px,#bj52-slide .bj62-measure input{border:none;box-shadow:none;background:transparent;padding:0;width:22px;height:30px;border-radius:6px;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+#bj52-slide .bj62-measure{border-radius:11px;background:var(--r-soft);width:93px;gap:3px}
+#bj52-slide .bj62-widthSet{gap:12px}
+#bj52-slide .bj62-widthSet button{font-size:11px;color:var(--r-muted)}
+#bj52-slide .bj62-measure input{width:43px}
+#bj52-slide .bj62-measure .bj60-select{flex:0 0 33px}
+#bj52-slide .bj62-measure select{font-size:12px;min-height:32px;padding-right:14px}
+#bj52-slide .bj60-preview{overflow-wrap:anywhere;word-break:keep-all}
+/* Suppress restored floating chat heads regardless of portal nesting. */
+html body [data-chat-id][data-head-idx],html body [data-chat-id][class*="head" i]:has(> [class*="avatar" i]),
+html body [bj62-orphan],html body [bj62-restored]{display:none!important;pointer-events:none!important}
+html body :is(div,aside):not([data-app-root]):has(> [data-chat-id][data-head-idx]){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html:not([bj57-dock]) :is([data-spindle-host-surface="portrait_dock.workspace"],[data-surface-id="portrait_dock.workspace"]) aside[aria-label$=" portrait dock"],
+html:not([bj57-dock]) aside[aria-label$=" portrait dock"],html:not([bj57-portrait]) [data-component="ChatView"] :is([class*="portraitSide"],[class*="panelOuterMobile"],[class*="portraitBackdrop"]){display:none!important}
+html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOpen]):has(>[data-lumiverse-surface=viewport-drawer]){opacity:0!important}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -1335,7 +1382,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   // The native toggle uses CSS modules (some versions also set aria-expanded).
   // A restored open flag must not uncover an old portrait in a different room.
   const dockSel57='aside[aria-label$=" portrait dock"]:is([class*=mobileDock],[class*=dockedDock],[class*=floatingDock])'
-  const floatingClose57=()=>q('body > div:has(> [class*=imageContainer] [class*=avatarImg]) > [class*=dragHandle] > button[class*=handleBtn][aria-label]')
+  const floatingClose57=()=>q('body > div:not([bj62-restored]):has(> [class*=imageContainer] [class*=avatarImg]) > [class*=dragHandle] > button[class*=handleBtn][aria-label]')
   let requested57=null,stale57=null
   const expanded57=tab=>!!tab&&(tab.matches('[aria-expanded=true],[class*=portraitTabActive]')||
     tab.parentElement?.matches('[class*=portraitSideOpen]')||
@@ -1547,7 +1594,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   }
   const sizeKey=id=>'byeolji.room-font.'+id
   function applySize(n){
-    savedFont=Number.isInteger(n)&&n>=12&&n<=28?n:0
+    savedFont=Number.isInteger(n)&&n>=1&&n<=96?n:0
     attr('bj52-size',!!savedFont)
     if(savedFont)root.style.setProperty('--bj52-size',savedFont+'px')
     else root.style.removeProperty('--bj52-size')
@@ -1555,7 +1602,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   // Reading preferences contain view settings only. A new baseline supersedes
   // older overrides without enumerating chats or deleting their preferences.
   const default60='byeolji.reading.all',room60=id=>'byeolji.reading.room.'+id
-  const defaults60={font:'theme',px:0,italics:false,ink:'auto',photo:100}
+  const defaults60={font:'theme',px:0,italics:false,ink:'auto',dialogue:'auto',narration:'auto',opener:'"',closer:'"',photo:100,unit:'%'}
   const fonts60=new Map([
     ['theme',['테마 기본','var(--b5-font,system-ui)']],
     ['system',['시스템 고딕','system-ui,"Noto Sans KR",sans-serif']],
@@ -1567,12 +1614,16 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   const isColor60=s=>typeof s==='string'&&/^#[a-f\d]{6}$/i.test(s)
   function normalize60(obj){
     const v=obj||{}
+    const color=(k)=>isColor60(v[k])?v[k].toLowerCase():v[k]==='preset'||(v[k]==null&&v.ink==='preset')?'preset':'auto'
+    const delim=k=>typeof v[k]==='string'&&v[k].trim()?v[k].slice(0,16):defaults60[k]
+    const unit=v.unit==='px'?'px':'%'
     return {
       font:(fonts60.has(v.font)||isFamily60(v.font))?v.font:'theme',
-      px:Number.isInteger(v.px)&&v.px>=12&&v.px<=28?v.px:0,
+      px:Number.isInteger(v.px)&&v.px>=1&&v.px<=96?v.px:0,
       italics:v.italics===true,
-      photo:[0,70,85,100].includes(v.photo)?v.photo:100,
-      ink:isColor60(v.ink)||v.ink==='preset'?v.ink:'auto'
+      photo:Number.isInteger(v.photo)&&v.photo>=0&&v.photo<=(unit==='px'?8192:500)?v.photo:100,unit,
+      ink:color('ink'),dialogue:color('dialogue'),narration:color('narration'),
+      opener:delim('opener'),closer:delim('closer')
     }
   }
   function read60(k){
@@ -1617,33 +1668,209 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   const excluded60=':is(pre,code,kbd,samp,a,button,summary,textarea,select,mark,svg,[role=button],[contenteditable=true],[data-lumiverse-regex-action],.dem-card,.dem-modules,.dem-setup-note,.dem-track,.dem-sage__pop,.not-prose,.not-island-prose)'
   const noWidget60=':not('+excluded60+','+excluded60+' *)'
   const pieces60=':is(p,em,i,strong,b,q,span,font,blockquote,li,ul,ol,cite,s,del,u,small,[class*=proseItalic],[class*=proseDialogue])'
-  function inkOn60(color,dark){
-    if(!isColor60(color))return 'var(--bj60-paper-ink,var(--b5-ink,CanvasText))'
-    const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16))
-    const y=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114
-    const ratio=dark?Math.max(0,(174-y)/(255-y||1)):Math.max(0,(y-104)/(y||1))
-    return 'rgb('+rgb.map(n=>Math.round(n*(1-ratio)+(dark?255:0)*ratio)).join(',')+')'
+  // Colors are independent. An explicitly chosen hex value is always shown as supplied.
+  const emphasis62=':is(em,i,[class*="proseItalic"])'
+  function color62(k,preview=false) {
+    const value=look60[k]
+    if(isColor60(value))return value
+    if(k==='ink')return preview?'var(--r-fg)':'var(--bj60-paper-ink,var(--b5-ink,CanvasText))'
+    const dialogue=k==='dialogue'
+    const plain=dialogue?'var(--b5-hot,#3b5db5)':'var(--b5-quiet,#71758a)'
+    const base=preview?plain:'var(--bj62-'+k+','+plain+')'
+    if(value!=='preset')return base
+    return 'var(--lumiverse-prose-'+(dialogue?'dialogue':'italic')+','+base+')'
   }
+  const writing62=':is([data-message-prose],[class*="dem-page-"],.dem-phi-note>p,[class*="prose"],[class*="markdownContent"],[class*="messageText"])'
+  const defaultMarks62=()=>/^["“”„‟«»]$/.test(look60.opener)&&/^["“”„‟«»]$/.test(look60.closer)
   function rules60(shadow){
     const base=shadow?':host ':'html[bj-active][bj-reader] body '+chat60+' '
-    const prose=base+':is([data-message-prose],[class^="dem-page-"],.dem-phi-note>p'+(shadow?'':',[class*=prose],[class*=markdownContent],[class*=messageText]')+')'
+    const prose=base+(shadow?':is('+writing62+',p,blockquote,li,em)':writing62)
     const text=prose+noWidget60+','+prose+' '+pieces60+noWidget60
-    const {ink,italics,font,px}=look60
-    const fallback=isColor60(ink)?ink:'var(--b5-ink,CanvasText)'
-    const dark=isColor60(ink)?inkOn60(ink,true):'var(--SmartThemeBodyColor,#f1e6d9)'
-    const day=isColor60(ink)?inkOn60(ink,false):'var(--SmartThemeBodyColor,#392c33)'
+    const {ink,italics,font,px,narration}=look60
     let rules=shadow?':host([bj60-story]){font-size:inherit!important}':''
     if(!px)rules+=base+'.dem-phi-note{font-size:inherit!important}'
     if(hide56['dem-tray'])rules+=base+'.dem-modules,'+base+'.dem-tray-live{display:none!important;}'
     if(hide56['dem-warning'])rules+=base+'.dem-setup-note{display:none!important;}'
-    if(ink!=='preset'){
-      rules+=base+':is(.dem-page-night,.dem-page-twilight){--bj60-paper-ink:'+dark+'}'+base+'.dem-page-day{--bj60-paper-ink:'+day+'}'
-      rules+=base+'.dem-phi-note{--bj60-paper-ink:'+(isColor60(ink)?inkOn60(ink,true):'var(--dem-ink,#ece5da)')+'}'
+    rules+=base+':is(.dem-page-night,.dem-page-twilight){--bj60-paper-ink:var(--SmartThemeBodyColor,#f1e6d9);--bj62-dialogue:#f6d8aa;--bj62-narration:#c3bfd0}'+
+      base+'.dem-page-day{--bj60-paper-ink:var(--SmartThemeBodyColor,#392c33);--bj62-dialogue:#804b37;--bj62-narration:#776474}'+
+      base+'.dem-phi-note{--bj60-paper-ink:var(--dem-ink,#ece5da);--bj62-dialogue:#b8d9ff;--bj62-narration:#c1cbdf}'
+    const paint=k=>'color:'+color62(k)+'!important;-webkit-text-fill-color:currentColor!important;'
+    const regular=ink==='preset'?'':paint('ink')
+    rules+=text+'{font-family:'+family60(font)+'!important;'+(px?'font-size:'+px+'px!important;':'')+regular+(italics?'':'font-style:normal!important;')+'}'
+    // Use native em semantics, even with italic slant disabled.
+    const em=base+emphasis62+noWidget60+':not([hidden]):not([aria-hidden=true])'
+    const tag=base+'[class*=proseDialogue]'+noWidget60+':not([hidden]):not([aria-hidden=true])'
+    const branch=x=>x+','+x+' '+pieces60+noWidget60
+    rules+=branch(em)+'{'+(narration==='preset'&&ink==='preset'?'':paint('narration'))+'font-style:'+(italics?'italic':'normal')+'!important;}'
+    if(italics)rules+=base+'.dem-phi-note>p{font-style:italic!important}'
+    if(defaultMarks62())rules+=branch(tag)+'{'+paint('dialogue')+'}'
+    else rules+=branch(tag)+'{'+(ink==='preset'?'color:inherit!important;':paint('ink'))+'}'
+    rules+=base+'[bj62-dialogue]{'+paint('dialogue')+'}'
+    rules+='::highlight(bj62-dialogue){color:'+color62('dialogue')+';-webkit-text-fill-color:currentColor;}'
+    return rules+photoRules62(shadow)
+  }
+  const watchOpts62={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','srcset','data-src','data-original','data-lightbox']}
+  const scope62='[data-component=MessageContent],[class*=inlineImageBtn]'
+  const extraImg62='[data-message-id] img[data-lightbox],[data-message-id] img[class*=proseImage],[data-message-id] img[src^="http" i],[data-message-id] img[src^="//"]'
+  const candidates62=scope62+','+extraImg62
+  function queueNode62(el){
+    if(el.tagName==='IMG'){
+      if(el.closest(scope62)||el.closest('header,[class*=header i],[data-spindle-mount],[class*=actionsWrap]'))return
     }
-    const color=ink==='preset'?'':'color:var(--bj60-paper-ink,'+fallback+')!important;-webkit-text-fill-color:currentColor!important;'
-    rules+=text+'{font-family:'+family60(font)+'!important;'+(px?'font-size:'+px+'px!important;':'')+color+(italics?'':'font-style:normal!important;')+'}'
-    if(italics)rules+=prose+' :is(em,i,[class*=proseItalic])'+noWidget60+','+base+'.dem-phi-note>p{font-style:italic!important}'
-    return rules+photoRules61(base)
+    queueContent62(el)
+  }
+  function onPhotoLoad62(e){
+    const img=e.target
+    if(!readerId60||img?.tagName!=='IMG')return
+    const owner=img.closest(scope62)
+    if(owner&&owner.closest('[data-component=MessageList]'))queueContent62(owner)
+    else if(img.matches(extraImg62))queueNode62(img)
+  }
+  doc.addEventListener('load',onPhotoLoad62,true)
+  const views62=new Map(),pending62=new Set(),marked62=new Map()
+  const registry62=globalThis.CSS?.highlights
+  const high62=registry62&&typeof globalThis.Highlight==='function'?new Highlight():null
+  if(high62)registry62.set('bj62-dialogue',high62)
+  let draw62=0,lastMarks62='',lastWidth62=''
+  function mountViews62(){
+    if(!readerId60)return
+    for(const [el,obs] of views62)if(!el.isConnected){obs.disconnect();views62.delete(el);purge62()}
+    for(const el of all('[data-component=MessageList]')){
+      if(views62.has(el))continue
+      const obs=new MutationObserver(records=>updateContent62(records,null))
+      obs.observe(el,watchOpts62);views62.set(el,obs)
+      scan60(el)
+      for(const target of all(candidates62,el))queueNode62(target)
+    }
+  }
+  function queueContent62(target){
+    if(!readerId60||!target)return
+    pending62.add(target)
+    if(!draw62)draw62=requestAnimationFrame(drawContent62)
+  }
+  function forget62(el){
+    pending62.delete(el)
+    const list=marked62.get(el)
+    if(!list)return
+    for(const range of list){
+      if(high62)high62.delete(range)
+      else if(range.parentNode)range.replaceWith(...range.childNodes)
+    }
+    marked62.delete(el)
+  }
+  function purge62(){
+    for(const el of marked62.keys())if(!el.isConnected)forget62(el)
+    clearImages62(true)
+  }
+  function updateContent62(records,shadow){
+    if(!readerId60)return
+    let removed=false
+    for(const r of records){
+      if(r.target.nodeType===1&&r.target.matches('style,script'))continue
+      if(r.removedNodes?.length&&Array.from(r.removedNodes).some(n=>n.nodeType===1))removed=true
+      if(shadow){queueContent62(shadow);continue}
+      const el=r.target.nodeType===1?r.target:r.target.parentElement
+      const owner=el?.closest('[data-component=MessageContent],[class*=inlineImageBtn]')
+      if(owner){queueContent62(owner);continue}
+      if(r.type!=='childList'){if(el?.matches(extraImg62))queueNode62(el);continue}
+      for(const added of r.addedNodes){
+        if(added.nodeType!==1)continue
+        if(added.matches(candidates62))queueNode62(added)
+        else if(added.childElementCount)for(const i of all(candidates62,added))queueNode62(i)
+      }
+    }
+    if(removed)purge62()
+  }
+  function refreshContent62(){
+    const width=look60.photo+look60.unit,marks=JSON.stringify([look60.opener,look60.closer])
+    if(lastWidth62!==width||lastMarks62!==marks){
+      if(lastWidth62!==width)clearImages62(false)
+      lastWidth62=width;lastMarks62=marks
+      for(const view of views62.keys())for(const el of all(candidates62,view))queueNode62(el)
+      for(const {shadow} of islands60.values())queueContent62(shadow)
+    }
+  }
+  // Match across inline tags but never carry a missing end mark into another paragraph.
+  // The host converts typographic double quotes to ASCII before it builds its prose.
+  function dialogue62(owner){
+    forget62(owner)
+    if(!owner.isConnected)return
+    const normal=defaultMarks62()
+    const {opener:a,closer:b}=look60
+    const list=[],parts=[]
+    let str='',previous=null
+    const flush=()=>{
+      if(!str)return
+      const flat=normal?str.replace(/[“”„‟«»]/g,'"'):str
+      const start=normal?'"':a,end=normal?'"':b
+      let ix=0,j=0
+      while(ix<flat.length){
+        const from=flat.indexOf(start,ix)
+        if(from===-1)break
+        const until=flat.indexOf(end,from+start.length)
+        if(until===-1)break
+        ix=until+end.length
+        while(j<parts.length&&parts[j].to<=from)j++
+        for(let k=j;k<parts.length&&parts[k].from<ix;k++){
+          const p=parts[k]
+          const range=doc.createRange()
+          range.setStart(p.t,Math.max(0,from-p.from))
+          range.setEnd(p.t,Math.min(ix,p.to)-p.from)
+          list.push(range)
+        }
+      }
+      str='';parts.length=0
+    }
+    const walker=doc.createTreeWalker(owner,NodeFilter.SHOW_TEXT)
+    let t
+    while((t=walker.nextNode())){
+      const el=t.parentElement
+      if(!el||!t.length)continue
+      if(el.closest('style,script,template,'+excluded60)){flush();continue}
+      if(owner.nodeType!==11&&!el.closest(writing62))continue
+      const block=el.closest('p,li,div,blockquote,td,h1,h2,h3,h4')
+      if(block!==previous){flush();previous=block}
+      parts.push({t,from:str.length,to:str.length+t.length});str+=t.data
+    }
+    flush()
+    if(!list.length)return
+    if(high62){
+      for(const r of list)high62.add(r)
+      marked62.set(owner,list)
+    }else{
+      const spans=[]
+      for(const r of list.reverse()){
+        const mark=node('span');mark.setAttribute('bj62-dialogue','')
+        r.surroundContents(mark);spans.push(mark)
+      }
+      marked62.set(owner,spans)
+    }
+  }
+  function drawContent62(){
+    draw62=0
+    const batch=[...pending62];pending62.clear()
+    if(!readerId60)return
+    for(const el of batch){
+      if(!el.isConnected)continue
+      try{photos62(el)}catch{}
+      if(el.tagName==='IMG'||el.matches?.('[class*=inlineImageBtn]'))continue
+      try{dialogue62(el)}catch{}
+    }
+    // Fallback browsers use spans. Suppress only our synchronous mark changes.
+    if(!high62){
+      for(const obs of views62.values())obs.takeRecords()
+      for(const {watch} of islands60.values())watch.takeRecords()
+    }
+  }
+  function stopContent62(){
+    if(draw62)cancelAnimationFrame(draw62)
+    draw62=0;pending62.clear()
+    for(const obs of views62.values())obs.disconnect()
+    views62.clear()
+    for(const el of marked62.keys())forget62(el)
+    high62?.clear()
+    clearImages62(false)
+    lastMarks62='';lastWidth62=''
   }
   function pruneSpace60(host,shadow){
     let hidden=false
@@ -1665,7 +1892,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     const entry=islands60.get(host)
     if(!entry)return
     const {shadow,fallback,watch}=entry
-    watch.disconnect()
+    watch.disconnect();forget62(shadow)
     if(fallback)fallback.remove()
     else try{shadow.adoptedStyleSheets=shadow.adoptedStyleSheets.filter(s=>s!==sheet60)}catch{}
     host.removeAttribute('bj60-empty');host.removeAttribute('bj60-story')
@@ -1682,12 +1909,14 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     }catch{
       fallback=node('style');fallback.textContent=shadowText60;shadow.append(fallback)
     }
-    const watch=new MutationObserver(()=>{
+    const watch=new MutationObserver(records=>{
+      updateContent62(records,shadow)
       if(fallback&&fallback.parentNode!==shadow)shadow.append(fallback)
       pruneSpace60(host,shadow)
     })
-    watch.observe(shadow,{childList:true})
+    watch.observe(shadow,watchOpts62)
     islands60.set(host,{shadow,watch,fallback})
+    queueContent62(shadow)
     pruneSpace60(host,shadow)
   }
   function scan60(n){
@@ -1709,6 +1938,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   }
   function paint60(){
     applySize(look60.px)
+    refreshContent62()
     const a=rules60(false),b=rules60(true)
     if(light60.textContent!==a)light60.textContent=a
     if(shadowText60!==b){
@@ -1724,29 +1954,213 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   function start60(id){
     if(!id)return
     readerId60=id;load60(id)
+    mountViews62()
     for(const view of all('[data-component=MessageList]'))scan60(view)
   }
   function stop60(){
-    readerId60='';updatePanel60=null
+    readerId60='';updatePanel60=null;stopContent62()
     for(const host of islands60.keys())detach60(host)
     light60.textContent='';generation60='';look60={...defaults60}
   }
   function dispose60(){
     stop60();light60.remove();window.removeEventListener('storage',storage60)
   }
-  // Keep host-owned images and their link/lightbox listeners intact.
-  function photoRules61(base){
-    const pct=look60.photo
-    if(!pct)return ''
-    const except=':is(button,summary,nav,svg,pre,code,[role=button],[data-lumiverse-regex-action],.dem-card,.dem-modules,.dem-tray-live,.dem-setup-note,.dem-track,.dem-phi-note,.dem-sage__pop,[class*="avatar" i],[class*="profile" i],[class*="portrait" i],[class*="emoji" i],[class*="emote-" i],[class*="icon" i],[class*="badge" i],[class*="sticker" i])'
-    const small=':is([width="12"],[width="16"],[width="18"],[width="20"],[width="22"],[width="24"],[width="28"],[width="30"],[width="32"],[width="36"],[width="40"],[width="44"],[width="48"])'
-    const img='img:is([src^="https://" i],[src^="http://" i],[src^="//"],[srcset*="https://" i],[srcset*="http://" i]):not('+except+','+except+' *,'+small+')'
-    const wrap=':is(span,picture,a):has(>'+img+':only-child)'
-    const link='a:has(>:is(span,picture):only-child>'+img+')'
-    const block='display:block!important;box-sizing:border-box!important;float:none!important;margin-left:auto!important;margin-right:auto!important;max-width:100%!important;height:auto!important;max-height:none!important;'
-    return base+wrap+','+base+link+'{'+block+'width:100%!important;}'+
-      base+'[class*="proseImageWrap"]:has(>'+img+'){transform:none!important;background:none!important;border:0!important;box-shadow:none!important;}'+
-      base+img+'{'+block+'width:min('+pct+'%,720px)!important;min-width:0!important;object-fit:contain!important;object-position:center!important;align-self:center!important;}'
+  // Work on the rendered image, including proxy URLs, lazy pictures, lightboxes and isolated HTML.
+  // Preserve the original nodes, click actions and sources. Restore inline overrides on teardown.
+  const imageEdits62=new Map(),frames62=new Set()
+  let centerFrame62=0
+  function photoRules62(shadow){
+    if(!look60.photo)return ''
+    const base=shadow?':host ':'html[bj-active][bj-reader] body [data-component=MessageList] '
+    const px=look60.photo+look60.unit
+    return base+'[bj62-frame]{--prose-image-max-height:none;--prose-image-max-width:100%;--chat-image-max-height:none;--chat-image-width:'+px+';--chat-image-margin-left:auto;--chat-image-margin-right:auto;scrollbar-width:none;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}'+
+      base+'[bj62-frame]::-webkit-scrollbar{display:none}'+base+'[bj62-photo]{object-fit:contain!important;object-position:center!important}'
+  }
+  const frameProperties62={
+    'box-sizing':'border-box',float:'none',width:'100%','min-width':'0','max-width':'100%',
+    height:'auto','max-height':'none','margin-left':'auto','margin-right':'auto','align-self':'center',
+    'justify-self':'center','aspect-ratio':'auto','text-indent':'0'
+  }
+  const fullImg62={
+    ...frameProperties62,display:'block','max-width':'none','object-fit':'contain','object-position':'center',
+    'min-height':'0','flex-shrink':'0','transform':'none','position':'static'
+  }
+  function override62(el,props,kind){
+    let item=imageEdits62.get(el)
+    if(!item){item={old:new Map(),kind,empty:!el.hasAttribute('style')};imageEdits62.set(el,item)}
+    if(!el.hasAttribute(kind))el.setAttribute(kind,'')
+    for(const [key,value] of Object.entries(props)){
+      const old=el.style.getPropertyValue(key),priority=el.style.getPropertyPriority(key)
+      const kept=item.old.get(key)
+      if(kept&&old===kept.wrote&&priority==='important'&&kept.request===value)continue
+      if(!kept||old!==kept.wrote||priority!=='important')item.old.set(key,{old,priority})
+      el.style.setProperty(key,value,'important')
+      Object.assign(item.old.get(key),{wrote:el.style.getPropertyValue(key),request:value})
+    }
+  }
+  function revert62(el,item){
+    for(const [k,{old,priority,wrote}] of item.old){
+      if(el.style.getPropertyValue(k)!==wrote||el.style.getPropertyPriority(k)!=='important')continue
+      if(old)el.style.setProperty(k,old,priority)
+      else el.style.removeProperty(k)
+    }
+    el.removeAttribute(item.kind)
+    if(item.empty&&!el.style.length)el.removeAttribute('style')
+    imageEdits62.delete(el);frames62.delete(el)
+  }
+  function clearImages62(removed){
+    for(const [el,item] of imageEdits62){
+      if(!removed||!el.isConnected||(item.kind!=='bj62-photo'&&!el.querySelector('img[bj62-photo]')&&!el.shadowRoot?.querySelector('img[bj62-photo]')))revert62(el,item)
+    }
+    if(!removed&&centerFrame62){cancelAnimationFrame(centerFrame62);centerFrame62=0;frames62.clear()}
+  }
+  function center62(){
+    centerFrame62=0
+    for(const frame of frames62){
+      if(frame.isConnected&&frame.clientWidth)frame.scrollLeft=Math.max(0,(frame.scrollWidth-frame.clientWidth)/2)
+    }
+    frames62.clear()
+  }
+  function centerLater62(el){
+    frames62.add(el)
+    if(!centerFrame62)centerFrame62=requestAnimationFrame(center62)
+  }
+  function centerOnResize62(){
+    for(const [el,item] of imageEdits62)if(item.kind==='bj62-frame')centerLater62(el)
+  }
+  window.addEventListener('resize',centerOnResize62)
+  const excludeImg62='[class*="avatar" i],[class*="portrait" i],[class*="emoji" i],[class*="emote-" i],[class*="sticker" i],[class*="badge" i],[class*="icon" i],.dem-phi-note__face,.dem-modules,.dem-tray-live,.dem-setup-note,svg,code,pre,nav,summary,header,[role="toolbar"],[data-spindle-mount=message_header]'
+  function isPhoto62(el,attached){
+    const block=el.closest(excludeImg62)
+    // A layout setting such as hideAvatars may also occur on the chat root.
+    if(block&&!block.matches('[data-component=MessageContent],[data-component=MessageList],[data-message-id]')&&
+       (block.getRootNode().host||block.closest('[data-message-id],[data-component=MessageContent]')))return false
+    const rendered=attached||el.hasAttribute('data-lightbox')||el.matches('[class*=proseImage],[class*=inlineImage]')
+    const src=el.getAttribute('src')||el.getAttribute('data-src')||el.getAttribute('data-original')||el.getAttribute('srcset')||''
+    if(!rendered&&!/^(?:https?:|\/\/|blob:|\/(?:api|proxy|image|media|asset|file)|data:image\/)/i.test(src.trim()))return false
+    if(!rendered&&el.closest('button')&&!el.closest('button[class*="image" i],button[class*="photo" i],button[data-lightbox]'))return false
+    if(!rendered&&el.matches('img[width]')&&/^\d+$/.test(el.getAttribute('width'))&&+el.getAttribute('width')<=48)return false
+    if(!rendered&&el.matches('[class*="profile" i],[role="presentation"][aria-hidden=true]'))return false
+    return true
+  }
+  function photos62(owner){
+    if(!look60.photo)return
+    const attached=!!owner.matches?.('[class*=inlineImageBtn]')
+    for(const img of owner.tagName==='IMG'?[owner]:all('img',owner)){
+      if(!isPhoto62(img,attached)){
+        if(imageEdits62.has(img)){revert62(img,imageEdits62.get(img));clearImages62(true)}
+        continue
+      }
+      const width=look60.photo+look60.unit
+      const shell=attached?owner:img.parentElement||owner.host
+      const first=!!shell&&!shell.hasAttribute('bj62-frame')
+      const limit=img.closest('[data-component=MessageContent],[data-message-id]')
+      if(shell&&(shell===owner.host||shell===limit||shell.matches('[class*=longMessageBody]'))){
+        override62(shell,{'max-width':'100%','min-width':'0','overflow-x':'auto','overscroll-behavior-inline':'contain'},'bj62-frame')
+      }
+      let box=shell===owner.host?null:shell
+      // Correct 180/240px caps on every image-only wrapper, not just on <img>.
+      for(let depth=0;box&&depth<10;depth++,box=box.parentElement){
+        if(box===limit||box.matches('html,body,table,tr,td,[data-message-id],[data-component=MessageList],[class*=longMessageViewport]'))break
+        const solo=Array.from(box.children).filter(n=>!n.matches('br,source,style,script')).length===1&&
+          !Array.from(box.childNodes).some(n=>n.nodeType===3&&n.data.trim())
+        if(box.matches('.dem-card,.dem-track,.dem-phi-note,[class*="dem-page-"]')&&box!==shell)break
+        if(!solo&&box!==shell)break
+        if(!solo&&!box.matches('span,a,div,p,button,figure,picture'))break
+        const media=box.matches('[class*=proseImageWrap],[class*=inlineImageBtn],[class*=inlineImageWrap]')
+        const props=(solo&&!box.matches('.dem-card,.dem-track,.dem-phi-note,[class*="dem-page-"]'))||media?{...frameProperties62,display:'block'}:{}
+        if(media)Object.assign(props,{border:'none',background:'none',padding:'0','box-shadow':'none',transform:'none'})
+        if(box===shell){
+          Object.assign(props,{'overflow-x':'auto','overflow-y':'hidden','text-align':'center','direction':'ltr'})
+          if(!solo&&!media){
+            delete props['text-align'];delete props.direction
+            if(box.matches('span,a,picture'))Object.assign(props,frameProperties62,{display:'block'})
+          }
+        }
+        override62(box,props,box===shell?'bj62-frame':'bj62-wrap')
+        if((!solo&&!media)||box.matches('.dem-card,.dem-track,.dem-phi-note,[class*="dem-page-"]'))break
+        if(box===owner||box.matches('[class*=longMessageBody]'))break
+      }
+      if(attached){
+        let inside=img.parentElement
+        while(inside&&inside!==owner){
+          override62(inside,{...frameProperties62,display:'block',overflow:'visible'},'bj62-wrap')
+          inside=inside.parentElement
+        }
+      }
+      override62(img,{...fullImg62,width},'bj62-photo')
+      if(first&&shell?.hasAttribute('bj62-frame')&&(look60.unit==='px'||look60.photo>100))centerLater62(shell)
+    }
+  }
+  // React may restore ChatHeads and the floating viewer *after* the chat has mounted.
+  // Do not toggle a persisted setting or suppress portraits explicitly opened by the reader.
+  const floatKey62='div:has(> [class*=imageContainer] [class*=avatarImg]):has(> [class*=dragHandle] button[class*=handleBtn])'
+  const orphanKey62='img[class*="avatar" i], [class*="avatar" i] img, img[src*="/avatar" i],img[src*="/characters/" i],img[data-chat-id]'
+  let allowFloatUntil62=0,check62=0
+  const inspectEdge62=new Set()
+  function onAvatarTap62(e){
+    if(!e.target?.closest)return
+    if(e.target.closest('[class*=avatar i],[class*=portrait i],[class*=mosaic i],.bj-choice,[data-avatar]')){
+      allowFloatUntil62=Date.now()+4500
+      const old=q('[bj62-restored]')
+      if(old)old.removeAttribute('bj62-restored')
+    }
+  }
+  function cleanEdge62(){
+    check62=0
+    for(const el of inspectEdge62){
+      if(!el.isConnected||el.closest('[bj62-orphan],[bj62-restored],[data-message-id],[data-component=MessageContent],#bj52-slide,#bj-page,[bj54-editor],[bj59-page],[role=dialog],aside[aria-label$=" portrait dock"],[class*=panelOuterMobile],[class*=portraitSide]'))continue
+      const viewer=el.closest(floatKey62)
+      if(viewer){
+        if(Date.now()>allowFloatUntil62&&!requested57)viewer.setAttribute('bj62-restored','')
+        continue
+      }
+      if(requested57||el.tagName!=='IMG')continue
+      const r=el.getBoundingClientRect(),edge=doc.documentElement.clientWidth||window.innerWidth
+      if(r.left<edge-52||r.left>=edge||r.right<=edge+1||r.height<15||r.height>98||r.width<15||r.width>98)continue
+      let p=el
+      for(let n=0;p&&n<7;n++,p=p.parentElement){
+        if(p.matches('[data-app-root],body,[data-lumiverse-surface="viewport-drawer"]'))break
+        if(getComputedStyle(p).position==='fixed'){
+          const rect=p.getBoundingClientRect()
+          const target=rect.width<=124&&rect.height<=138?p:el
+          target.setAttribute('bj62-orphan','')
+          break
+        }
+      }
+    }
+    inspectEdge62.clear()
+  }
+  function queueEdge62(el){
+    inspectEdge62.add(el)
+    if(!check62)check62=requestAnimationFrame(cleanEdge62)
+  }
+  function scanPortals62(el){
+    if(el.nodeType!==1||el.closest('[data-message-id],[data-component=MessageList],#bj52-slide,#bj-page,.j54-home'))return
+    if(el.matches(orphanKey62))queueEdge62(el)
+    if(el.childElementCount)for(const a of all(orphanKey62,el))queueEdge62(a)
+  }
+  function detectPortals62(records){
+    for(const record of records){
+      if(record.target.closest?.('[data-component=MessageList],#bj52-slide,#bj-page,.j54-home'))continue
+      for(const el of record.addedNodes)if(el.nodeType===1)scanPortals62(el)
+    }
+  }
+  const restorePortrait62=()=>{allowFloatUntil62=0;scanPortals62(doc.body)}
+  const checkLoaded62=e=>{if(e.target.matches?.(orphanKey62))queueEdge62(e.target)}
+  doc.addEventListener('load',checkLoaded62,true)
+  doc.addEventListener('pointerdown',onAvatarTap62,true)
+  window.addEventListener('pageshow',restorePortrait62)
+  restorePortrait62()
+  function disposePortrait62(){
+    window.removeEventListener('pageshow',restorePortrait62)
+    doc.removeEventListener('load',checkLoaded62,true)
+    doc.removeEventListener('load',onPhotoLoad62,true)
+    doc.removeEventListener('pointerdown',onAvatarTap62,true)
+    window.removeEventListener('resize',centerOnResize62)
+    if(check62)cancelAnimationFrame(check62)
+    for(const el of all('[bj62-orphan],[bj62-restored]')){el.removeAttribute('bj62-restored');el.removeAttribute('bj62-orphan')}
+    if(high62&&registry62.get('bj62-dialogue')===high62)registry62.delete('bj62-dialogue')
   }
   // Read the active reply on demand. Do not persist or copy messages, names, IDs or credentials.
   function atSwipe61(m,k) {
@@ -1845,6 +2259,162 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
       else{++serial;report='';text.hidden=true;text.value='';rows.replaceChildren()}
     })
   }
+  function hsv62(hex){
+    const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255)
+    const v=Math.max(r,g,b), d=v-Math.min(r,g,b)
+    const h=d===0?0:v===r?(g-b)/d:v===g?2+(b-r)/d:4+(r-g)/d
+    return [((h+6)%6)*60,v?d/v:0,v]
+  }
+  function hex62(h,s,v){
+    const value=n=>{
+      const k=(n+h/60)%6
+      return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')
+    }
+    return '#'+value(5)+value(3)+value(1)
+  }
+  function colorEditor62(change,italic){
+    const container=node('div','bj62-colors'),rows=new Map()
+    const labels={ink:'일반 글',dialogue:'대사',narration:'지문'}
+    const tray=node('div','bj62-tray'),grid=node('div','bj62-palette'),links=node('div','bj62-links')
+    const custom=node('div','bj62-custom'),sv=node('div','bj62-sv'),dot=node('i')
+    const hue=node('input','bj62-hue'),hex=node('input','bj62-hex'),meta=node('div','bj62-meta')
+    let active='',previous='auto',h=0,s=0,v=1,dragging=null,writing=false
+    const named=(el,title)=>{el.setAttribute('aria-label',title);return el}
+    const choose=val=>{if(active)change({[active]:val})}
+    const now=()=>{
+      const rgb=getComputedStyle(rows.get(active).dot).backgroundColor.match(/[\d.]+/g)
+      return rgb?.length>=3?'#'+rgb.slice(0,3).map(x=>Math.round(+x).toString(16).padStart(2,'0')).join(''):'#384362'
+    }
+    function close(){
+      if(active)rows.get(active).key.setAttribute('aria-expanded','false')
+      active='';tray.hidden=true;dragging=null
+    }
+    const customKey=button('직접 선택',()=>{
+      custom.hidden=!custom.hidden;customKey.setAttribute('aria-expanded',String(!custom.hidden));if(!custom.hidden)paint()
+    },'bj60-text')
+    const auto=button('자동',()=>choose('auto'),'bj60-text'),original=button('원래 색',()=>choose('preset'),'bj60-text')
+    const done=button('완료',close,'bj60-text')
+    const cancel=button('취소',()=>{choose(previous);close()},'bj60-text')
+    links.append(auto,original,customKey,cancel,done)
+    const colors=['#1c2335','#465266','#5c718e','#4263a5','#796099','#a25472','#a06646','#387265',
+      '#f6f7ff','#d3d5df','#97b6da','#a7aff7','#c1abe7','#e7a5bf','#e9bb8c','#89c8b2']
+    for(const c of colors){
+      const b=named(button('',()=>choose(c),'bj62-chip'),c.toUpperCase())
+      const sw=node('i');sw.style.backgroundColor=c;b.dataset.ink=c;b.append(sw);grid.append(b)
+    }
+    tray.id='bj62-picker';tray.hidden=true;tray.setAttribute('role','group')
+    hue.type='range';hue.min=0;hue.max=360;hue.step=1
+    named(hue,'색조');named(sv,'채도와 밝기');sv.tabIndex=0;sv.append(dot)
+    hex.type='text';hex.spellcheck=false;hex.autocomplete='off';hex.maxLength=7
+    hex.onfocus=()=>hex.select()
+    hex.oninput=()=>{
+      const val=hex.value.trim().replace(/^#/,'')
+      if(/^[0-9a-fA-F]{6}$/.test(val))choose('#'+val.toLowerCase())
+    }
+    hex.onblur=()=>{
+      const val=hex.value.trim().replace(/^#/,'')
+      if(/^[a-fA-F0-9]{3}$/.test(val))choose('#'+Array.from(val,x=>x+x).join('').toLowerCase())
+      if(active)paint()
+    }
+    hex.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();hex.blur()}}
+    function commit(){
+      writing=true
+      try{choose(hex62(h,s,v))}finally{writing=false}
+    }
+    const clamp=z=>Math.max(0,Math.min(1,z))
+    function point(e){
+      const r=sv.getBoundingClientRect()
+      if(!r.width||!r.height)return
+      s=clamp((e.clientX-r.left)/r.width);v=clamp(1-(e.clientY-r.top)/r.height)
+      commit()
+    }
+    sv.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return
+      dragging=e.pointerId;sv.setPointerCapture(e.pointerId);point(e)
+    }
+    sv.onpointermove=e=>{if(e.pointerId===dragging)point(e)}
+    sv.onpointerup=sv.onpointercancel=sv.onlostpointercapture=()=>{dragging=null}
+    sv.onkeydown=e=>{
+      if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return
+      e.preventDefault();e.stopPropagation()
+      s=clamp(s+(e.key==='ArrowRight'?.01:e.key==='ArrowLeft'?-.01:0))
+      v=clamp(v+(e.key==='ArrowUp'?.01:e.key==='ArrowDown'?-.01:0))
+      commit()
+    }
+    hue.oninput=()=>{h=+hue.value;commit()}
+    meta.append(hue,hex);custom.append(sv,meta);tray.append(grid,custom,links)
+    function paint(){
+      if(!active)return
+      const chosen=look60[active],val=isColor60(chosen)?chosen:now()
+      for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.ink===chosen))
+      auto.setAttribute('aria-pressed',String(chosen==='auto'))
+      original.setAttribute('aria-pressed',String(chosen==='preset'))
+      if(!writing)[h,s,v]=hsv62(val)
+      if(doc.activeElement!==hex)hex.value=val.toUpperCase()
+      sv.style.backgroundColor='hsl('+h+' 100% 50%)'
+      dot.style.left=100*s+'%';dot.style.top=100*(1-v)+'%';dot.style.backgroundColor=val
+      hue.value=Math.round(h)
+    }
+    function open(k){
+      if(active===k){close();return}
+      close()
+      active=k;previous=look60[k];custom.hidden=true
+      customKey.setAttribute('aria-expanded','false')
+      const item=rows.get(k)
+      item.key.setAttribute('aria-expanded','true')
+      named(tray,labels[k]+' 색상표');named(hex,labels[k]+' HEX')
+      item.row.after(tray);tray.hidden=false;paint()
+    }
+    const fold=button('대사',()=>{symbols.hidden=!symbols.hidden;fold.setAttribute('aria-expanded',String(!symbols.hidden))},'bj62-fold')
+    fold.append(icon('bj53Down'));named(fold,'대사 기호 설정')
+    fold.setAttribute('aria-expanded','false');fold.setAttribute('aria-controls','bj62-symbols')
+    const symbols=node('div','bj62-symbols')
+    symbols.id='bj62-symbols';symbols.hidden=true
+    const marks=node('div','bj62-marks'),shortcuts=node('div','bj62-pairs')
+    const inputs={}
+    for(const [k,title] of [['opener','시작 기호'],['closer','끝 기호']]){
+      const label=node('label'),el=named(node('input'),'대사 '+title)
+      el.type='text';el.maxLength=16;el.spellcheck=false;el.autocomplete='off'
+      el.onfocus=()=>el.select()
+      const sync=()=>{if(el.value.trim()&&el.value!==look60[k])change({[k]:el.value})}
+      el.oninput=e=>{if(!e.isComposing)sync()}
+      el.oncompositionend=sync
+      el.onblur=()=>{sync();el.value=look60[k]}
+      el.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();el.blur()}}
+      label.append(node('span','',title),el);marks.append(label);inputs[k]=el
+    }
+    for(const [a,b] of [['"','"'],['“','”'],['‘','’'],['「','」'],['『','』'],['〈','〉']]){
+      const key=button(a+' '+b,()=>change({opener:a,closer:b}),'bj62-pair')
+      key.dataset.pair=a+b;shortcuts.append(key)
+    }
+    symbols.append(marks,shortcuts)
+    for(const k of Object.keys(labels)){
+      const row=node('div','bj60-row bj62-color-row')
+      const key=named(button('',()=>open(k),'bj62-tone'),labels[k]+' 글자색')
+      const dot=node('i'),code=node('span')
+      key.setAttribute('aria-expanded','false');key.setAttribute('aria-controls','bj62-picker')
+      key.append(code,dot)
+      row.append(k==='dialogue'?fold:node('span','',labels[k]))
+      if(k==='narration')row.append(italic)
+      row.append(key);container.append(row)
+      if(k==='dialogue')container.append(symbols)
+      rows.set(k,{row,key,code,dot})
+    }
+    container.append(tray)
+    function render(external){
+      if(external)close()
+      for(const [k,{dot,code,key}] of rows){
+        const value=look60[k]
+        dot.style.backgroundColor=color62(k,true)
+        setText(code,isColor60(value)?value.toUpperCase():value==='preset'?'원래 색':'자동')
+        key.title=labels[k]+' 색상 '+code.textContent
+      }
+      for(const [k,el] of Object.entries(inputs))if(doc.activeElement!==el)el.value=look60[k]
+      for(const b of shortcuts.children)b.setAttribute('aria-pressed',String(b.dataset.pair===look60.opener+look60.closer))
+      paint()
+    }
+    return {container,render,close}
+  }
   function readingPanel60(scroller,id,here){
     const switches=node('div','bj56-switches')
     switches.setAttribute('role','group');switches.setAttribute('aria-label','DEM 표시')
@@ -1864,7 +2434,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     scroller.append(node('div','bj52-label','DEM 표시'),switches)
     const box=node('div','bj60-body')
     const header=node('div','bj60-row')
-    const reset=button('초기화',()=>change({...defaults60}),'bj60-text')
+    const reset=button('초기화',()=>{editor.close();change({...defaults60})},'bj60-text')
     reset.title='이 방의 본문 설정 초기화'
     header.append(node('span','bj52-label','본문 설정'),reset)
     const option=(title,key)=>{const el=node('option','',title);el.value=key;return el}
@@ -1884,30 +2454,53 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     const face=dropdown('본문 글꼴',typefaces)
     const smaller=button('−',()=>resize(-1),'bj60-step'),larger=button('+',()=>resize(1),'bj60-step')
     smaller.setAttribute('aria-label','글씨 작게');larger.setAttribute('aria-label','글씨 크게')
-    const number=node('output','bj60-px')
-    number.setAttribute('aria-label','본문 글씨 크기');number.setAttribute('aria-live','polite')
+    const numeric=(name,cls)=>{
+      const el=node('input',cls)
+      el.type='text';el.inputMode='numeric';el.autocomplete='off';el.setAttribute('aria-label',name)
+      el.onfocus=()=>el.select()
+      el.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.stopPropagation();el.blur()}}
+      return el
+    }
+    const number=numeric('본문 글씨 크기','bj60-px')
+    number.maxLength=2;number.title='글씨 크기 (1~96px)'
+    number.oninput=()=>{if(/^\d{1,2}$/.test(number.value)&&+number.value)change({px:+number.value})}
+    number.onblur=()=>{if(!number.value.trim())change({px:0});number.value=String(look60.px||baseSize())}
     const steps=node('div','bj60-steps')
-    steps.append(smaller,number,larger)
+    const digits=node('label','bj62-digits')
+    digits.append(number,node('small','','px'));steps.append(smaller,digits,larger)
     const row=node('div','bj60-row')
     row.append(face.wrap,steps)
-    const second=node('div','bj60-row')
-    const tone=dropdown('본문 글자색',[['auto','기본 글자색'],['preset','원래 색 유지'],['pick','직접 지정']])
-    const picker=node('input','bj60-color')
-    picker.type='color';picker.value='#384362'
-    picker.setAttribute('aria-label','본문 색상 고르기');picker.title='글자색 직접 지정'
-    const colors=node('div','bj60-colors')
-    colors.append(picker,tone.wrap)
     const it=node('div','bj56-switches bj60-italics'),label=node('label'),toggle=node('input')
     toggle.type='checkbox';toggle.setAttribute('role','switch');toggle.name='bj60-italics'
     label.append(node('span','','기울임'),toggle);it.append(label)
-    second.append(colors,it)
+    const editor=colorEditor62(change,it)
     const sample=node('div','bj52-sample bj60-preview')
-    const q1=node('span','','“달이 떴어.”'),line=node('em','','창밖을 바라봤다.')
-    sample.append(q1,doc.createTextNode(' '),line)
-    const width=dropdown('외부 이미지 너비',[['100','100%'],['85','85%'],['70','70%'],['0','원래 설정']])
-    const sizeRow=node('div','bj60-row bj61-width')
-    sizeRow.append(node('span','','외부 이미지'),width.wrap)
-    width.select.onchange=()=>change({photo:Number(width.select.value)})
+    const q1=node('span'),line=node('em','','창밖을 봤다.'),plain=node('span','','밤이었다.')
+    sample.append(plain,doc.createTextNode(' '),q1,doc.createTextNode(' '),line)
+    const width=numeric('외부 이미지 너비','bj62-width')
+    const units=dropdown('이미지 너비 단위',[['%','%'],['px','px']])
+    width.maxLength=4
+    const sizeRow=node('div','bj60-row bj62-photoRow')
+    const widthSet=node('div','bj62-widthSet'),pair=node('div','bj62-measure')
+    const native=button('원래 설정',()=>change(look60.photo?{photo:0}:{photo:100,unit:'%'}),'bj60-text')
+    pair.append(width,units.wrap);widthSet.append(native,pair)
+    sizeRow.append(node('label','','외부 이미지'),widthSet)
+    width.id='bj62-photo';sizeRow.firstChild.htmlFor=width.id
+    const bound=()=>units.select.value==='px'?8192:500
+    width.oninput=()=>{
+      if(/^\d+$/.test(width.value)&&+width.value>0&&+width.value<=bound())change({photo:+width.value,unit:units.select.value})
+    }
+    width.onblur=()=>{
+      const v=Number(width.value)
+      if(width.value&&Number.isInteger(v)&&v>=0)change({photo:Math.min(bound(),v)})
+      width.value=look60.photo?String(look60.photo):''
+    }
+    units.select.onchange=()=>{
+      const unit=units.select.value
+      const w=q(chat60)?.clientWidth||Math.max(1,window.innerWidth-32)
+      const prev=look60.photo||100
+      change({unit,photo:Math.min(bound(),Math.max(1,Math.round(unit==='px'?w*prev/100:prev*100/w)))})
+    }
     const foot=node('div','bj60-row bj60-end')
     const hint=node('small','','이 방에만 적용')
     const apply=button('모든 채팅방에 적용',applyAll,'bj60-text bj60-all')
@@ -1915,7 +2508,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     undo.hidden=true
     hint.setAttribute('role','status')
     foot.append(hint,apply,undo)
-    box.append(header,row,second,sizeRow,sample,foot)
+    box.append(header,row,editor.container,sizeRow,sample,foot)
     scroller.append(box)
     let previous=null
     function baseSize(){
@@ -1928,22 +2521,20 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
       face.select.value=font
       face.select.style.fontFamily=family60(font)
       const n=px||baseSize()
-      setText(number,px?n+' px':'기본')
-      smaller.disabled=n<=12;larger.disabled=n>=28
+      if(doc.activeElement!==number)number.value=String(n)
+      smaller.disabled=n<=1;larger.disabled=n>=96
       toggle.checked=italics
-      width.select.value=String(look60.photo)
-      tone.select.value=isColor60(ink)?'pick':ink
-      if(isColor60(ink))picker.value=ink
-      else{
-        const rgb=getComputedStyle(box).color.match(/\d+/g)
-        if(rgb?.length>=3&&rgb.every(v=>+v<=255))picker.value='#'+rgb.slice(0,3).map(v=>Number(v).toString(16).padStart(2,'0')).join('')
-      }
-      sample.style.fontFamily=family60(font)
-      sample.style.fontSize=n+'px'
-      sample.style.color=isColor60(ink)?ink:'var(--r-fg)'
+      if(doc.activeElement!==width)width.value=look60.photo?String(look60.photo):''
+      width.placeholder='자동';units.select.value=look60.unit
+      width.title=look60.unit==='px'?'1~8192px':'1~500%'
+      setText(native,look60.photo?'원래 설정':'가운데 맞춤')
+      editor.render(external)
+      sample.style.fontFamily=family60(font);sample.style.fontSize=n+'px'
+      plain.style.color=color62('ink',true)
       line.style.fontStyle=italics?'italic':'normal'
-      line.style.color=ink==='preset'?'var(--lumiverse-prose-italic,var(--r-muted))':'inherit'
-      q1.style.color=ink==='preset'?'var(--lumiverse-prose-dialogue,var(--r-act))':'inherit'
+      line.style.color=color62('narration',true)
+      q1.style.color=color62('dialogue',true)
+      setText(q1,look60.opener+'달이 떴어.'+look60.closer)
       if(external){previous=null;apply.hidden=false;undo.hidden=true;setText(hint,'설정을 불러왔어요.')}
     }
     function change(patch){
@@ -1953,7 +2544,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
       setText(hint,store60(id)?'이 방에만 적용':'기기에 저장하지 못했어요.')
       render()
     }
-    function resize(by){change({px:Math.min(28,Math.max(12,(look60.px||baseSize())+by))})}
+    function resize(by){change({px:Math.min(96,Math.max(1,(look60.px||baseSize())+by))})}
     function applyAll(){
       if(!here())return
       try{
@@ -1976,12 +2567,6 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     }
     face.select.onchange=()=>change({font:face.select.value})
     toggle.onchange=()=>change({italics:toggle.checked})
-    tone.select.onchange=()=>{
-      const pick=tone.select.value==='pick'
-      change({ink:pick?picker.value:tone.select.value})
-      if(pick)try{picker.showPicker?.()}catch{}
-    }
-    picker.oninput=picker.onchange=()=>{if(look60.ink!==picker.value)change({ink:picker.value})}
     const master=read60(default60)
     if(generation60&&JSON.stringify(look60)===JSON.stringify(normalize60(master)))setText(hint,'모든 방과 동일')
     updatePanel60=render
@@ -2176,7 +2761,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     if(!sideKey)return
     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeSide();return}
     if(e.key!=='Tab')return
-    const targets=all('button:not(:disabled),input:not(:disabled),select:not(:disabled),summary',shade).filter(b=>b.getClientRects().length)
+    const targets=all('button:not(:disabled),input:not(:disabled),select:not(:disabled),summary,.bj62-sv',shade).filter(b=>b.getClientRects().length)
     const one=targets[0],last=targets[targets.length-1]
     if(!one)return
     if(e.shiftKey&&(doc.activeElement===one||!shade.contains(doc.activeElement))){e.preventDefault();last.focus()}
@@ -2198,7 +2783,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.11.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.12.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -2437,7 +3022,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   }
   // 5.9. The two stars belong to the live message draft. Prefer a native edit
   // so undo, autocomplete and the app's own React change handler all see it.
-  paths.j59stars='M6 6v10M1.7 8.5l8.6 5M1.7 13.5l8.6-5M18 6v10m-4.3-7.5 8.6 5m-8.6 0 8.6-5'
+  paths.j59stars='M12 4v16M5.07 8l13.86 8M5.07 16l13.86-8'
   const stars59=iconKey('j59stars','별표 사이에 입력',insertStars59,'bj59-stars')
   let composing59=null
   function ime59(e){
@@ -2949,6 +3534,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     const actions=area&&q(chatTools)
     const tab=q(portraitSel)
     bindWatch(slot,actions,tab)
+    mountViews62()
     syncPortrait57(tab)
     if(pendingMessages53||changedRows53.size)decorateLog53(view)
     refreshChips(area)
@@ -2968,6 +3554,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     gesture=null
     if(!canRead()||e.button!==0||e.isPrimary===false)return
     const el=e.target
+    if(e.composedPath?.().some(n=>n?.hasAttribute?.('bj62-photo')))return
     if(!el?.closest?.('[data-component=ChatView]')||el.closest('button,a,input,textarea,select,summary,video,audio,iframe,[contenteditable=true],[role=button],[role=dialog],[data-component=InputArea],[data-select-mode=true],[class*=panelOuterMobile],[class*=portraitBackdrop]'))return
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:false}
   }
@@ -3665,7 +4252,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.11.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.12.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -4734,6 +5321,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
   }
   const observer=new MutationObserver(records=>{
     inspect60(records)
+    detectPortals62(records)
     inspectAdded53(records)
     if(records.some(r=>r.type==='attributes'||(!page.contains(r.target)&&!dialogNode.contains(r.target)&&(!r.target.closest||!r.target.closest('[data-message-prose]')))))schedule()
   })
@@ -4769,7 +5357,7 @@ html[bj-reader] body [data-component=MessageList] [bj60-empty]{display:none!impo
     alive=false
     clearBack()
     forget55()
-    dispose60()
+    dispose60();disposePortrait62()
     unmount59()
     unmountFields58()
     dispose54()
