@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.14.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.16.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -170,7 +170,7 @@ html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expan
 @media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
 
 /* 5.1 – room only. No changes to the user's stored theme. */
-html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Ccircle%20cx%3D%229.4%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2214.6%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Cpath%20d%3D%22M12%2010c-2.8%200-6.7%204.7-6.7%207.4%200%202.5%202%203.4%204.3%202.8a10%2010%200%200%201%204.8%200c2.3.6%204.3-.3%204.3-2.8C18.7%2014.7%2014.8%2010%2012%2010Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:46px;--bj63-icon:#adb2bb}
+html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Ccircle%20cx%3D%229.4%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2214.6%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Cpath%20d%3D%22M12%2010c-2.8%200-6.7%204.7-6.7%207.4%200%202.5%202%203.4%204.3%202.8a10%2010%200%200%201%204.8%200c2.3.6%204.3-.3%204.3-2.8C18.7%2014.7%2014.8%2010%2012%2010Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:64.3px;--bj63-icon:#adb2bb}
 html[bj-reader][bj-mobile] [data-app-root]{padding-top:var(--b5-top)!important}
 html[bj-reader] #bj-head{top:var(--b5-top);background:var(--b5-bg);box-shadow:0 5px 22px #10172e0c;transition:opacity .15s,transform .18s}
 html[bj-reader]:not([bj-peek]) #bj-head{visibility:hidden!important;opacity:0;pointer-events:none!important;transform:translateY(-110%)}
@@ -185,8 +185,9 @@ html[bj-reader] [class*=panelOuterMobile] [class*=frame] img[class*=avatarImg]{o
 .bj5-pair,.bj51-model{display:none!important}
 html[bj-reader] #bj-tray .bj-tray-items button{border-radius:15px}
 html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--bj-tint);color:var(--bj-hot);font-weight:650}
-@media (max-height:580px){html[bj-reader]{--b5-h:35px}}
-@media (max-height:320px){html[bj-reader]{--b5-h:32px}}
+@media (max-height:580px){html[bj-reader]{--b5-h:51.65px}}
+@media (max-height:440px){html[bj-reader]{--b5-h:50px}}
+@media (max-height:320px){html[bj-reader]{--b5-h:46.55px}}
 @media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
 ${inputCSS}{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
 ${inputCSS}:before,${inputCSS}:after{display:none!important}
@@ -210,7 +211,7 @@ ${toolsRowCSS} > .bj5-pair button:focus-visible,${toolsRowCSS} > button.bj51-mod
 ${toolsRowCSS} > [data-spindle-mount=chat_input_tools_left]{grid-area:1 / 2 / 2 / 3!important;max-width:100%!important}
 ${toolsRowCSS} > [data-spindle-mount=chat_input_tools_right]{grid-area:1 / 3 / 2 / 4!important;max-width:100%!important;justify-self:end}
 ${toolsRowCSS} > div:has(>textarea[name=chat-message]){grid-area:2 / 1 / 3 / -1!important;min-height:0!important;min-width:0!important;align-self:stretch!important;width:auto!important;height:auto!important;max-height:none!important;margin:0 5px 0 6px!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
-${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:var(--bj63-max,var(--b5-h))!important;height:var(--bj63-grow,var(--b5-h))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(11.2px,calc(11.55px * var(--lumiverse-font-scale,1)),15.4px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
+${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:var(--bj63-max,var(--b5-h))!important;height:var(--bj63-grow,var(--b5-h))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(13.44px,calc(13.86px * var(--lumiverse-font-scale,1)),18.48px)!important;letter-spacing:-.015em!important;line-height:1.44!important}
 ${toolsRowCSS} textarea[name=chat-message]{overflow-y:auto!important;resize:none!important}
 ${toolsRowCSS} > button.bj51-model{grid-area:3 / 1 / 4 / 4!important;justify-self:end!important;max-width:100%!important;width:max-content!important;height:34px!important;min-height:34px!important;padding:0 6px 0 9px!important;color:var(--b5-quiet)!important;font-weight:550!important;font-size:clamp(9.5px,calc(9.5px * var(--lumiverse-font-scale,1)),14px)!important}
 ${toolsRowCSS} > button.bj51-model>span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -3130,7 +3131,7 @@ html[bj-active] #bj-tray:has(>.bj63-stop){
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.14.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.16.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -3415,7 +3416,69 @@ html[bj-active] #bj-tray:has(>.bj63-stop){
     host63.style.removeProperty('--bj63-grow')
     queueGrow63()
   }
+  // A touch send can finish on pointerup without a click. Lumiverse keeps the
+  // submitted draft until it has been saved, and schedules its own focus in rAF.
+  let releaseKeyboard66=null
+  function watchSend66(e){
+    const ta=field63,row=host63
+    if(!ta||!row||!alive||hash()||location.pathname!==roomKey)return
+    if(e.pointerType!=='touch'&&!navigator.userAgentData?.mobile&&!window.matchMedia('(pointer: coarse)').matches)return
+    const send='[class*=sendBtnShell] > button'
+    if(e.type==='keydown'){
+      if(e.target!==ta||e.key!=='Enter'||e.repeat||e.isComposing||composing59===ta||
+        (e.shiftKey&&!e.metaKey&&!e.ctrlKey))return
+    }else{
+      if(e.type==='pointerup'&&(e.pointerType!=='touch'||e.isPrimary===false))return
+      if(e.button!==0||!e.target?.closest?.(send))return
+    }
+    const btn=q(send,row)
+    if(!btn||btn.disabled||btn.matches('[class*=sendBtnStop],[aria-busy=true]')||releaseKeyboard66)return
+    const path=roomKey,hadText=!!ta.value.trim()
+    let frame=0,saving=false,ready=false
+    const changes=new MutationObserver(scheduleCheck)
+    const timer=window.setTimeout(cancel,hadText?60000:4000)
+    function cancel(){
+      if(releaseKeyboard66!==cancel)return
+      releaseKeyboard66=null
+      clearTimeout(timer)
+      changes.disconnect()
+      if(frame)cancelAnimationFrame(frame)
+      doc.removeEventListener('pointerdown',cancel,true)
+      ta.removeEventListener('beforeinput',cancel,true)
+      ta.removeEventListener('input',cancel,true)
+      ta.removeEventListener('compositionstart',cancel,true)
+    }
+    function scheduleCheck(){
+      if(!frame&&releaseKeyboard66===cancel)frame=requestAnimationFrame(check)
+    }
+    function check(){
+      frame=0
+      if(!alive||!ta.isConnected||field63!==ta||location.pathname!==path||roomKey!==path||hash())return cancel()
+      const control=q(send,row)
+      if(control?.getAttribute('aria-busy')==='true'){saving=true;return}
+      // A retained draft means the save failed or another draft is being edited.
+      // For an empty send, wait for the native generation control to appear.
+      if(ta.value.trim()||(!hadText&&!control?.matches('[class*=sendBtnStop]'))){
+        if(saving||ready)cancel()
+        return
+      }
+      if(!ready){ready=true;scheduleCheck();return}
+      cancel()
+      if(doc.activeElement===ta&&composing59!==ta)ta.blur()
+      queueGrow63()
+    }
+    releaseKeyboard66=cancel
+    doc.addEventListener('pointerdown',cancel,true)
+    ta.addEventListener('beforeinput',cancel,true)
+    ta.addEventListener('input',cancel,true)
+    ta.addEventListener('compositionstart',cancel,true)
+    changes.observe(row,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-busy','disabled','class','value']})
+    scheduleCheck()
+  }
+  const sendEvents66=['pointerup','click','keydown']
   function disconnect63(){
+    releaseKeyboard66?.()
+    for(const type of sendEvents66)host63?.removeEventListener(type,watchSend66,true)
     if(frame63)cancelAnimationFrame(frame63)
     frame63=0;width63=0
     measure63?.disconnect()
@@ -3431,6 +3494,7 @@ html[bj-active] #bj-tray:has(>.bj63-stop){
       return
     }
     disconnect63();host63=row;field63=ta
+    for(const type of sendEvents66)row.addEventListener(type,watchSend66,true)
     row.insertBefore(growButton63,q(':scope > [class*=sendBtnShell]',row))
     ta.addEventListener('input',queueGrow63)
     if(!nativeGrow63)measure63?.observe(ta)
@@ -4667,7 +4731,7 @@ html[bj-active] #bj-tray:has(>.bj63-stop){
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.14.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.16.0'))
     }
     function observeHidden(){
       let rounds=0

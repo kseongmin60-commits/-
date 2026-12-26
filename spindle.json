@@ -1,11 +1,11 @@
 {
-  "version": "5.14.0",
+  "version": "5.16.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.14.0 · 채팅 입력창 상단 루미캐시 바로가기, 대화방 총영수증, 본문 설정",
+  "description": "별지 내비게이션 · 5.16.0 · 모바일 메시지 전송 후 키보드 자동 닫기",
   "permissions": [
     "chats",
     "characters"
