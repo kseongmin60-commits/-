@@ -1,11 +1,11 @@
 {
-  "version": "5.16.0",
+  "version": "5.17.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.16.0 · 모바일 메시지 전송 후 키보드 자동 닫기",
+  "description": "별지 내비게이션 · 5.17.0 · 대사와 지문 버튼, 작가 노트, 답변 시각과 글자 수, 고양이 영수증",
   "permissions": [
     "chats",
     "characters"
