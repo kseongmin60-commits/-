@@ -1,11 +1,11 @@
 {
-  "version": "5.7.0",
+  "version": "5.8.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.7.0 · 홈 채팅·캐릭터 탭, 방 이름 가운데 정렬, 캐릭터 설정 뒤로가기와 프로필 잔상 수정",
+  "description": "별지 내비게이션 · 5.8.0 · 페르소나와 캐릭터 항목별 높이 조절, 전체 선택과 복사, 전체보기 입력 반영 및 뒤로가기 수정",
   "permissions": [
     "chats",
     "characters"

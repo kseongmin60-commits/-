@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.7.1. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.8.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -642,7 +642,7 @@ html[bj-active] body [bj54-editor]{
 html[bj-active] body [bj54-editor] input[class*=nameInput]{color:var(--j54-ink)!important;border:0!important;background:transparent!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.02em;box-shadow:none!important;height:38px!important;padding:2px 0!important;min-width:0}
 [bj54-editor] :is([class*=creatorText],[class*=savingIndicator]){font-size:12px!important;color:var(--j54-dim)!important}
 [bj54-editor] [class*=savingIndicator]{display:none!important}
-html[bj-active] [bj54-editor]>[class*=header] :is([class*=headerActions]>button,button:last-child:not([class*=export])){border:0!important;box-shadow:none!important;background:none!important;color:var(--j54-dim)!important;min-width:31px!important;width:35px!important;height:39px!important;padding:0!important}
+html[bj-active] [bj54-editor]>[class*=header] :is([class*=headerActions]>button,button:last-child:not([class*=export],.bj58-action)){border:0!important;box-shadow:none!important;background:none!important;color:var(--j54-dim)!important;min-width:31px!important;width:35px!important;height:39px!important;padding:0!important}
 [bj54-editor]>[class*=header]>[class*=headerActions]{gap:0!important}
 [bj54-editor]>[class*=header] button svg{height:18px;width:18px;stroke-width:1.65}
 html[bj-active] [bj54-editor]>[class*=tabBar]{display:flex;gap:0;padding:0 calc(var(--j54-side) - 3px)!important;border:0!important;border-bottom:1px solid var(--j54-hair)!important;scrollbar-width:none;justify-content:space-between;align-items:stretch;overflow:auto!important;background:transparent!important}
@@ -754,6 +754,80 @@ html[bj-active] body > div:not([data-app-root]):has(
 ){
   visibility:hidden!important;pointer-events:none!important;opacity:0!important
 }
+/* 5.8 — Keep field actions separate from labels, token counts and host buttons. */
+html[bj-active] body .bj58-tools{
+  display:inline-flex!important;align-items:center;justify-content:flex-end;flex:0 0 auto;
+  margin-inline-start:auto;gap:0;padding:0;line-height:1;background:none!important;
+  border:0!important;box-shadow:none!important;color:var(--by4-soft,var(--lumiverse-text-muted,#777))
+}
+html[bj-active] body .bj58-tools button.bj58-action{
+  appearance:none!important;display:inline-grid!important;place-items:center;box-sizing:border-box;
+  min-width:0!important;min-height:0!important;width:26px!important;height:27px!important;
+  flex:0 0 26px;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;color:inherit!important;cursor:pointer;
+  opacity:.82;touch-action:manipulation;line-height:1!important
+}
+html[bj-active] body .bj58-tools .bj58-action::before,html[bj-active] body .bj58-tools .bj58-action::after{content:none!important}
+html[bj-active] body .bj58-tools button.bj58-action svg{
+  display:block;width:14px!important;height:14px!important;stroke-width:1.7!important;pointer-events:none
+}
+html[bj-active] body .bj58-tools button.bj58-action:is(:hover,:focus-visible,:active,[data-ok]){
+  color:var(--by4-accent,var(--lumiverse-primary,#4567b5))!important;opacity:1
+}
+html[bj-active] body .bj58-tools [data-ok] svg{stroke-width:2.2!important}
+html[bj-active] body [bj58-line]{position:relative}
+html[bj-active] body [bj58-line]>.bj58-inline{position:absolute;transform:translate(-100%,-50%);z-index:2}
+html[bj-active] body [bj58-line] input[bj58-inset]{padding-right:51px!important;min-width:0!important;box-sizing:border-box}
+html[bj-active] body .bj58-tools.bj58-small button.bj58-action{width:23px!important;flex-basis:23px;height:24px!important}
+html[bj-active] body [bj58-row]{display:flex;align-items:center;min-width:0;column-gap:4px;row-gap:0}
+html[bj-active] body [bj58-row]>.bj58-tools:not(.bj58-inline){margin-left:auto!important}
+html[bj-active] body [bj58-row]>[class*=fieldLabel]:not([class*=fieldLabelRow]){margin-right:auto;min-width:0}
+html[bj-active] body [bj58-row]>[class*=headerActions]{margin-left:0}
+html[bj-active] body [bj58-row]:is([class*=pronounLabel],[class*=fieldLabel]:not([class*=fieldLabelRow])){align-self:stretch;flex-wrap:wrap}
+html[bj-active] body [bj58-persona] [class*=pronounGrid]:has(.bj58-tools){grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr))}
+html[bj-active] body [bj58-persona] [class*=nameGroup]{min-width:0}
+html[bj-active] body [bj58-persona] [class*=nameGroup] input{min-height:33px}
+html[bj-active] body [bj58-line][class*=addonTopRow]{flex-wrap:wrap;gap:4px}
+html[bj-active] body [bj58-line][class*=addonTopRow] input{flex:1 1 110px;min-width:106px!important}
+html[bj-active] body [bj58-wrap][bj58-row]{display:block}
+html[bj-active] body [bj58-wrap][bj58-row]>.bj58-tools{position:absolute;top:3px;right:26px}
+html[bj-active] body [bj58-wrap][bj58-row] textarea[class*=addonContent]{padding-right:76px!important}
+html[bj-active] body [bj58-row][class*=greetingHeader]{flex-wrap:wrap;gap:3px}
+html[bj-active] body textarea[bj58-size]{
+  box-sizing:border-box!important;display:block;resize:none!important;max-height:none!important;
+  overflow-y:auto!important;flex:none!important;min-width:0;touch-action:auto
+}
+html[bj-active] body textarea[bj58-size][bj58-custom]{
+  height:var(--bj58-height)!important;min-height:0!important;field-sizing:fixed
+}
+html[bj-active] body [bj58-wrap]{min-width:0;flex-shrink:0}
+html[bj-active] body [bj58-wrap]>button[class*=expandBtn]{
+  display:grid;place-items:center;opacity:.78!important;width:25px!important;height:25px!important;
+  min-width:0!important;min-height:0!important;background:none!important;box-shadow:none!important;
+  padding:0!important;border:none!important;right:1px;top:3px;color:var(--by4-soft,var(--lumiverse-text-muted))!important
+}
+html[bj-active] body [bj58-wrap]>button[class*=expandBtn] svg{width:13px;height:13px}
+html[bj-active] body [bj58-wrap] textarea:not([class*=fieldTextarea]){padding-right:29px!important}
+html[bj-active] body .bj58-grip{
+  display:flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;
+  position:relative;box-sizing:border-box;margin:-1px auto 0;width:70px;height:19px;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none!important;
+  cursor:ns-resize;line-height:1;padding:0;background:none!important;border:none!important
+}
+.bj58-grip::before{content:'';width:26px;height:3px;border-radius:4px;background:currentColor;opacity:.24}
+.bj58-grip:is(:active,:focus-visible,[data-drag])::before{color:var(--by4-accent,var(--lumiverse-primary));opacity:.75}
+html[bj-active] body :is(.bj58-grip,button.bj58-action):focus-visible{outline:1px solid var(--by4-accent,var(--lumiverse-primary));outline-offset:1px}
+html[bj-active] body [bj58-full]{z-index:10110!important;pointer-events:auto!important}
+html[bj-active] body [bj58-full] [class*=headerContent]{position:relative}
+html[bj-active] body [bj58-full] [class*=headerContent]>h3{min-height:26px;line-height:26px;padding-right:53px}
+html[bj-active] body [bj58-full] [class*=headerContent]>.bj58-tools{position:absolute;top:0;right:0}
+html[bj-active] body [bj58-full]:has([class*=highlightContainer][hidden]) .bj58-tools{display:none!important}
+html[bj-active] body [bj58-full] :is([class*=highlightPre],textarea[data-keyboard-caret-managed]){
+  font-family:var(--by4-f,var(--lumiverse-font-family,system-ui))!important;letter-spacing:normal!important;
+  font-size:max(16px,calc(16px * var(--lumiverse-font-scale,1)))!important;line-height:1.6!important
+}
+html[bj-active] body [bj58-full] [class*=highlightInner]>textarea{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important}
+html[bj-active] body:has([bj58-full]) #bj52-note{z-index:10120}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -1489,6 +1563,7 @@ html[bj-active] body > div:not([data-app-root]):has(
     schedule()
   }
   function sideKeyDown(e){
+    if(expanded58)return
     if(!sideKey)return
     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeSide();return}
     if(e.key!=='Tab')return
@@ -2181,6 +2256,7 @@ html[bj-active] body > div:not([data-app-root]):has(
   }
   const cancelGesture=()=>{gesture=null}
   function readerKey(e){
+    if(expanded58)return
     if(e.key==='Escape'&&popup){e.preventDefault();e.stopPropagation();closePopup()}
     else if(e.key==='Escape')peekOff()
   }
@@ -2286,6 +2362,8 @@ html[bj-active] body > div:not([data-app-root]):has(
   }
 
   function backSurface(){
+    const full=fullBack58()
+    if(full)return full
     if(pop54.open)return {kind:'j54sheet',close:shut54}
     if(dialogNode.open)return {kind:'tray',close:closeSheet}
     const dlg=q(dlgSel)
@@ -2837,7 +2915,7 @@ html[bj-active] body > div:not([data-app-root]):has(
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.7.1'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.8.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -3277,6 +3355,325 @@ html[bj-active] body > div:not([data-app-root]):has(
       people:()=>peopleActive,showChats:()=>switchTab(false),
       edited:afterEditor}
   }
+  // Add controls without moving React-owned nodes or storing any field contents.
+  Object.assign(paths,{
+    bj58select:'M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M7 9h10M7 12h10M7 15h7',
+    bj58copy:'M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM3 16V5a2 2 0 0 1 2-2h10'
+  })
+  const fieldMap58=new Map(),personaRoots58=new Set()
+  const box58='[class*=textareaWrapper]'
+  const focus58=field=>{
+    if(!field.isConnected||field.disabled)return false
+    try{field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);return true}
+    catch{return false}
+  }
+  function fieldTools58(field,label,small=false){
+    const tools=node('span','bj58-tools'+(small?' bj58-small':''))
+    const select=iconKey('bj58select',label+' 전체 선택',e=>{
+      e.preventDefault();e.stopPropagation();focus58(field)
+    },'bj58-action')
+    let timer=0
+    const copy=iconKey('bj58copy',label+' 복사',async e=>{
+      e.preventDefault();e.stopPropagation()
+      if(!field.isConnected||field.disabled)return
+      const value=field.value
+      if(!value){notifyRoom('복사할 내용이 없어요.');return}
+      try{
+        await navigator.clipboard.writeText(value)
+      }catch{
+        if(!alive||!field.isConnected||field.value!==value)return
+        let done=false
+        if(focus58(field))try{done=doc.execCommand('copy')}catch{}
+        if(!done){notifyRoom('자동 복사가 차단됐어요. 선택된 내용을 직접 복사하세요.');return}
+      }
+      if(!alive||!copy.isConnected)return
+      clearTimeout(timer);copy.toggleAttribute('data-ok',true);copy.replaceChildren(icon('bj52Check'))
+      timer=setTimeout(()=>{copy.removeAttribute('data-ok');copy.replaceChildren(icon('bj58copy'))},1100)
+    },'bj58-action')
+    tools.addEventListener('mousedown',e=>e.preventDefault())
+    tools.addEventListener('pointerdown',e=>e.stopPropagation())
+    tools.append(select,copy)
+    return tools
+  }
+  function grip58(el,label){
+    const bar=node('span','bj58-grip')
+    const min=48,max=40000
+    bar.tabIndex=0;bar.setAttribute('role','separator');bar.setAttribute('aria-orientation','horizontal')
+    title54(bar,label+' 높이 조절 · 끌어서 조절, 눌러서 내용에 맞추기')
+    bar.setAttribute('aria-valuemin',min);bar.setAttribute('aria-valuemax',max)
+    const actual=()=>el.offsetHeight||parseFloat(getComputedStyle(el).height)||min
+    const set=h=>{
+      const v=Math.round(Math.max(min,Math.min(max,h)))
+      el.style.setProperty('--bj58-height',v+'px');el.toggleAttribute('bj58-custom',true)
+      bar.setAttribute('aria-valuenow',v)
+    }
+    const reset=()=>{
+      el.removeAttribute('bj58-custom');el.style.removeProperty('--bj58-height')
+      bar.setAttribute('aria-valuenow',Math.round(actual()))
+    }
+    function fit(){
+      if(el.hasAttribute('bj58-custom')&&el.scrollHeight<=el.clientHeight+1){reset();return}
+      set(Math.max(actual()+40,el.scrollHeight+el.offsetHeight-el.clientHeight+2))
+    }
+    let pan=null,skip=0
+    bar.setAttribute('aria-valuenow',Math.round(actual()))
+    bar.addEventListener('pointerdown',e=>{
+      if(e.button!==0||pan)return
+      e.preventDefault();e.stopPropagation()
+      const h=actual(),ratio=el.getBoundingClientRect().height/h
+      pan={id:e.pointerId,start:e.clientY,h,ratio:ratio||1,moved:false}
+      try{bar.setPointerCapture(e.pointerId)}catch{}
+      bar.setAttribute('data-drag','')
+    })
+    bar.addEventListener('pointermove',e=>{
+      if(pan?.id!==e.pointerId)return
+      e.preventDefault();e.stopPropagation()
+      const dy=(e.clientY-pan.start)/pan.ratio
+      if(!pan.moved&&Math.abs(dy)<3)return
+      pan.moved=true;set(pan.h+dy)
+    })
+    function stop(e){
+      if(pan?.id!==e.pointerId)return
+      const moved=pan.moved
+      pan=null;bar.removeAttribute('data-drag')
+      skip=Date.now()+550
+      if(!moved&&e.type==='pointerup')fit()
+    }
+    for(const k of ['pointerup','pointercancel','lostpointercapture'])bar.addEventListener(k,stop)
+    bar.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation()
+      if(Date.now()>skip)fit()
+    })
+    bar.addEventListener('keydown',e=>{
+      if(!['ArrowUp','ArrowDown','Home','End','Enter',' '].includes(e.key))return
+      e.preventDefault();e.stopPropagation()
+      if(e.key==='Home')reset()
+      else if(e.key==='End'||e.key==='Enter'||e.key===' ')fit()
+      else set(actual()+(e.key==='ArrowDown'?1:-1)*(e.shiftKey?80:28))
+    })
+    return bar
+  }
+  function place58(el,anchor,label,owner,inline=false){
+    if(!anchor||!owner||el.disabled||el.readOnly||fieldMap58.has(el))return
+    const many=el.tagName==='TEXTAREA'
+    const tools=fieldTools58(el,label,inline||!many||anchor.matches(box58))
+    const wrap=many&&el.parentElement.matches(box58)?el.parentElement:null
+    let bar=null,watch=null
+    const position=()=>{
+      if(!el.isConnected||!el.offsetHeight)return
+      const x=(el.offsetLeft+el.offsetWidth-1)+'px',y=(el.offsetTop+el.offsetHeight/2)+'px'
+      if(tools.style.left!==x)tools.style.left=x
+      if(tools.style.top!==y)tools.style.top=y
+    }
+    if(inline){
+      tools.classList.add('bj58-inline')
+      anchor.setAttribute('bj58-line','');el.setAttribute('bj58-inset','')
+      if(typeof ResizeObserver==='function'){
+        watch=new ResizeObserver(position);watch.observe(el);watch.observe(anchor)
+      }
+      position()
+    }else anchor.setAttribute('bj58-row','')
+    anchor.append(tools)
+    if(many){
+      el.setAttribute('bj58-size','')
+      wrap?.setAttribute('bj58-wrap','')
+      bar=grip58(el,label);el.after(bar)
+    }
+    const scope=owner.querySelector('[data-spindle-mount=character_editor_tab],[data-spindle-mount=persona_editor_tab]')?.dataset.spindleScope
+    fieldMap58.set(el,{el,anchor,tools,owner,wrap,scope,bar,dispose(){
+      watch?.disconnect();bar?.remove();tools.remove()
+      if(!q(':scope > .bj58-inline',anchor))anchor.removeAttribute('bj58-line')
+      if(!q(':scope > .bj58-tools:not(.bj58-inline)',anchor))anchor.removeAttribute('bj58-row')
+      for(const key of ['bj58-size','bj58-custom','bj58-inset'])el.removeAttribute(key)
+      el.style.removeProperty('--bj58-height');wrap?.removeAttribute('bj58-wrap')
+      fieldMap58.delete(el)
+    }})
+  }
+  function aliveField58(item){
+    if(!item?.owner.isConnected||!item.owner.contains(item.el)||fieldMap58.get(item.el)!==item)return false
+    if(!item.scope)return true
+    return q('[data-spindle-mount=character_editor_tab],[data-spindle-mount=persona_editor_tab]',item.owner)?.dataset.spindleScope===item.scope
+  }
+  function syncFields58(){
+    for(const item of fieldMap58.values()){
+      if(!aliveField58(item)||!item.tools.isConnected||(item.bar&&!item.bar.isConnected)||item.el.disabled||item.el.readOnly)item.dispose()
+    }
+    for(const root of personaRoots58)if(!root.isConnected||!q('[data-spindle-mount=persona_editor_tab]',root)){
+      root.removeAttribute('bj58-persona');personaRoots58.delete(root)
+    }
+    const modal=editor54?.modal
+    if(modal){
+      for(const el of all('textarea,input[type=text],input:not([type])',modal)){
+        if(fieldMap58.has(el)||el.closest('[class*=extensionTabShell]'))continue
+        const group=el.closest('[class*=fieldGroup]'),greeting=el.closest('[class*=greetingItem]')
+        if(el.matches('input[class*=nameInput],input[class*=greetingNameInput],input[class*=perspectiveLayerNameInput]')){
+          place58(el,el.parentElement,el.getAttribute('aria-label')||el.placeholder||'캐릭터 이름',modal,true)
+        }else if(el.matches('textarea')&&greeting){
+          place58(el,q('[class*=greetingHeader]',greeting),q('[class*=greetingLabel]',greeting)?.textContent.trim()||'추가 인사말',modal)
+        }else if(group&&el.matches('textarea,input[class*=fieldInput]')){
+          const label=q('[class*=fieldLabel]:not([class*=fieldLabelRow])',group)
+          const anchor=q(':scope>[class*=headerRow],:scope>[class*=fieldLabelRow]',group)||label
+          place58(el,anchor,label?.textContent.trim()||el.placeholder||'내용',modal)
+        }
+      }
+    }
+    for(const mount of all('[data-spindle-mount=persona_editor_tab]')){
+      const root=mount.parentElement?.parentElement
+      if(!root)continue
+      if(!personaRoots58.has(root)){personaRoots58.add(root);root.setAttribute('bj58-persona','')}
+      for(const el of all('textarea,input[type=text]',root)){
+        if(fieldMap58.has(el))continue
+        if(el.matches('input[class*=nameInput],input[class*=titleInput]')){
+          place58(el,el.parentElement,el.placeholder||(el.matches('[class*=nameInput]')?'페르소나 이름':'제목'),root,true)
+        }else if(el.matches('input[class*=pronounInput]')){
+          const cap=el.closest('label')?.querySelector('[class*=pronounLabel]')
+          place58(el,cap,cap?.textContent.trim()||'대명사',root)
+        }else if(el.matches('textarea[class*=descTextarea]')){
+          const cap=el.closest('[class*=section]')||root
+          place58(el,q('[class*=descriptionHeader]',cap),q('[class*=descriptionLabel]',cap)?.textContent.trim()||'페르소나 설명',root)
+        }
+      }
+    }
+    for(const el of all('textarea[class*=addonContent],input[class*=addonLabelInput],input[class*=outletInput]')){
+      const card=el.closest('[class*=addonCard]')
+      if(!card)continue
+      if(el.tagName==='INPUT'){
+        place58(el,el.parentElement,el.matches('[class*=outletInput]')?'아웃렛 이름':'추가 설정 이름',card,true)
+      }else place58(el,el.closest(box58)||q('[class*=addonTopRow]',card),'추가 설정 내용',card)
+    }
+    syncExpanded58()
+  }
+
+  // ExpandedTextEditor lives in a body portal. Bind it to the exact launcher,
+  // including its owner and active variant, never to a label or matching text.
+  let launching58=null,expanded58=null
+  const fullSel58='body > div[class*=overlay]:has([class*=highlightInner] > textarea,textarea[data-keyboard-caret-managed=true])'
+  const fullInput58='[class*=highlightInner] > textarea,textarea[data-keyboard-caret-managed=true]'
+  const fingerprint58=item=>editor54?.modal.contains(item.el)?editor54.keyFor(item.el):''
+  function releaseExpanded58(){
+    if(!expanded58)return
+    const s=expanded58
+    clearTimeout(s.timer);s.tools.remove();s.layer.removeAttribute('bj58-full')
+    expanded58=null
+  }
+  function bridge58(s,closing=false){
+    if(!s||s!==expanded58)return true
+    if(s.composing&&!closing)return true
+    if(!aliveField58(s.item)||fingerprint58(s.item)!==s.key)return false
+    const source=s.item.el
+    const incoming=s.pending??s.large.value
+    const fresh=s.pending!=null
+    s.pending=null
+    if(source.disabled||source.readOnly)return false
+    if(incoming===s.last&&!fresh&&source.value!==s.last)return true
+    if(source.value!==incoming){
+      // A delayed controlled-input render may have reset the expanded field.
+      // Send its captured value through the compact field's native React path.
+      // The normal shared-state case does not send duplicate input events.
+      if(!fresh&&source.value!==s.last)return false
+      const setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set
+      setter.call(source,incoming)
+      source.dispatchEvent(new Event('input',{bubbles:true,composed:true}))
+      if(source.value!==incoming){s.pending=incoming;return false}
+    }else if(incoming!==s.last&&editor54?.modal.contains(source)){
+      editor54.track(source)
+    }
+    s.last=incoming
+    return true
+  }
+  function expandedInput58(e){
+    let s=expanded58
+    if(!s&&launching58){syncExpanded58();s=expanded58}
+    if(!s||s.large!==e.target)return
+    if(e.type==='compositionstart'){s.composing=true;return}
+    if(e.type==='compositionend')s.composing=false
+    s.pending=e.target.value;clearTimeout(s.timer)
+    if(s.composing||e.isComposing)return
+    s.timer=setTimeout(()=>{
+      if(!bridge58(s))notifyRoom('원래 항목에 반영하지 못했어요. 내용을 복사해 두세요.')
+    },0)
+  }
+  function beforeClose58(s){
+    if(s.composing&&doc.activeElement===s.large)s.large.blur()
+    if(bridge58(s,true))return true
+    notifyRoom('원래 항목이 바뀌었어요. 내용을 복사한 뒤 다시 닫아 주세요.')
+    if(s.warned)return true
+    s.warned=true
+    return false
+  }
+  function fieldClick58(e){
+    const btn=e.target?.closest?.('button')
+    if(btn?.matches('[class*=expandBtn]')){
+      const el=q(':scope>textarea',btn.parentElement)
+      const item=fieldMap58.get(el)
+      if(item&&aliveField58(item)){
+        launching58={item,key:fingerprint58(item),until:Date.now()+1800}
+        schedule()
+      }
+      return
+    }
+    const s=expanded58
+    if(s&&(btn===s.close||e.target===s.layer)&&!beforeClose58(s)){
+      e.preventDefault();e.stopImmediatePropagation()
+    }
+  }
+  function syncExpanded58(){
+    let s=expanded58
+    if(s&&(!s.layer.isConnected||!s.large.isConnected)){
+      if(aliveField58(s.item))bridge58(s,true)
+      releaseExpanded58();s=null
+    }
+    if(s){
+      if(!s.composing&&s.pending==null&&s.large.value===s.item.el.value&&s.large.value!==s.last)bridge58(s)
+      return
+    }
+    if(launching58&&(!aliveField58(launching58.item)||Date.now()>launching58.until))launching58=null
+    if(!launching58&&!fieldMap58.size)return
+    const layer=all(fullSel58).at(-1)
+    if(!layer)return
+    const large=q(fullInput58,layer),close=q('button[class*=closeBtn]',layer)
+    const head=q('[class*=headerContent]',layer)
+    const masked=[...fieldMap58.values()].filter(i=>i.wrap&&i.el.getAttribute('aria-hidden')==='true'&&i.el.style.visibility==='hidden')
+    const item=launching58?.item||(masked.length===1?masked[0]:null)
+    if(!item||!large||!close||!head||!aliveField58(item))return
+    if(masked.length&&!masked.includes(item))return
+    const tools=fieldTools58(large,'전체보기',true)
+    head.append(tools);layer.setAttribute('bj58-full','')
+    expanded58={layer,large,close,item,tools,key:launching58?.key??fingerprint58(item),last:item.el.value,
+      composing:false,pending:null,timer:0,warned:false}
+    launching58=null
+  }
+  function fullBack58(){
+    if(launching58||expanded58)syncExpanded58()
+    const s=expanded58
+    if(!s?.close.isConnected)return null
+    return {kind:'expanded-text',close:()=>s.close.click()}
+  }
+  function fieldEscape58(e){
+    if(e.key!=='Escape'||!expanded58)return
+    if(e.isComposing||e.keyCode===229||expanded58.composing){
+      e.stopImmediatePropagation();return
+    }
+    if(!beforeClose58(expanded58)){e.preventDefault();e.stopImmediatePropagation()}
+    // The native shortcut also handles its own find/replace controls.
+  }
+  const fieldEvents58=['input','compositionstart','compositionend']
+  for(const type of fieldEvents58)doc.addEventListener(type,expandedInput58,true)
+  doc.addEventListener('click',fieldClick58,true)
+  window.addEventListener('keydown',fieldEscape58,true)
+  function disposeFields58(){
+    for(const item of fieldMap58.values())item.dispose()
+    for(const root of personaRoots58)root.removeAttribute('bj58-persona')
+    personaRoots58.clear()
+    releaseExpanded58();launching58=null
+  }
+  function unmountFields58(){
+    disposeFields58()
+    for(const type of fieldEvents58)doc.removeEventListener(type,expandedInput58,true)
+    doc.removeEventListener('click',fieldClick58,true)
+    window.removeEventListener('keydown',fieldEscape58,true)
+  }
+
   // Character drafts are owned by the host. Await its writes and compare the persisted fields.
   function syncEditor54(){
     const a=q('[data-spindle-mount=character_editor_tab]')
@@ -3349,7 +3746,12 @@ html[bj-active] body > div:not([data-app-root]):has(
           if(k)return vi>0?k+'/'+(vi-1):k
         }
         if(tab===1)return ['system_prompt','post_history_instructions'][i]||''
-        if(tab===2)return ['first_mes','mes_example'][i]||''
+        if(tab===2){
+          const rows=all('[class*=greetingItem] textarea[class*=fieldTextarea]',content)
+          const gi=rows.indexOf(el)
+          if(gi>=0)return 'alternate_greetings/'+gi
+          return ['first_mes','mes_example'][i]||''
+        }
         if(tab===3&&i===0)return 'creator_notes'
       }
       if(tab===3&&el.matches('input[class*=fieldInput]')){
@@ -3359,6 +3761,7 @@ html[bj-active] body > div:not([data-app-root]):has(
       return ''
     }
     function valueOf(record,key){
+      if(key.startsWith('alternate_greetings/'))return record.alternate_greetings?.[Number(key.split('/')[1])]
       if(key==='alternate_character_name')return record.extensions?.alternate_character_name||''
       if(key.includes('/')){
         const [field,index]=key.split('/')
@@ -3372,8 +3775,8 @@ html[bj-active] body > div:not([data-app-root]):has(
       if(k)dirty.set(k,k==='name'||k==='alternate_character_name'?el.value.trim():el.value)
       return k
     }
-    function change(e){
-      const el=e.target
+    function change(e){track(e.target)}
+    function track(el){
       if(el===name||el.matches?.('input[type=file]'))summaryChanged=true
       if(!el.matches?.('textarea,input:not([type=file],[type=search],[type=hidden])'))return
       if(!remember(el))untracked=true
@@ -3438,7 +3841,7 @@ html[bj-active] body > div:not([data-app-root]):has(
       if(editor54?.modal===modal)editor54=null
     }
     let summaryChanged=false
-    return {id,modal,tabs,sync,dispose,summaryChanged:()=>summaryChanged}
+    return {id,modal,tabs,sync,dispose,track,keyFor,summaryChanged:()=>summaryChanged}
   }
   function dispose54(){
     home54?.dispose();editor54?.dispose();renamed54.clear()
@@ -3473,6 +3876,7 @@ html[bj-active] body > div:not([data-app-root]):has(
     syncHome54()
     const previousEditor=editor54
     syncEditor54()
+    syncFields58()
     if(previousEditor&&!editor54){
       floatingClose57()?.click()
       home54?.edited(previousEditor)
@@ -3530,7 +3934,7 @@ html[bj-active] body > div:not([data-app-root]):has(
     head.hidden=!mobile
     attr('bj-mobile',mobile)
     attr('bj-active',valid)
-    if(!valid){home54?.dispose();editor54?.dispose();resetHeader53();syncReader("inactive");closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
+    if(!valid){disposeFields58();home54?.dispose();editor54?.dispose();resetHeader53();syncReader("inactive");closeSheet();bar.hidden=page.hidden=true;attr('bj-dock',false);return}
     const open=isOpen(),m=hash(),dialog=q(dlgSel)
     const path=location.pathname
     if(prevPath&&prevPath!==path){
@@ -3594,7 +3998,7 @@ html[bj-active] body > div:not([data-app-root]):has(
   const unwatch=ctx.ui?.events?.onDrawerChange?.(schedule)
   const onHistory=historyChanged
   function onKey(e){
-    if(dialogNode.open||editorModal57())return
+    if(dialogNode.open||expanded58||editorModal57())return
     if(e.key==='Escape'&&reasonFromList&&isReason53()&&!e.defaultPrevented&&!q('[aria-modal=true]')){
       e.preventDefault();selectPage53('connections');return
     }
@@ -3613,6 +4017,7 @@ html[bj-active] body > div:not([data-app-root]):has(
     alive=false
     clearBack()
     forget55()
+    unmountFields58()
     dispose54()
     dispose53()
     disposeReader()
