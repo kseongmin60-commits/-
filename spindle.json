@@ -1,11 +1,11 @@
 {
-  "version": "5.12.0",
+  "version": "5.14.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.12.0 · 대사·일반 글·지문 색상과 대사 기호, 이미지 너비 직접 설정, 오른쪽 프사 숨김, 입력창 별표",
+  "description": "별지 내비게이션 · 5.14.0 · 채팅 입력창 상단 루미캐시 바로가기, 대화방 총영수증, 본문 설정",
   "permissions": [
     "chats",
     "characters"

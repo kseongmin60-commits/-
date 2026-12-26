@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.12.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.14.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -170,7 +170,7 @@ html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expan
 @media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
 
 /* 5.1 – room only. No changes to the user's stored theme. */
-html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Ccircle%20cx%3D%229.4%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2214.6%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Cpath%20d%3D%22M12%2010c-2.8%200-6.7%204.7-6.7%207.4%200%202.5%202%203.4%204.3%202.8a10%2010%200%200%201%204.8%200c2.3.6%204.3-.3%204.3-2.8C18.7%2014.7%2014.8%2010%2012%2010Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:58px}
+html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Ccircle%20cx%3D%229.4%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2214.6%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Cpath%20d%3D%22M12%2010c-2.8%200-6.7%204.7-6.7%207.4%200%202.5%202%203.4%204.3%202.8a10%2010%200%200%201%204.8%200c2.3.6%204.3-.3%204.3-2.8C18.7%2014.7%2014.8%2010%2012%2010Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:46px;--bj63-icon:#adb2bb}
 html[bj-reader][bj-mobile] [data-app-root]{padding-top:var(--b5-top)!important}
 html[bj-reader] #bj-head{top:var(--b5-top);background:var(--b5-bg);box-shadow:0 5px 22px #10172e0c;transition:opacity .15s,transform .18s}
 html[bj-reader]:not([bj-peek]) #bj-head{visibility:hidden!important;opacity:0;pointer-events:none!important;transform:translateY(-110%)}
@@ -185,8 +185,8 @@ html[bj-reader] [class*=panelOuterMobile] [class*=frame] img[class*=avatarImg]{o
 .bj5-pair,.bj51-model{display:none!important}
 html[bj-reader] #bj-tray .bj-tray-items button{border-radius:15px}
 html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--bj-tint);color:var(--bj-hot);font-weight:650}
-@media (max-height:580px){html[bj-reader]{--b5-h:44px}}
-@media (max-height:320px){html[bj-reader]{--b5-h:36px}}
+@media (max-height:580px){html[bj-reader]{--b5-h:35px}}
+@media (max-height:320px){html[bj-reader]{--b5-h:32px}}
 @media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
 ${inputCSS}{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
 ${inputCSS}:before,${inputCSS}:after{display:none!important}
@@ -196,31 +196,31 @@ ${inputCSS} > div:has(>[data-spindle-mount=chat_actions]:empty),
 ${inputCSS} > div:has(>[data-spindle-mount=chat_actions]) > :not([data-spindle-mount]),
 ${inputCSS} [data-composer-action=persona] [class*=badge],
 ${toolsRowCSS}>button[class*=attachBtn]{display:none!important}
-/* One writing surface, six utilities above and a right-aligned send row below. */
-${toolsRowCSS}{display:grid!important;grid-template-columns:156px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:auto auto 44px!important;align-items:center!important;box-sizing:border-box!important;gap:2px 0!important;width:100%!important;min-width:0!important;padding:4px 10px 9px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
+/* One writing surface, seven utilities above and a right-aligned send row below. */
+${toolsRowCSS}{display:grid!important;grid-template-columns:182px minmax(0,1fr) minmax(0,1fr) 44px!important;grid-template-rows:28px auto 34px!important;align-items:center!important;box-sizing:border-box!important;gap:1px 0!important;width:100%!important;min-width:0!important;padding:3px 10px 7px 10px!important;border:1px solid var(--b5-line)!important;border-radius:21px!important;box-shadow:0 4px 20px #1625480d!important;background:var(--b5-bg)!important}
 ${toolsRowCSS}:focus-within{border-color:var(--by4-ring,var(--b5-hot))!important}
-${toolsRowCSS} > .bj5-pair{display:flex!important;align-items:center!important;gap:0!important;grid-area:1 / 1 / 2 / 2!important;justify-self:start!important;margin:0!important;padding:0!important;height:32px!important;pointer-events:auto}
+${toolsRowCSS} > .bj5-pair{display:flex!important;align-items:center!important;gap:0!important;grid-area:1 / 1 / 2 / 2!important;justify-self:start!important;margin:0!important;padding:0!important;height:28px!important;pointer-events:auto}
 ${toolsRowCSS} > .bj5-pair button,${toolsRowCSS} > button.bj51-model{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;cursor:pointer!important;border:none!important;box-shadow:none!important;background:none!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:13px!important;touch-action:manipulation;color:var(--b5-quiet)!important;font:550 14px/1.35 var(--b5-font)!important;letter-spacing:-.01em}
-${toolsRowCSS} > .bj5-pair button{width:26px!important;height:32px!important;min-height:0!important;flex:0 0 26px!important}
+${toolsRowCSS} > .bj5-pair button{width:26px!important;height:28px!important;min-height:0!important;flex:0 0 26px!important}
 ${toolsRowCSS} > .bj5-pair button svg{width:10px!important;height:10px!important;stroke-width:2.05!important;pointer-events:none}
 ${toolsRowCSS} > .bj5-pair button[hidden]{visibility:hidden!important;pointer-events:none!important}
 ${toolsRowCSS} > .bj5-pair button:disabled,${toolsRowCSS} > button.bj51-model:disabled{opacity:.55!important}
 ${toolsRowCSS} > .bj5-pair button:is(:active,[aria-expanded=true]),${toolsRowCSS} > button.bj51-model:is(:active,[aria-expanded=true]){background:var(--bj-tint)!important;color:var(--b5-hot)!important}
 ${toolsRowCSS} > .bj5-pair button:focus-visible,${toolsRowCSS} > button.bj51-model:focus-visible{outline:2px solid var(--b5-hot)!important;outline-offset:-2px!important}
 ${toolsRowCSS} > [data-spindle-mount=chat_input_tools_left]{grid-area:1 / 2 / 2 / 3!important;max-width:100%!important}
-${toolsRowCSS} > [data-spindle-mount=chat_input_tools_right]{grid-area:1 / 3 / 2 / 5!important;max-width:100%!important;justify-self:end}
-${toolsRowCSS} > div:has(>textarea[name=chat-message]){grid-area:2 / 1 / 3 / -1!important;min-width:0!important;align-self:stretch!important;width:auto!important;height:auto!important;max-height:none!important;margin:0 5px 0 6px!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
-${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:max(var(--b5-h),min(32dvh,232px))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(16px,calc(16.5px * var(--lumiverse-font-scale,1)),22px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
+${toolsRowCSS} > [data-spindle-mount=chat_input_tools_right]{grid-area:1 / 3 / 2 / 4!important;max-width:100%!important;justify-self:end}
+${toolsRowCSS} > div:has(>textarea[name=chat-message]){grid-area:2 / 1 / 3 / -1!important;min-height:0!important;min-width:0!important;align-self:stretch!important;width:auto!important;height:auto!important;max-height:none!important;margin:0 5px 0 6px!important;padding:0!important;border:none!important;box-shadow:none!important;background:none!important}
+${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){box-sizing:border-box!important;min-height:var(--b5-h)!important;max-height:var(--bj63-max,var(--b5-h))!important;height:var(--bj63-grow,var(--b5-h))!important;width:100%!important;padding:2px 0!important;margin:0!important;font-family:var(--b5-font)!important;font-size:clamp(11.2px,calc(11.55px * var(--lumiverse-font-scale,1)),15.4px)!important;letter-spacing:-.015em!important;line-height:1.62!important}
 ${toolsRowCSS} textarea[name=chat-message]{overflow-y:auto!important;resize:none!important}
-${toolsRowCSS} > button.bj51-model{grid-area:3 / 1 / 4 / 4!important;justify-self:end!important;max-width:100%!important;width:max-content!important;height:44px!important;min-height:44px!important;padding:0 6px 0 9px!important;color:var(--b5-quiet)!important;font-weight:550!important;font-size:clamp(9.5px,calc(9.5px * var(--lumiverse-font-scale,1)),14px)!important}
+${toolsRowCSS} > button.bj51-model{grid-area:3 / 1 / 4 / 4!important;justify-self:end!important;max-width:100%!important;width:max-content!important;height:34px!important;min-height:34px!important;padding:0 6px 0 9px!important;color:var(--b5-quiet)!important;font-weight:550!important;font-size:clamp(9.5px,calc(9.5px * var(--lumiverse-font-scale,1)),14px)!important}
 ${toolsRowCSS} > button.bj51-model>span,.bj5-cap strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 ${toolsRowCSS} > button.bj51-model:before,${toolsRowCSS} > button.bj51-model:after,${toolsRowCSS} > .bj5-pair button:before,${toolsRowCSS} > .bj5-pair button:after{content:none!important;display:none!important}
-${toolsRowCSS} > [class*=sendBtnShell]{grid-area:3 / 4 / 4 / 5!important;justify-self:end!important;align-self:center!important;width:44px!important;height:44px!important;min-width:0!important}
+${toolsRowCSS} > [class*=sendBtnShell]{grid-area:3 / 4 / 4 / 5!important;justify-self:end!important;align-self:center!important;width:44px!important;height:34px!important;min-height:0!important;min-width:0!important}
 ${toolsRowCSS} > [class*=sendBtnShell] > button{position:relative!important;width:28px!important;height:28px!important;min-height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;overflow:visible!important;display:grid!important;place-items:center!important}
 /* The native hold, queue, spinner and stop graphics stay in place. */
 ${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])) > svg{display:none!important}
 ${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])):before{content:"";display:block!important;width:16px;height:16px;pointer-events:none;background:currentColor;-webkit-mask:var(--bj51-paw) center/contain no-repeat;mask:var(--bj51-paw) center/contain no-repeat}
-@media(max-height:440px){${toolsRowCSS}{padding-top:1px!important;padding-bottom:4px!important;row-gap:0!important}${toolsRowCSS} > .bj5-pair{height:30px!important}}
+@media(max-height:440px){${toolsRowCSS}{padding-top:1px!important;padding-bottom:2px!important;row-gap:0!important;grid-template-rows:26px auto 34px!important}${toolsRowCSS} > .bj5-pair{height:26px!important}}
 ${inputCSS} > [data-composer-popover][bj5-float]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:absolute!important;inset:auto 0 calc(100% + 6px)!important;width:100%!important;max-height:55dvh!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;background:var(--b5-bg)!important;border-radius:21px!important;color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;z-index:50!important;box-shadow:0 16px 64px #0c12372b!important;pointer-events:auto!important;font-family:var(--b5-font)!important}
 ${inputCSS} > [data-composer-popover][bj5-float][popover]{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,450px)!important;max-width:calc(100vw - 22px)!important;max-height:min(74dvh,570px)!important;height:fit-content!important}
 ${inputCSS} > [data-composer-popover][bj5-float]::backdrop{background:#101a364c}
@@ -833,7 +833,7 @@ ${toolsRowCSS} > button.bj51-model{max-width:calc(100% - 40px)!important}
 ${toolsRowCSS} > button.bj59-stars{
   grid-area:3 / 1 / 4 / 2!important;justify-self:start!important;align-self:center!important;
   display:inline-grid!important;place-items:center!important;box-sizing:border-box!important;
-  width:34px!important;height:38px!important;min-width:0!important;min-height:0!important;
+  width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;
   padding:0!important;margin:0 0 0 -3px!important;background:none!important;
   border:0!important;box-shadow:none!important;color:var(--b5-quiet)!important;
   cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none
@@ -841,7 +841,7 @@ ${toolsRowCSS} > button.bj59-stars{
 ${toolsRowCSS} > button.bj59-stars:active{color:var(--b5-hot)!important}
 ${toolsRowCSS} > button.bj59-stars:focus-visible{outline:1px solid var(--b5-hot);outline-offset:-2px}
 ${toolsRowCSS} > button.bj59-stars:before,${toolsRowCSS} > button.bj59-stars:after{content:none!important}
-${toolsRowCSS} > button.bj59-stars svg{width:15.3px!important;height:15.3px!important;stroke-width:2.15!important;pointer-events:none}
+${toolsRowCSS} > button.bj59-stars svg{width:12.24px!important;height:12.24px!important;stroke-width:2.15!important;pointer-events:none}
 
 /* An editor stays mounted in the original folder. Both recent and regular lists
    can have the same profile, so reveal the branch of the actual selection. */
@@ -1049,6 +1049,98 @@ html body :is(div,aside):not([data-app-root]):has(> [data-chat-id][data-head-idx
 html:not([bj57-dock]) :is([data-spindle-host-surface="portrait_dock.workspace"],[data-surface-id="portrait_dock.workspace"]) aside[aria-label$=" portrait dock"],
 html:not([bj57-dock]) aside[aria-label$=" portrait dock"],html:not([bj57-portrait]) [data-component="ChatView"] :is([class*="portraitSide"],[class*="panelOuterMobile"],[class*="portraitBackdrop"]){display:none!important}
 html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOpen]):has(>[data-lumiverse-surface=viewport-drawer]){opacity:0!important}
+/* A compact composer with a separate top-right height switch. */
+html[bj-reader][data-theme-mode=dark]{--bj63-icon:#9297a3}
+${toolsRowCSS}[bj63-expand]{--bj63-max:max(var(--b5-h),min(45dvh,420px))}
+@supports (field-sizing:content){
+ ${toolsRowCSS}[bj63-expand]{--bj63-grow:auto}
+ ${toolsRowCSS}[bj63-expand] textarea[name=chat-message]{field-sizing:content!important;min-width:0!important}
+}
+${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){text-size-adjust:100%!important;-webkit-text-size-adjust:100%!important}
+${toolsRowCSS} textarea[name=chat-message]::placeholder{font-size:inherit!important;letter-spacing:inherit!important}
+${toolsRowCSS} [class*=textareaMirror]{height:100%!important}
+${toolsRowCSS} > button.bj63-grow{
+  appearance:none!important;display:grid!important;place-items:center!important;justify-self:end!important;align-self:center!important;
+  position:relative!important;grid-area:1 / 4 / 2 / 5!important;width:44px!important;height:28px!important;
+  margin:0!important;padding:0!important;border:0!important;background:none!important;min-width:0!important;min-height:0!important;
+  border-radius:12px!important;box-shadow:none!important;cursor:pointer;touch-action:manipulation
+}
+${toolsRowCSS} > button:is(.bj59-stars,.bj63-grow){color:var(--bj63-icon)!important}
+${toolsRowCSS} > button.bj63-grow svg{width:12.24px!important;height:12.24px!important;stroke-width:2.15!important;z-index:1;pointer-events:none}
+${toolsRowCSS} > button.bj63-grow::before{content:none!important}
+${toolsRowCSS} > button.bj63-grow::after{content:none!important}
+${toolsRowCSS} > button.bj63-grow[aria-pressed=true]::before{content:""!important;position:absolute!important;inset:auto!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:21px!important;height:21px!important;border-radius:50%!important;display:block!important;background:color-mix(in srgb,var(--bj63-icon) 19%,transparent)!important;pointer-events:none}
+${toolsRowCSS} > button.bj63-grow:focus-visible{outline:1px solid var(--b5-hot)!important;outline-offset:-2px}
+${toolsRowCSS} > button:is(.bj59-stars,.bj63-grow):active{color:var(--b5-quiet)!important}
+@media(max-height:440px){
+ ${toolsRowCSS} > button.bj63-grow,${toolsRowCSS} > .bj5-pair button{height:26px!important}
+}
+#bj52-slide .bj63-spaces{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:4px 0 8px;container-type:inline-size}
+#bj52-slide :is(.bj63-space,.bj63-knob){display:flex;align-items:center}
+#bj52-slide .bj63-space{justify-content:space-between;gap:6px;min-height:34px}
+#bj52-slide .bj63-space label{font-size:12.5px;word-break:keep-all;white-space:nowrap}
+#bj52-slide .bj63-knob{background:var(--r-soft);border-radius:11px;height:32px}
+#bj52-slide .bj63-knob button{width:28px;height:32px;min-height:0;line-height:1;color:var(--r-act);font-size:16px}
+#bj52-slide .bj63-knob input.bj63-value{height:28px;width:32px;padding:0;font-size:12px;letter-spacing:-.02em;text-align:center;background:none;border:none;border-radius:6px;font-variant-numeric:tabular-nums}
+#bj52-slide .bj63-knob small{font-size:10px;color:var(--r-muted);padding-right:2px}
+#bj52-slide .bj63-knob:has(input:placeholder-shown) small{display:none}
+#bj52-slide .bj63-knob input:placeholder-shown{width:45px}
+#bj52-slide .bj63-first{display:block}
+@container(max-width:285px){
+ #bj52-slide .bj63-space{width:100%;min-height:30px}
+ #bj52-slide .bj63-knob {width:100px;justify-content:space-between}
+}
+/* The shell owns the only rounded corners. Match the caret, ink and mirror bounds. */
+${toolsRowCSS} > div:has(>textarea[name=chat-message]){
+  overflow:visible!important;border-radius:0!important;clip-path:none!important;mask:none!important;-webkit-mask:none!important
+}
+${toolsRowCSS} :is(textarea[name=chat-message],[class*=textareaMirror]){
+  border-radius:0!important;clip-path:none!important;mask:none!important;-webkit-mask:none!important;
+  border:0!important;padding:2px 3px!important;text-indent:0!important;
+  overflow-x:hidden!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+${toolsRowCSS} textarea[name=chat-message]{appearance:none!important;-webkit-appearance:none!important}
+${toolsRowCSS} > [class*=sendBtnShell] > button[class*=sendBtnStop]{
+  background:var(--by4-ink-btn,var(--lumiverse-primary,#223053))!important;
+  background:color-mix(in srgb,var(--by4-ink-btn,var(--lumiverse-primary,#223053)) 54%,var(--b5-bg))!important;
+  color:var(--by4-on,var(--lumiverse-primary-contrast,#fff))!important;box-shadow:none!important
+}
+${toolsRowCSS} > [class*=sendBtnShell] > button[class*=sendBtnStop] > :is(svg,span){display:none!important}
+${toolsRowCSS} > [class*=sendBtnShell] > button[class*=sendBtnStop]::before{
+  content:""!important;display:block!important;width:16px!important;height:16px!important;pointer-events:none;
+  background:currentColor!important;-webkit-mask:var(--bj51-paw) center/contain no-repeat!important;mask:var(--bj51-paw) center/contain no-repeat!important
+}
+html[bj-active] #bj-tray:has(>.bj63-stop){
+  inset:0;margin:auto;width:min(304px,calc(100% - 40px));height:fit-content;max-height:calc(100dvh - 20px);
+  border-radius:20px;box-shadow:0 12px 38px #1427481c
+}
+#bj-tray .bj63-stop{padding:24px 16px 16px;font-family:var(--b5-font,system-ui)}
+#bj-tray .bj63-stop h2{font:650 16px/1.5 var(--b5-font,system-ui);margin:0 0 19px;text-align:center;letter-spacing:-.02em;color:var(--bj-fg)}
+#bj-tray .bj63-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bj-tray .bj63-actions button{border-radius:12px;font-size:14px;background:color-mix(in srgb,var(--bj-fg) 5%,var(--bj-paper));min-height:42px;padding:6px}
+#bj-tray .bj63-actions button:focus-visible{outline:1px solid var(--bj-hot);outline-offset:2px}
+#bj-tray .bj63-actions .bj63-confirm{background:var(--bj-tint);color:var(--bj-hot);font-weight:600}
+#bj-tray .bj63-bill{font:400 13px/1.55 var(--b5-font,system-ui);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;color:var(--bj-fg);padding-top:6px}
+#bj-tray .bj63-bill .bj-tray-head{padding:4px 0 10px}
+#bj-tray .bj63-bill h2{flex:1;font-size:16px;letter-spacing:-.02em}
+#bj-tray .bj63-bill .bj-tray-head button{display:grid;place-items:center;width:38px;padding:0;background:none;color:var(--bj-mid)}
+#bj-tray .bj63-bill .bj-tray-head button:last-child{margin-right:-8px}
+#bj-tray .bj63-bill .bj-tray-head svg{width:17px;height:17px}
+#bj-tray .bj63-bill .bj-tray-head button:disabled{opacity:.45}
+#bj-tray .bj63-sub,#bj-tray .bj63-note,#bj-tray .bj63-bill small{font-size:12px;color:var(--bj-mid);line-height:1.55}
+#bj-tray .bj63-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;margin:2px 0 8px}
+#bj-tray .bj63-total strong{font-size:clamp(20px,6vw,26px);font-weight:660;letter-spacing:-.03em;color:var(--bj-hot)}
+#bj-tray .bj63-lines{display:grid;grid-template-columns:1fr auto;gap:9px 8px;padding:14px 0;margin:16px 0 4px;border-block:1px solid var(--bj-line)}
+#bj-tray .bj63-lines dd{margin:0;text-align:right;font-weight:580}
+#bj-tray .bj63-lines dt{margin:0;display:flex;align-items:center;gap:0 6px;flex-wrap:wrap}
+#bj-tray .bj63-model,#bj-tray .bj63-fx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 8px}
+#bj-tray .bj63-model small{display:block;font-size:11px}
+#bj-tray .bj63-model>span:last-child{flex:none;max-width:52%}
+#bj-tray .bj63-fx{justify-content:flex-start}
+#bj-tray .bj63-fx input{border:1px solid var(--bj-line);border-radius:10px;padding:6px 9px;width:102px;font-size:13px;text-align:right;color:var(--bj-fg);background:transparent}
+#bj-tray .bj63-detail summary{padding:9px 0;font-size:13px;cursor:pointer;color:var(--bj-mid)}
+#bj-tray .bj63-bill p{margin:10px 0 0}
+#bj-tray .bj63-retry{margin:8px 0 0;color:var(--bj-hot);background:var(--bj-tint)}
 `
   doc.head.append(theme,style)
   // Keep the saved theme intact. Suspend only the known 2.2 navigation rules while mounted.
@@ -1504,7 +1596,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
   paths.bj56Cache='M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5'
   const quick56={
     dry:['bj56Eye','모의 실행',/^(?:모의실행|시뮬레이션|드라이런|dryrun|프롬프트미리보기)$/i],
-    receipt:['receipt','토큰 영수증',/^(?:토큰영수증|토큰비용영수증|token(?:cost)?receipt)$/i],
+    receipt:['receipt','이 채팅 총영수증',/^(?:토큰영수증|토큰비용영수증|token(?:cost)?receipt)$/i],
     cache:['bj56Cache','캐시 유지',/^(?:캐시유지|keepcachewarm|cachekeepwarm|캐시따뜻하게유지)$/i]
   }
   for(const [id,[pic,label]] of Object.entries(quick56)){
@@ -1512,6 +1604,215 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     key.setAttribute('aria-haspopup','dialog')
     pair.append(key)
   }
+  // This button opens the installed extension's own tab. Never use a
+  // composer cache action as a fallback, since it may issue a paid request.
+  paths.bj64Storage='M3 5.5a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0ZM3 5.5v13a9 3.5 0 0 0 18 0v-13M3 12a9 3.5 0 0 0 18 0'
+  const lumiCache64=iconKey('bj64Storage','루미캐시 바로가기',openLumiCache64,'bj64-lumicache')
+  pair.append(lumiCache64)
+  function openLumiCache64(){
+    if(!canRead()||pending56||opening)return
+    peekOff()
+    // Look up live sidebar buttons on each press, including late mounts.
+    const tabs=entries().map(t=>{
+      const names=[t.label,t.b.getAttribute('aria-label'),t.b.textContent,t.id].filter(Boolean)
+      const text=names.join(' ').normalize('NFKC')
+      const match=/(?:lumi[\s_-]*cache|루미[\s_-]*캐시)/i.test(text)
+      const other=/(?:keep[\s_-]*warm|keep[\s_-]*alive|cache[\s_-]*warm|캐시\s*유지|캐시\s*예열)/i.test(text)
+      const ko=/(?:한국어|한글|(?:^|[^\p{L}])(?:ko(?:[-_]kr)?|kr|korean)(?=$|[^\p{L}]))/iu.test(text)
+      return {t,score:!match||other||t.b.disabled||t.b.getAttribute('aria-disabled')==='true'?0:ko?3:/루미\s*캐시/.test(text)?2:1}
+    }).filter(x=>x.score).sort((a,b)=>b.score-a.score)
+    if(!tabs.length){notifyRoom('루미캐시 탭을 찾지 못했어요. 설정에서 확장 기능이 켜져 있는지 확인해 주세요.');return}
+    const tab=tabs[0].t
+    openTab(tab.id,tab)
+  }
+  // Full pages include the otherwise omitted rerolls. extra.usage is the
+  // projection of the selected version, never an additional transaction.
+  function addBill63(t,m){
+    const x=m.extra||{}
+    if(m.is_user||m.is_system||['user','system'].includes(m.role)||['user','system'].includes(x.spindle_role)||x._loom_inject)return
+    const active=Number.isSafeInteger(m.swipe_id)&&m.swipe_id>=0?m.swipe_id:0
+    const variants=Array.isArray(m.swipes)?m.swipes:[]
+    const per=Array.isArray(x.usageBySwipe)?x.usageBySwipe:null
+    const generations=Array.isArray(x.generationMetricsBySwipe)?x.generationMetricsBySwipe:null
+    const count=Math.max(1,variants.length,per?.length||0,generations?.length||0)
+    for(let i=0;i<count;i++){
+      const selected=i===active||(!per&&active>=count&&i===0)
+      const usage=per?per[i]:selected?x.usage:null
+      const metrics=generations?generations[i]:selected?x.generationMetrics:null
+      const content=variants[i]||(selected?m.content:'')
+      // A null in a light response represents a hidden alternative.
+      // Treat it as missing data, not as a free or nonexistent generation.
+      if(!usage&&!metrics&&(x.greeting||x.is_greeting||x.type==='greeting'||(!content?.trim?.()&&variants[i]!==null)))continue
+      const rec=metrics61({extra:{usage,generationMetrics:metrics}})
+      const label=metrics?.model||usage?.provider_raw?.model||x.model
+      const key=typeof label==='string'&&label.trim()?label.trim().slice(0,150):'모델 미기록'
+      if(!t.models.has(key))t.models.set(key,{count:0,sum:0,known:0})
+      const group=t.models.get(key)
+      group.count++;t.count++
+      if(i>0)t.rerolls++
+      for(const k of ['input','output','cached','cost']){
+        if(!Number.isFinite(rec[k]))continue
+        t[k].sum+=rec[k];t[k].known++
+      }
+      if(rec.cost!=null){group.known++;group.sum+=rec.cost}
+    }
+  }
+  function openReceipt63(){
+    const id=currentId()
+    if(!id||dialogNode.open)return
+    const sheet=node('section','bj63-bill'),cap=node('div','bj-tray-head'),title=node('h2','','이 채팅 총영수증')
+    const reload=iconKey('bj56Cache','영수증 새로고침',read,'bj63-refresh')
+    const body=node('div','bj63-sums')
+    title.id='bj-tray-name';body.setAttribute('aria-live','polite')
+    cap.append(title,reload,iconKey('bj52Close','닫기',closeSheet,'bj-dismiss'))
+    sheet.append(cap,body)
+    const here=()=>alive&&dialogNode.open&&sheet.isConnected&&currentId()===id&&!hash()
+    const count=n=>n.toLocaleString('ko-KR')
+    const usd=n=>'US$ '+n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:9})
+    function draw(t){
+      body.replaceChildren()
+      if(!t.count){body.append(node('p','bj63-note','아직 합산할 응답이 없어요.'));return}
+      const missing=t.count-t.cost.known
+      const sub=node('div','bj63-sub','응답 '+count(t.count)+'건 · 리롤 '+count(t.rerolls)+'건 포함')
+      const main=node('div','bj63-total')
+      const won=node('span','bj63-krw')
+      main.append(node('strong','',t.cost.known?usd(t.cost.sum):'금액 미기록'),won)
+      body.append(sub,main)
+      if(missing)body.append(node('div','bj63-note',t.cost.known?'금액이 기록된 '+count(t.cost.known)+'건의 합계예요. 미기록 '+count(missing)+'건은 제외했어요.':'저장된 응답에 비용 정보가 없어요. 확인 가능한 토큰만 표시해요.'))
+      const list=node('dl','bj63-lines')
+      for(const [key,label] of [['input','입력'],['cached','입력 중 캐시 읽기'],['output','출력']]){
+        const {sum,known}=t[key]
+        const term=node('dt','',label)
+        if(known&&known<t.count)term.append(node('small','',count(known)+'건 기준'))
+        list.append(term,node('dd','',known?count(sum)+' 토큰':'미기록'))
+      }
+      body.append(list)
+      const detail=node('details','bj63-detail')
+      detail.append(node('summary','','모델별 비용'))
+      for(const [model,r] of t.models){
+        const row=node('div','bj63-model')
+        const who=node('span','',model)
+        who.append(node('small','',r.known===r.count?count(r.count)+'건':count(r.count)+'건 중 '+count(r.known)+'건 기록'))
+        row.append(who,node('span','',r.known?usd(r.sum):'미기록'))
+        detail.append(row)
+      }
+      body.append(detail)
+      if(t.cost.known){
+        const fx=node('details','bj63-detail'),rate=node('input'),line=node('label','bj63-fx','1달러')
+        const key='byeolji.receipt.usdkrw'
+        rate.type='text';rate.inputMode='decimal';rate.maxLength=10;rate.placeholder='환율 입력'
+        rate.setAttribute('aria-label','1달러당 원화 환율')
+        const convert=()=>{
+          const v=rate.value.trim().replaceAll(',','')
+          const valid=/^\d+(\.\d*)?$/.test(v)&&Number(v)>0&&Number(v)<1000000
+          won.textContent=valid?'약 '+count(Math.round(t.cost.sum*Number(v)))+'원':''
+          return valid
+        }
+        try{rate.value=localStorage.getItem(key)||''}catch{}
+        convert()
+        rate.addEventListener('input',()=>{
+          const ok=convert()
+          try{if(ok)localStorage.setItem(key,rate.value);else localStorage.removeItem(key)}catch{}
+        })
+        line.append(rate,node('span','','원'))
+        fx.append(node('summary','','원화 환산'),line)
+        body.append(fx)
+      }
+      body.append(node('p','bj63-note','이 방에 저장된 응답의 사용량 기준이에요. 삭제된 응답과 별도 요약·캐시 유지 요청은 빠져요.'))
+    }
+    async function read(){
+      if(reload.disabled||!here())return
+      reload.disabled=true
+      const progress=node('p','bj63-note','저장된 응답을 확인하고 있어요…')
+      body.replaceChildren(progress)
+      const t={count:0,rerolls:0,models:new Map()}
+      for(const k of ['cost','input','output','cached'])t[k]={sum:0,known:0}
+      let offset=0,total=null
+      const seen=new Set()
+      const limit=50
+      try{
+        while(here()){
+          const page=await ctx.chats.getMessages(id,{offset,limit,full:true})
+          if(!here())return
+          const rows=page?.data
+          if(!Array.isArray(rows)||(page.offset!=null&&page.offset!==offset))throw Error('page')
+          if(!Number.isSafeInteger(page.total)||page.total<0||(total!=null&&total!==page.total))throw Error('changed')
+          total=page.total
+          if(rows.length+offset>total||(!rows.length&&offset<total))throw Error('incomplete')
+          for(const m of rows){
+            if(!m||(m.chat_id!=null&&m.chat_id!==id)||(m.id&&seen.has(m.id)))throw Error('message')
+            if(m.id)seen.add(m.id)
+            addBill63(t,m)
+          }
+          offset+=rows.length
+          if(offset>=total)break
+          progress.textContent='메시지 확인 중  '+count(offset)+' / '+count(total)
+        }
+        if(here())draw(t)
+      }catch(e){
+        if(!here())return
+        const msg=/permission|denied/i.test(String(e))?'별지 내비게이션의 채팅 읽기 권한을 확인해 주세요.':'모든 기록을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
+        body.replaceChildren(node('p','bj63-note',msg),button('다시 시도',read,'bj63-retry'))
+      }finally{reload.disabled=false}
+    }
+    dialogNode.removeAttribute('bj53-message')
+    dialogNode.replaceChildren(sheet);dialogNode.showModal();dialogNode.scrollTop=0;schedule()
+    read()
+  }
+  // Lumiverse mounts an immediate onClick stop action in place of Send.
+  // Re-check the exact native control before forwarding a single confirmed click.
+  const stopSelector63='[data-component=InputArea] [class*=sendBtnShell] > button[class*=sendBtnStop]'
+  let approvedStop63=null,stopGuard63=null
+  function checkStop63(){
+    if(!stopGuard63)return
+    if(!dialogNode.open||!stopGuard63.sheet.isConnected||!stopGuard63.valid()){
+      const prior=stopGuard63
+      stopGuard63=null
+      prior.watch.disconnect()
+      if(prior.sheet.isConnected&&dialogNode.open)closeSheet()
+      if(prior.sheet.isConnected)prior.sheet.remove()
+    }
+  }
+  function askStop63(e){
+    if(!alive||!root.hasAttribute('bj-reader'))return
+    const target=e.target?.closest?.(stopSelector63)
+    if(!target||target===approvedStop63)return
+    e.preventDefault();e.stopImmediatePropagation()
+    checkStop63()
+    if(dialogNode.open||target.disabled||!isChat()||hash())return
+    const path=location.pathname
+    const valid=()=>alive&&location.pathname===path&&!hash()&&target.isConnected&&target.matches(stopSelector63)&&!target.disabled&&target.getClientRects().length>0
+    if(!valid())return
+    const sheet=node('section','bj63-stop'),title=node('h2','','답변 생성을 멈출까요?')
+    title.id='bj-tray-name'
+    const actions=node('div','bj63-actions')
+    const cancel=button('계속 생성',closeSheet,'bj63-keep')
+    const yes=button('멈추기',()=>{
+      if(!dialogNode.open||stopGuard63?.sheet!==sheet||!valid()){checkStop63();return}
+      closeSheet();checkStop63()
+      if(!valid())return
+      approvedStop63=target
+      try{target.click()}finally{approvedStop63=null}
+    },'bj63-confirm')
+    actions.append(cancel,yes)
+    sheet.append(title,actions)
+    dialogNode.removeAttribute('bj53-message')
+    dialogNode.replaceChildren(sheet)
+    dialogNode.showModal();dialogNode.scrollTop=0
+    cancel.focus({preventScroll:true})
+    const watch=new MutationObserver(checkStop63)
+    watch.observe(target,{attributes:true,attributeFilter:['disabled','class','hidden']})
+    stopGuard63={sheet,valid,watch}
+    schedule()
+  }
+  // Escape normally stops the host generation, even with a sheet open.
+  dialogNode.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||!dialogNode.open||!q('.bj63-stop,.bj63-bill',dialogNode))return
+    e.preventDefault();e.stopPropagation()
+    if(!e.isComposing)closeSheet()
+  })
+  window.addEventListener('click',askStop63,true)
+  dialogNode.addEventListener('close',checkStop63)
   let pending56=null
   function endQuick56(close=false){
     const job=pending56
@@ -1525,10 +1826,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     if(pending56||!canRead())return
     peekOff()
     const [,label,pattern]=quick56[id]
-    if(id==='receipt'){
-      const tab=entries().find(t=>/token[_-](?:cost[_-])?receipt/i.test(t.id)||pattern.test(tidy(t.label)))
-      if(tab){openTab(tab.id,tab);return}
-    }
+    if(id==='receipt'){openReceipt63();return}
     const direct=controls().find(b=>pattern.test(tidy(nativeLabel(b))))
     if(direct){
       if(liveBtn(direct))direct.click()
@@ -1602,7 +1900,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
   // Reading preferences contain view settings only. A new baseline supersedes
   // older overrides without enumerating chats or deleting their preferences.
   const default60='byeolji.reading.all',room60=id=>'byeolji.reading.room.'+id
-  const defaults60={font:'theme',px:0,italics:false,ink:'auto',dialogue:'auto',narration:'auto',opener:'"',closer:'"',photo:100,unit:'%'}
+  const defaults60={font:'theme',px:0,tracking:null,paragraph:null,italics:false,ink:'auto',dialogue:'auto',narration:'auto',opener:'"',closer:'"',photo:100,unit:'%'}
   const fonts60=new Map([
     ['theme',['테마 기본','var(--b5-font,system-ui)']],
     ['system',['시스템 고딕','system-ui,"Noto Sans KR",sans-serif']],
@@ -1620,6 +1918,8 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     return {
       font:(fonts60.has(v.font)||isFamily60(v.font))?v.font:'theme',
       px:Number.isInteger(v.px)&&v.px>=1&&v.px<=96?v.px:0,
+      tracking:Number.isFinite(v.tracking)?Math.max(-3,Math.min(10,Math.round(v.tracking*10)/10)):null,
+      paragraph:Number.isFinite(v.paragraph)?Math.max(0,Math.min(120,Math.round(v.paragraph))):null,
       italics:v.italics===true,
       photo:Number.isInteger(v.photo)&&v.photo>=0&&v.photo<=(unit==='px'?8192:500)?v.photo:100,unit,
       ink:color('ink'),dialogue:color('dialogue'),narration:color('narration'),
@@ -1697,6 +1997,12 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     const paint=k=>'color:'+color62(k)+'!important;-webkit-text-fill-color:currentColor!important;'
     const regular=ink==='preset'?'':paint('ink')
     rules+=text+'{font-family:'+family60(font)+'!important;'+(px?'font-size:'+px+'px!important;':'')+regular+(italics?'':'font-style:normal!important;')+'}'
+    if(look60.tracking!=null)rules+=text+'{letter-spacing:'+look60.tracking+'px!important;}'
+    if(look60.paragraph!=null){
+      const para=(shadow?base+'p':prose+' p')+noWidget60
+      rules+=para+'{margin-block:0!important;margin-top:0!important;margin-bottom:'+look60.paragraph+'px!important;}'
+      rules+=para+':last-child{margin-bottom:0!important;}'
+    }
     // Use native em semantics, even with italic slant disabled.
     const em=base+emphasis62+noWidget60+':not([hidden]):not([aria-hidden=true])'
     const tag=base+'[class*=proseDialogue]'+noWidget60+':not([hidden]):not([aria-hidden=true])'
@@ -2474,9 +2780,46 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     toggle.type='checkbox';toggle.setAttribute('role','switch');toggle.name='bj60-italics'
     label.append(node('span','','기울임'),toggle);it.append(label)
     const editor=colorEditor62(change,it)
+    const spacing=node('div','bj63-spaces')
+    function spacingControl(key,title,min,max,step){
+      const group=node('div','bj63-space'),knob=node('div','bj63-knob')
+      const input=numeric(title,'bj63-value')
+      input.id='bj63-'+key;input.placeholder='기본';input.maxLength=5
+      input.inputMode=step<1?'decimal':'numeric';input.title=title+' ('+min+'~'+max+'px)'
+      const text=node('label','',title)
+      text.htmlFor=input.id
+      const by=dir=>{
+        const base=look60[key]??(key==='tracking'?0:Math.round((look60.px||baseSize())*.5))
+        change({[key]:Math.round((base+dir*step)*10)/10})
+      }
+      const less=button('−',()=>by(-1),'bj63-less'),more=button('+',()=>by(1),'bj63-more')
+      less.setAttribute('aria-label',title+' 줄이기');more.setAttribute('aria-label',title+' 늘리기')
+      input.oninput=()=>{
+        const t=input.value.trim().replace(',','.')
+        if(!t){change({[key]:null});return}
+        if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(t))return
+        if(Number(t)>=min&&Number(t)<=max)change({[key]:Number(t)})
+      }
+      input.onblur=()=>{
+        const v=input.value.trim().replace(',','.')
+        if(v&&Number.isFinite(Number(v)))change({[key]:Number(v)})
+        input.value=look60[key]??''
+      }
+      knob.append(less,input,node('small','','px'),more);group.append(text,knob);spacing.append(group)
+      return {render:()=>{
+        if(doc.activeElement!==input)input.value=look60[key]??''
+        less.disabled=look60[key]!=null&&look60[key]<=min
+        more.disabled=look60[key]!=null&&look60[key]>=max
+      }}
+    }
+    const letterStep=spacingControl('tracking','자간',-3,10,.1)
+    const paraStep=spacingControl('paragraph','문단 간격',0,120,1)
+
     const sample=node('div','bj52-sample bj60-preview')
     const q1=node('span'),line=node('em','','창밖을 봤다.'),plain=node('span','','밤이었다.')
-    sample.append(plain,doc.createTextNode(' '),q1,doc.createTextNode(' '),line)
+    const first=node('div','bj63-first')
+    first.append(plain,doc.createTextNode(' '),q1)
+    sample.append(first,line)
     const width=numeric('외부 이미지 너비','bj62-width')
     const units=dropdown('이미지 너비 단위',[['%','%'],['px','px']])
     width.maxLength=4
@@ -2508,7 +2851,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     undo.hidden=true
     hint.setAttribute('role','status')
     foot.append(hint,apply,undo)
-    box.append(header,row,editor.container,sizeRow,sample,foot)
+    box.append(header,row,spacing,editor.container,sizeRow,sample,foot)
     scroller.append(box)
     let previous=null
     function baseSize(){
@@ -2529,6 +2872,9 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
       width.title=look60.unit==='px'?'1~8192px':'1~500%'
       setText(native,look60.photo?'원래 설정':'가운데 맞춤')
       editor.render(external)
+      letterStep.render();paraStep.render()
+      sample.style.letterSpacing=look60.tracking==null?'':look60.tracking+'px'
+      first.style.marginBottom=look60.paragraph==null?'.5em':look60.paragraph+'px'
       sample.style.fontFamily=family60(font);sample.style.fontSize=n+'px'
       plain.style.color=color62('ink',true)
       line.style.fontStyle=italics?'italic':'normal'
@@ -2676,6 +3022,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     if(shelfActive&&(!isOpen()||!shelfActive.isConnected)){shelfActive.removeAttribute('bj52-shelf');shelfActive=null}
   }
   function endRoomUI(){
+    if(q('.bj63-bill,.bj63-stop',dialogNode))closeSheet()
     stop60();endQuick56(true);loadHidden56('')
     closeSide(false)
     clearTimeout(shelfTimer);clearTimeout(noteTimer)
@@ -2783,7 +3130,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.12.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.14.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -3023,6 +3370,72 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
   // 5.9. The two stars belong to the live message draft. Prefer a native edit
   // so undo, autocomplete and the app's own React change handler all see it.
   paths.j59stars='M12 4v16M5.07 8l13.86 8M5.07 16l13.86-8'
+  // Let the textarea measure its wrapped lines. A measured fallback covers older WebViews.
+  paths.bj63Arrow='M4 20 20 4M5 4h15v15'
+  const growPref63='byeolji.composer.grow'
+  let grow63=false,field63=null,host63=null,frame63=0,width63=0
+  try{grow63=localStorage.getItem(growPref63)==='1'}catch{}
+  const nativeGrow63=globalThis.CSS?.supports?.('field-sizing','content')===true
+  const growButton63=iconKey('bj63Arrow','내용에 맞춰 입력창 높이 조절',toggleGrow63,'bj63-grow')
+  growButton63.addEventListener('pointerdown',e=>{if(e.button===0)e.preventDefault()})
+  growButton63.addEventListener('mousedown',e=>e.preventDefault())
+  const measure63=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+    const w=entries[0]?.contentRect.width
+    if(w!==width63){width63=w;queueGrow63()}
+  }):null
+  function toggleGrow63(e){
+    e.preventDefault();e.stopPropagation()
+    grow63=!grow63
+    try{localStorage.setItem(growPref63,grow63?'1':'0')}catch{}
+    renderGrow63()
+  }
+  function queueGrow63(){
+    if(frame63||!field63)return
+    frame63=requestAnimationFrame(()=>{
+      frame63=0
+      if(!field63?.isConnected||!host63)return
+      const ta=field63
+      if(grow63&&!nativeGrow63){
+        const old=ta.scrollTop
+        const bottom=ta.scrollHeight-ta.scrollTop-ta.clientHeight<3
+        host63.style.setProperty('--bj63-grow','var(--b5-h)')
+        host63.style.setProperty('--bj63-grow',Math.ceil(ta.scrollHeight)+'px')
+        ta.scrollTop=bottom?ta.scrollHeight:old
+      }
+      const mirror=q('[class*=textareaMirror]',host63)
+      if(mirror&&mirror.scrollTop!==ta.scrollTop)mirror.scrollTop=ta.scrollTop
+      placeRails()
+    })
+  }
+  function renderGrow63(){
+    if(!host63)return
+    growButton63.setAttribute('aria-pressed',String(grow63))
+    growButton63.title=grow63?'입력창 높이 고정':'내용에 맞춰 입력창 늘리기'
+    host63.toggleAttribute('bj63-expand',grow63)
+    host63.style.removeProperty('--bj63-grow')
+    queueGrow63()
+  }
+  function disconnect63(){
+    if(frame63)cancelAnimationFrame(frame63)
+    frame63=0;width63=0
+    measure63?.disconnect()
+    field63?.removeEventListener('input',queueGrow63)
+    host63?.removeAttribute('bj63-expand');host63?.style.removeProperty('--bj63-grow')
+    growButton63.remove()
+    field63=host63=null
+  }
+  function syncGrow63(row,ta){
+    if(!ta){if(host63)disconnect63();return}
+    if(field63===ta&&host63===row&&growButton63.parentElement===row){
+      if(!nativeGrow63&&grow63)queueGrow63()
+      return
+    }
+    disconnect63();host63=row;field63=ta
+    row.insertBefore(growButton63,q(':scope > [class*=sendBtnShell]',row))
+    ta.addEventListener('input',queueGrow63)
+    if(!nativeGrow63)measure63?.observe(ta)
+    renderGrow63()
+  }
   const stars59=iconKey('j59stars','별표 사이에 입력',insertStars59,'bj59-stars')
   let composing59=null
   function ime59(e){
@@ -3176,9 +3589,10 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     doc.removeEventListener('focusout',ime59,true)
     composing59=null
     stars59.remove()
+    disconnect63()
   }
 
-  function unmountChips(){pair.remove();model.b.remove();stars59.remove();composing59=null}
+  function unmountChips(){pair.remove();model.b.remove();stars59.remove();disconnect63();composing59=null}
   function refreshChips(area){
     const row=area&&q(':scope > div:has(> [data-spindle-mount=chat_input_tools_left])',area)
     if(!row){unmountChips();return}
@@ -3202,6 +3616,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     person.b.setAttribute('aria-label','페르소나 설정 · '+name)
     if(pair.parentNode!==row)row.prepend(pair)
     const ta=q('textarea[name=chat-message]',row)
+    syncGrow63(row,ta)
     if(!ta)stars59.remove()
     else{
       if(stars59.parentNode!==row)row.insertBefore(stars59,q(':scope > [class*=sendBtnShell]',row))
@@ -4252,7 +4667,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.12.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.14.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -5260,6 +5675,7 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
     if(alive&&!frame)frame=requestAnimationFrame(refresh)
   }
   function refresh(){
+    checkStop63()
     frame=0
     if(!alive)return
     const app=q('[data-app-root]')
@@ -5355,6 +5771,9 @@ html[bj-active] [data-app-root]>div:not([data-duo-drawer]):not([class*=wrapperOp
   refresh()
   return ()=>{
     alive=false
+    window.removeEventListener('click',askStop63,true)
+    dialogNode.removeEventListener('close',checkStop63)
+    checkStop63()
     clearBack()
     forget55()
     dispose60();disposePortrait62()
