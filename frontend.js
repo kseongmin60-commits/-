@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.17.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.17.1. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -1142,7 +1142,8 @@ html[bj-active] #bj-tray:has(>.bj63-stop){
 #bj-tray .bj63-detail summary{padding:9px 0;font-size:13px;cursor:pointer;color:var(--bj-mid)}
 #bj-tray .bj63-bill p{margin:10px 0 0}
 #bj-tray .bj63-retry{margin:8px 0 0;color:var(--bj-hot);background:var(--bj-tint)}
-/* 5.17 • Paired punctuation, quiet footer and paper receipts */
+/* 5.17.1 • Compact punctuation and reply metadata */
+html[bj-reader] [data-message-id][data-part=character] .dem-tail{display:none!important}
 ${toolsRowCSS}{
  --bj67-rule:color-mix(in srgb,var(--b5-ink) 18%,var(--b5-bg));
  border-radius:17px!important;box-shadow:0 3px 15px #3c2e2410!important;
@@ -1154,20 +1155,21 @@ ${toolsRowCSS} > div:has(>textarea[name=chat-message]){
 ${toolsRowCSS} > button:is(.bj59-stars,.bj67-quotes){
  grid-area:3 / 1 / 4 / 2!important;justify-self:start!important;align-self:center!important;
  display:inline-grid!important;position:relative!important;place-items:center!important;
- box-sizing:border-box!important;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;
- margin:0!important;padding:0!important;border:1px solid var(--bj67-rule)!important;border-radius:50%!important;
+ box-sizing:border-box!important;width:25.6px!important;height:25.6px!important;min-width:0!important;min-height:0!important;
+ margin:0 0 0 3px!important;padding:0!important;border:1px solid var(--bj67-rule)!important;border-radius:50%!important;
  background:transparent!important;box-shadow:0 1px 2px #101c2b06!important;
  cursor:pointer;touch-action:manipulation;appearance:none!important;user-select:none;-webkit-user-select:none;
  color:color-mix(in srgb,var(--b5-ink) 78%,var(--b5-bg))!important
 }
-${toolsRowCSS} > button.bj67-quotes{margin-left:41px!important}
+${toolsRowCSS} > button.bj67-quotes{margin-left:37.6px!important}
 ${toolsRowCSS} > button:is(.bj59-stars,.bj67-quotes)::after{
- content:""!important;display:block!important;position:absolute!important;inset:-5px -4px!important;
+ content:""!important;display:block!important;position:absolute!important;inset:-9px -5.5px -9px -11px!important;
  border-radius:50%!important;pointer-events:auto!important;transform:none!important;background:none!important
 }
+${toolsRowCSS} > button.bj67-quotes::after{inset:-9px -11px -9px -5.5px!important}
 ${toolsRowCSS} > button.bj67-quotes::before{content:none!important}
-${toolsRowCSS} > button:is(.bj59-stars,.bj67-quotes) svg{width:17px!important;height:17px!important;pointer-events:none;stroke-width:1.95!important}
-${toolsRowCSS} > button.bj67-quotes svg{stroke-width:2.65!important}
+${toolsRowCSS} > button:is(.bj59-stars,.bj67-quotes) svg{width:13.6px!important;height:13.6px!important;pointer-events:none;stroke-width:1.95!important}
+${toolsRowCSS} > button.bj67-quotes svg{stroke-width:2.65!important;transform:translateY(-1px)!important}
 ${toolsRowCSS} > button:is(.bj59-stars,.bj67-quotes):disabled{opacity:.42!important}
 ${toolsRowCSS} > button:is(.bj59-stars,.bj67-quotes):focus-visible{outline:2px solid var(--b5-hot);outline-offset:1px}
 ${toolsRowCSS} > button.bj51-model{height:31px!important;min-height:0!important;max-width:calc(100% - 83px)!important;
@@ -1187,20 +1189,22 @@ html[bj-reader] [data-message-id][data-part=character] .bj67-line{
  color:color-mix(in srgb,var(--b5-ink) 63%,var(--b5-bg));user-select:none;-webkit-user-select:none
 }
 html[bj-reader] [data-component=BubbleMessage] .bj67-line{padding-inline:8px}
-html[bj-reader] .bj67-line .bj67-data{font:inherit!important;letter-spacing:-.01em;white-space:nowrap;color:inherit!important;margin-right:4px}
+html[bj-reader] .bj67-line .bj67-data{font:inherit!important;letter-spacing:-.01em;white-space:nowrap;color:inherit!important;margin-right:5.8px}
 html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money){
- display:grid!important;place-items:center!important;position:relative;flex:0 0 34px!important;box-sizing:border-box!important;
- width:34px!important;height:32px!important;min-width:0!important;min-height:0!important;margin:0!important;
+ display:grid!important;place-items:center!important;position:relative;flex:0 0 25px!important;box-sizing:border-box!important;
+ width:25px!important;height:32px!important;min-width:0!important;min-height:0!important;margin:0!important;
  border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;
  border-radius:50%!important;color:var(--b5-quiet)!important;cursor:pointer;touch-action:manipulation
 }
 html[bj-reader] .bj67-line > button.bj67-money{color:color-mix(in srgb,var(--b5-ink) 35%,#bd804e)!important}
 html[bj-reader][data-theme-mode=dark] .bj67-line > button.bj67-money{color:#f1bd89!important}
-html[bj-reader] .bj67-line > button.bj53-more{margin-right:-6px!important}
+html[bj-reader] .bj67-line > button.bj53-more{margin-right:-1.5px!important}
 html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money):is(:active,[aria-expanded=true]){background:var(--bj-tint)!important}
 html[bj-reader] .bj67-line button:is(.bj53-more,.bj67-money):after{content:'';position:absolute;inset:-4px 0;pointer-events:auto}
+html[bj-reader] .bj67-line > button.bj67-money:after{left:-8px}
+html[bj-reader] .bj67-line > button.bj53-more:after{right:-8px}
 html[bj-reader] .bj67-line > button.bj53-more svg{width:16px!important;height:16px!important;stroke-width:3.4!important}
-html[bj-reader] .bj67-line > button.bj67-money svg{width:19px!important;height:19px!important;stroke-width:1.85!important}
+html[bj-reader] .bj67-line > button.bj67-money svg{width:17.1px!important;height:17.1px!important;stroke-width:1.35!important}
 html[bj-reader] [data-message-id]:has(.bj67-line) [data-spindle-mount=message_footer] [data-lv-receipt],
 html[bj-reader] [data-message-id]:has(.bj67-line) .lv-receipt-bridge{display:none!important}
 html[bj-reader] [data-message-id]:has(.bj67-line) [data-spindle-mount=message_footer]:not(:has(>:not([data-lv-receipt],.lv-receipt-bridge))){display:none!important}
@@ -2124,6 +2128,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
     const text=prose+noWidget60+','+prose+' '+pieces60+noWidget60
     const {ink,italics,font,px,narration}=look60
     let rules=shadow?':host([bj60-story]){font-size:inherit!important}':''
+    if(shadow)rules+=base+'.dem-tail{display:none!important}'
     if(!px)rules+=base+'.dem-phi-note{font-size:inherit!important}'
     if(hide56['dem-tray'])rules+=base+'.dem-modules,'+base+'.dem-tray-live{display:none!important;}'
     if(hide56['dem-warning'])rules+=base+'.dem-setup-note{display:none!important;}'
@@ -2322,7 +2327,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       if(n.nodeType===8||(n.nodeType===3&&!n.textContent.trim()))continue
       if(n.nodeType===1){
         if(n.matches('style,link,template,script,br'))continue
-        if((hide56['dem-tray']&&n.matches('.dem-modules,.dem-tray-live'))||
+        if(n.matches('.dem-tail')||(hide56['dem-tray']&&n.matches('.dem-modules,.dem-tray-live'))||
            (hide56['dem-warning']&&n.matches('.dem-setup-note'))){hidden=true;continue}
       }
       hidden=false;break
@@ -3269,7 +3274,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.17.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.17.1'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -3906,9 +3911,11 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
     const label=String(metrics.model||raw.model||m.extra?.model||'').trim().slice(0,150)
     const model=isCarbon67(label)?'Carbon':label.split('/').pop()||'메시지 영수증'
     const when=millis54(m.swipe_dates?.[m.swipe_id??0]||m.send_date||m.created_at)
-    const at=when>0&&Number.isFinite(+new Date(when))?clock67.format(new Date(when)):''
+    const date=new Date(when)
+    const at=when>0&&Number.isFinite(+date)?clock67.format(date):''
+    const clock=at?[String(date.getFullYear()).padStart(4,'0'),pad54(date.getMonth()+1),pad54(date.getDate())].join('.')+' '+rec.stamp.slice(0,5):''
     const numbers=estimate67(rec,u,metrics,label,true)
-    return {...rec,write,model,at,clock:at?rec.stamp.slice(0,5):'',...numbers,slot:m.swipe_id??0}
+    return {...rec,write,model,at,clock,...numbers,slot:m.swipe_id??0}
   }
   let paper67=null,receiptFrame67=0,later67=0,dirty67=true
   const lines67=new Set(),recent67=new Map(),pages67=new Map()
@@ -5239,7 +5246,7 @@ ${toolsRowCSS} > .bj5-pair button.bj56-dry svg{width:13px!important;height:13px!
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.17.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.17.1'))
     }
     function observeHidden(){
       let rounds=0
