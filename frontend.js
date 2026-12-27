@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.21.1. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.21.2. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -3508,7 +3508,7 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.21.1'))
+    if(side==='right')heading.append(node('span','bj61-version','5.21.2'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -3944,9 +3944,9 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
         return
       }
       const name=parts.shift(),time=parts.shift()
-      const likes=parts.length>1?parts.shift().replace(/[,\s]/g,''):'0'
+      const likes=parts.length>1?parts.shift().replace(/[,\s]/g,'').replace(/^−/,'-'):'0'
       const text=parts.join(' | ')
-      if(!name||name.length>48||!time||time.length>24||!/^\d{1,8}$/.test(likes)||!text)return
+      if(!name||name.length>48||!time||time.length>24||!/^-?\d{1,8}$/.test(likes)||!text)return
       const msg={name,time,text,likes:Number(likes)}
       if(kind==='글'||kind==='게시글'){
         if(post&&!post.paragraphs.length)return
@@ -4354,7 +4354,7 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
   "별지|단톡|방 이름|날짜\n이후 한 줄마다 발신자|시각|내용. 지운 말은 내용 앞에 삭제: 를 붙여 원문도 써.",
   "별지|일기|작성자|날짜|날씨|감정\n감정은 설렘, 분노, 초조, 질투, 서운, 슬픔, 평온 등 중심 감정 한 단어. 다음 행부터 한 문단씩. ~~지운 말~~, __형광 밑줄__, **힘주어 쓴 말**, ((여백에 작게 쓴 말)) 중 장면에 맞는 것만 자연스럽게 사용해. 겹쳐 쓰지 마.",
   "별지|연락|날짜\n이후 한 줄마다 발신자|HH:mm|종류|내용. 종류는 문자, DM, 전화 중 선택. 전화 내용은 부재중 횟수.",
-  "별지|커뮤니티|게시판명|날짜\n이후 아래 형식을 글마다 반복해. 각 행은 한 줄.\n글|닉네임|시각|추천수|제목\n본문|내용\n댓글|닉네임|시각|추천수|내용\n대댓글|닉네임|시각|추천수|내용\n댓글마다 새 행을 써. 대댓글은 해당 댓글 바로 아래에. 같은 사람의 닉네임은 고정. 추천수는 숫자로.\n게시판명을 직접 지정하지 않으면 이번 장면에 가장 어울리는 가상의 커뮤니티 이름을 지어 첫 줄에 써. 말투와 닉네임은 그곳의 문화, 시대와 작성자에 맞춰 각각 다르게. 디자인이나 테마 설명은 제외해.",
+  "별지|커뮤니티|게시판명|날짜\n이후 아래 형식을 글마다 반복해. 각 행은 한 줄.\n글|닉네임|시각|추천수|제목\n본문|내용\n댓글|닉네임|시각|추천수|내용\n대댓글|닉네임|시각|추천수|내용\n댓글마다 새 행을 써. 대댓글은 해당 댓글 바로 아래에. 같은 사람의 닉네임은 고정. 추천수는 정수로. 음수도 가능.\n게시판명을 직접 지정하지 않으면 이번 장면에 가장 어울리는 가상의 커뮤니티 이름을 지어 첫 줄에 써. 말투와 닉네임은 그곳의 문화, 시대와 작성자에 맞춰 각각 다르게. 디자인이나 테마 설명은 제외해.",
   "별지|캐릭터폰|소유자 이름|날짜|HH:mm\n이후 한 줄마다 앱|시각|상대 또는 제목|내용\n앱 이름은 메시지, 통화, 검색, 메모, 앨범, 일정, 임시저장, 휴지통 중 하나. 별도 요청이 없으면 모든 앱에 한 건 이상, 총 10~14건. 앱별 최신순. 앨범은 사진 속 장면을 말로 묘사하고 임시저장은 미전송 문구, 휴지통은 지운 원문을 써. URL이나 실제 전화번호 금지."
 ]
   function prompt69(n,topic,content){
@@ -6255,7 +6255,7 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.21.1'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.21.2'))
     }
     function observeHidden(){
       let rounds=0
