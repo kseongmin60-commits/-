@@ -1,11 +1,11 @@
 {
-  "version": "5.23.0",
+  "version": "5.23.1",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.23.0 · 일기 글씨체 선택, 단축어 형식 지침 단축, 영수증의 캐시 읽기 비율과 카드 종류 표시",
+  "description": "별지 내비게이션 · 5.23.1 · 캐릭터 폰과 받은 연락에 짧은 형식 지침 추가, 작가 메모 배경 수정",
   "permissions": [
     "chats",
     "characters"

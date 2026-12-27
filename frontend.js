@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.23.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.23.1. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -45,6 +45,7 @@ export function setup(ctx) {
   const toolsRowCSS='html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea] > div:has(>[data-spindle-mount=chat_input_tools_left])'
   const inputCSS='html[bj-active][bj-reader] body [data-component=InputArea][data-component=InputArea]'
   const profileCSS='html[bj-active] .connections-stack [data-component=ConnectionItem]'
+  const notePanel74=inputCSS+' > div:has(textarea[name="authors-note"],select[name="authors-note-role"])'
   const connectCSS='html[bj-active] .connections-stack'
   const noticeCSS='html[bj-active] body>div>[role=alert][class*=toast]'
   const settingsCSS='html[bj-active] [data-lumiverse-surface=viewport-drawer]'
@@ -191,6 +192,28 @@ html[bj-reader] #bj-tray .bj-tray-items button:nth-child(-n+2){background:var(--
 @media (prefers-reduced-motion:reduce){html[bj-reader] #bj-head{transition:none}}
 ${inputCSS}{box-sizing:border-box!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important;overflow:visible!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;padding:0 0 max(6px,env(safe-area-inset-bottom,0px))!important}
 ${inputCSS}:before,${inputCSS}:after{display:none!important}
+html[bj-reader]{--bj74-base:#fff}
+html[bj-reader][data-theme-mode=dark]{--bj74-base:#21232c}
+@media(prefers-color-scheme:dark){html[bj-reader]:not([data-theme-mode]){--bj74-base:#21232c}}
+${notePanel74}{
+ background-color:var(--bj74-base,Canvas)!important;
+ background-image:linear-gradient(var(--b5-bg),var(--b5-bg))!important;
+ color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;border-radius:16px!important;
+ opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ margin:0 0 6px!important;isolation:isolate;box-shadow:0 3px 14px #10172512!important
+}
+${notePanel74} :is([name="authors-note"],[name="authors-note-depth"],[name="authors-note-role"]){
+ background-color:var(--bj74-base,Canvas)!important;color:var(--b5-ink)!important;
+ -webkit-text-fill-color:currentColor!important;border:1px solid var(--b5-line)!important;
+ font-size:max(14px,calc(13px * var(--lumiverse-font-scale,1)))!important;
+ min-width:0!important;box-sizing:border-box!important
+}
+${notePanel74} :is(textarea,input,select):focus{border-color:var(--b5-hot)!important}
+${notePanel74} textarea[name="authors-note"]::placeholder{color:var(--b5-quiet)!important;-webkit-text-fill-color:currentColor!important}
+${notePanel74} :is([class*=title],label){color:var(--b5-ink)!important}
+${notePanel74} [class*=helper]{color:var(--b5-quiet)!important}
+${notePanel74} [class*=field]{min-width:0}
+
 ${inputCSS} > :not([data-spindle-mount]){flex:0 0 auto!important;min-width:0!important}
 ${inputCSS} > div:has(>[data-spindle-mount=chat_actions]){order:0!important;min-height:0!important;padding:0!important}
 ${inputCSS} > div:has(>[data-spindle-mount=chat_actions]:empty),
@@ -3575,7 +3598,7 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.23.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.23.1'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -4889,13 +4912,15 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
   const brief73={
     0:'별지|단톡|방 이름|날짜\n발신자|시각|내용\n지운 말은 삭제:원문',
     1:'별지|일기|작성자|날짜|날씨|감정 한 단어\n한 줄 한 문단. ~~삭제~~ __밑줄__ **강조** 여백은 이중 소괄호. 중첩 금지.',
-    3:'별지|커뮤니티|게시판명|날짜\n글|닉네임|시각|추천수|제목\n본문|내용\n댓글|닉네임|시각|추천수|내용\n대댓글|닉네임|시각|추천수|내용\n추천은 숫자, 닉네임 고정. 대댓글은 원댓글 바로 아래.'
+    2:'별지|연락|날짜\n발신자|HH:mm|종류|내용\n종류는 문자·DM·전화 중 하나. 전화는 부재중 횟수.',
+    3:'별지|커뮤니티|게시판명|날짜\n글|닉네임|시각|추천수|제목\n본문|내용\n댓글|닉네임|시각|추천수|내용\n대댓글|닉네임|시각|추천수|내용\n추천은 숫자, 닉네임 고정. 대댓글은 원댓글 바로 아래.',
+    4:'별지|캐릭터폰|소유자|날짜|HH:mm\n앱|시각|상대 또는 제목|내용\n앱은 메시지·통화·검색·메모·앨범·일정·임시저장·휴지통. 별도 요청 없으면 앱마다 1건 이상 총 10~14건, 앱별 최신순. 앨범은 장면 묘사, 임시저장은 미전송 문구, 휴지통은 지운 원문. URL·실제 전화번호 금지.'
   }
   function request73(n,topic,content){
     if(!compact73||!brief73[n])return prompt69(n,topic,content)
-    return '[이번 턴만 본편 정지. 사용자 대행 금지. 현재 장면 기준 극중 기록만 text 코드블록 하나로.\n'+content+
-      (topic?'\n우선 요청: '+topic:'')+'\n종류와 행 표시는 유지하고 값만 채워. 값 안에 | 금지.\n'+brief73[n]+
-      '\n다음 턴 본편 복귀. 비밀은 접한 인물만 알고 소문은 미확정.]'
+    return '[이번 턴만 본편 정지. 사용자 대행 금지. 장면 계획·HUD·해설 생략. 현재 장면 기록만 text 코드블록 하나로.\n'+content+
+      (topic?'\n우선 요청: '+topic:'')+'\n형식 유지, 한 행 한 줄. 값에 | 금지.\n'+brief73[n]+
+      '\n다음 턴 본편 복귀. 비밀은 접한 인물만, 소문은 미확정.]'
   }
 
 
@@ -5086,9 +5111,10 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
     },'bj73-compact')
     function updateBrief(){
       briefToggle.hidden=!brief73[index]
+      briefToggle.setAttribute('aria-label',meta69[index][0]+' 짧은 형식 지침 (모든 단축어에 공통 적용)')
       briefToggle.setAttribute('aria-pressed',String(compact73))
       briefToggle.replaceChildren(node('span','','짧은 형식 지침'),node('b','',compact73?'켜짐':'꺼짐'))
-      briefToggle.title='본편에 넣는 형식 안내만 줄여요. 출력이 어긋나면 끄고 기존 지침을 쓸 수 있어요.'
+      briefToggle.title='모든 단축어의 형식 설명을 줄여요. 모델의 추론 설정은 유지해요. 형식이 어긋나면 꺼 주세요.'
     }
     const theme72=button('',openThemes72,'bj72-pick')
     function displayTheme72(){
@@ -6903,7 +6929,7 @@ html[bj-reader] [data-component=MessageContent] .bj69-deck[data-raw]+:is(pre,div
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.23.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.23.1'))
     }
     function observeHidden(){
       let rounds=0
