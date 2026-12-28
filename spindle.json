@@ -1,11 +1,11 @@
 {
-  "version": "5.23.1",
+  "version": "5.23.3",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "별지 내비게이션 · 5.23.1 · 캐릭터 폰과 받은 연락에 짧은 형식 지침 추가, 작가 메모 배경 수정",
+  "description": "별지 내비게이션 · 5.23.3 · 사이트명으로 시작하는 커뮤니티 카드와 단축어 형식 인식 개선, 메시지 확대 편집과 저장 보완",
   "permissions": [
     "chats",
     "characters"
