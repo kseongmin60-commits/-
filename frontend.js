@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.25.0. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.26.0. Local UI only. Uses the host's own router and editors.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -171,7 +171,7 @@ html[bj-active] [data-component=LandingPageTabs]:has(>.bj-view-toggle[aria-expan
 @media(max-height:510px){html[bj-active] #bj-tray{max-height:calc(100dvh - 10px)}}
 
 /* 5.1 – room only. No changes to the user's stored theme. */
-html[bj-reader]{--bj51-paw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Ccircle%20cx%3D%229.4%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2214.6%22%20cy%3D%225.9%22%20r%3D%222.35%22%2F%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2210%22%20r%3D%222.25%22%2F%3E%3Cpath%20d%3D%22M12%2010c-2.8%200-6.7%204.7-6.7%207.4%200%202.5%202%203.4%204.3%202.8a10%2010%200%200%201%204.8%200c2.3.6%204.3-.3%204.3-2.8C18.7%2014.7%2014.8%2010%2012%2010Z%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:64.3px;--bj63-icon:#adb2bb}
+html[bj-reader]{--bj80-send:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020V4M4.8%2011.2%2012%204l7.2%207.2%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.45%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");--b5-top:max(env(safe-area-inset-top,0px),var(--app-interactive-safe-top,0px));--b5-line:var(--by4-edge,var(--bj-line));--b5-bg:var(--by4-paper,var(--bj-paper));--b5-ink:var(--by4-ink,var(--bj-fg));--b5-quiet:var(--by4-soft,var(--bj-mid));--b5-hot:var(--by4-accent,var(--bj-hot));--b5-font:var(--by4-f,system-ui,sans-serif);--b5-h:64.3px;--bj63-icon:#adb2bb}
 html[bj-reader][bj-mobile] [data-app-root]{padding-top:var(--b5-top)!important}
 html[bj-reader] #bj-head{top:var(--b5-top);background:var(--b5-bg);box-shadow:0 5px 22px #10172e0c;transition:opacity .15s,transform .18s}
 html[bj-reader]:not([bj-peek]) #bj-head{visibility:hidden!important;opacity:0;pointer-events:none!important;transform:translateY(-110%)}
@@ -243,7 +243,7 @@ ${toolsRowCSS} > [class*=sendBtnShell]{grid-area:3 / 4 / 4 / 5!important;justify
 ${toolsRowCSS} > [class*=sendBtnShell] > button{position:relative!important;width:28px!important;height:28px!important;min-height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;overflow:visible!important;display:grid!important;place-items:center!important}
 /* The native hold, queue, spinner and stop graphics stay in place. */
 ${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])) > svg{display:none!important}
-${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])):before{content:"";display:block!important;width:16px;height:16px;pointer-events:none;background:currentColor;-webkit-mask:var(--bj51-paw) center/contain no-repeat;mask:var(--bj51-paw) center/contain no-repeat}
+${toolsRowCSS} > [class*=sendBtnShell] > button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]) > span[class*=sendBtnIcon]:has(> svg:not([class*=sendBtnSpinner],[class*=loader],[class*=playlist])):before{content:"";display:block!important;width:16px;height:16px;pointer-events:none;background:currentColor;-webkit-mask:var(--bj80-send) center/contain no-repeat;mask:var(--bj80-send) center/contain no-repeat}
 @media(max-height:440px){${toolsRowCSS}{padding-top:1px!important;padding-bottom:2px!important;row-gap:0!important;grid-template-rows:26px auto 34px!important}${toolsRowCSS} > .bj5-pair{height:26px!important}}
 ${inputCSS} > [data-composer-popover][bj5-float]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:absolute!important;inset:auto 0 calc(100% + 6px)!important;width:100%!important;max-height:55dvh!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;background:var(--b5-bg)!important;border-radius:21px!important;color:var(--b5-ink)!important;border:1px solid var(--b5-line)!important;z-index:50!important;box-shadow:0 16px 64px #0c12372b!important;pointer-events:auto!important;font-family:var(--b5-font)!important}
 ${inputCSS} > [data-composer-popover][bj5-float][popover]{position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,450px)!important;max-width:calc(100vw - 22px)!important;max-height:min(74dvh,570px)!important;height:fit-content!important}
@@ -1157,8 +1157,7 @@ ${toolsRowCSS} > [class*=sendBtnShell] > button[class*=sendBtnStop]{
 }
 ${toolsRowCSS} > [class*=sendBtnShell] > button[class*=sendBtnStop] > :is(svg,span){display:none!important}
 ${toolsRowCSS} > [class*=sendBtnShell] > button[class*=sendBtnStop]::before{
-  content:""!important;display:block!important;width:16px!important;height:16px!important;pointer-events:none;
-  background:currentColor!important;-webkit-mask:var(--bj51-paw) center/contain no-repeat!important;mask:var(--bj51-paw) center/contain no-repeat!important
+  content:""!important;display:block!important;width:11px!important;height:11px!important;pointer-events:none;background:currentColor!important;border-radius:2px!important
 }
 html[bj-active] #bj-tray:has(>.bj63-stop){
   inset:0;margin:auto;width:min(304px,calc(100% - 40px));height:fit-content;max-height:calc(100dvh - 20px);
@@ -1484,13 +1483,13 @@ html[bj-active] .bj77-font option{color:var(--bj-fg);background:var(--bj-paper)}
 html:root[bj77-face] body,html:root[bj77-face] body :is(button,input,textarea,select,option,h1,h2,h3,label,[data-app-root],[data-component=MessageContent]){font-family:var(--by4-f)!important}
 ${toolsRowCSS} > button.bj78-camera{
  grid-area:3/1/4/2!important;align-self:center!important;justify-self:start!important;position:relative!important;display:inline-grid!important;place-items:center!important;
- width:29px!important;height:29px!important;min-height:0!important;min-width:0!important;margin:0 0 0 108px!important;padding:0!important;
+ width:25.6px!important;height:25.6px!important;min-height:0!important;min-width:0!important;margin:0 0 0 106.8px!important;padding:0!important;
  flex:none!important;box-sizing:border-box!important;z-index:2;cursor:pointer;touch-action:manipulation;
  color:var(--by4-deep,var(--b5-hot))!important;background:var(--by4-hero,var(--bj-tint))!important;
  box-shadow:none!important;border-radius:50%!important;border:0!important;-webkit-tap-highlight-color:transparent
 }
-${toolsRowCSS} > button.bj78-camera::after{content:""!important;position:absolute!important;inset:-6px -5px -6px -4px!important}
-${toolsRowCSS} > button.bj78-camera>svg{display:block!important;width:18px!important;height:18px!important;stroke-width:1.85!important;pointer-events:none}
+${toolsRowCSS} > button.bj78-camera::after{content:""!important;position:absolute!important;inset:-8px -6px -8px -4px!important}
+${toolsRowCSS} > button.bj78-camera>svg{display:block!important;width:15px!important;height:15px!important;stroke-width:1.8!important;pointer-events:none}
 ${toolsRowCSS} > button.bj78-camera:is(:active,[aria-pressed=true]){color:var(--by4-on,var(--bj-paper))!important;background:var(--by4-accent,var(--bj-hot))!important}
 ${toolsRowCSS} > button.bj51-model{max-width:max(0px,calc(100% - 146px))!important;min-width:0!important;overflow:hidden!important}
 ${toolsRowCSS} > button.bj69-magic:after{right:-5px!important}
@@ -1577,6 +1576,116 @@ html[bj-active] #bj-page .bj79 .bj79-record summary .bj79-words span{font-size:1
 #bj-page .bj79 .bj79-words em{display:inline-block;vertical-align:1px;white-space:nowrap}
 #bj-page .bj79 .bj79-record summary:active{background:var(--wash)}
 #bj-page .bj79 [hidden]{display:none!important}
+
+/* Both amounts travel with the same receipt and are always legible together. */
+#bj-page .bj79 .bj80-price{display:flex;flex-direction:column;align-items:flex-end;gap:3px;line-height:1.35;text-align:right;max-width:36%;overflow-wrap:anywhere}
+#bj-page .bj79 .bj80-price small{font-size:11.5px;letter-spacing:-.01em;font-weight:450;color:var(--sub)}
+#bj-page .bj79 .bj80-usd{display:block;color:var(--sub);font-size:13px;margin-top:-1px}
+#bj-page .bj79-summary small{word-break:keep-all}
+#bj-page .bj79 .bj79-main strong{letter-spacing:-.035em}
+#bj-page .bj79 .bj79-list h2{row-gap:1px}
+#bj-page .bj79 .bj79-list h2 span+span{margin-left:auto}
+#bj-page .bj79 .bj79-summary{padding:14px 16px}
+#bj-page .bj79 .bj79-tokens{margin-top:10px;padding-top:9px}
+#bj-page .bj79 .bj79-tokens+small{margin-top:8px}
+#bj-page .bj79 .bj79-summary small+small{margin-top:1px}
+#bj67-paper .bj67-head{padding:9px 8px 0}
+#bj67-paper .bj67-head strong{overflow-wrap:anywhere;max-width:100%}
+#bj67-paper .bj80-fxhint{font-variant-numeric:tabular-nums}
+html[bj-active] .bj80-choices{display:flex;gap:2px;align-items:center;padding:3px;background:var(--by4-muted-bg,var(--bj-tint));border:1px solid var(--by4-line,var(--bj-line));border-radius:11px}
+html[bj-active] body :is(#bj-page,#bj52-slide) .bj80-choices button{
+ color:var(--by4-soft,var(--bj-mid));font:500 13px/1.3 var(--by4-f,system-ui,sans-serif);background:transparent;padding:6px 14px;min-height:31px;border:0;border-radius:8px;min-width:58px;touch-action:manipulation
+}
+html[bj-active] body :is(#bj-page,#bj52-slide) .bj80-choices button[aria-pressed=true]{
+ background:var(--by4-paper,var(--bj-paper));color:var(--by4-ink,var(--bj-fg));font-weight:700;box-shadow:0 1px 3px #12181e16
+}
+html:root[bj80-mono]{
+ --by4-sheet:#f8f8f6!important;--by4-paper:#fff!important;--by4-muted-bg:#eeefec!important;--by4-hero:#e9ece8!important;
+ --by4-ink:#222522!important;--by4-soft:#555e5a!important;--by4-faint:#67716a!important;--by4-edge:#d9dcd7!important;--by4-line:#e3e6e2!important;
+ --by4-accent:#232c28!important;--by4-deep:#1e2924!important;--by4-on:#fff!important;--by4-ink-btn:#252c29!important;--by4-ring:#76857c!important;
+ --by4-aqua:#e5ede9!important;--by4-teal:#365b50!important;--by4-dialogue:#345749!important;--by4-control:#d6dbd6!important;
+ --by4-selection:#d9e5db!important;--by4-ticket:#fff!important;--by4-stripe:#54625a!important;--by4-a-rgb:35,44,40!important;
+ --by4-shade:rgba(18,26,20,.038)!important;--by4-ticket-shadow:rgba(18,26,20,.075)!important;
+}
+html:root[bj80-mono][data-theme-mode=dark]{
+ --by4-sheet:#151716!important;--by4-paper:#1e211f!important;--by4-muted-bg:#292d2a!important;--by4-hero:#303732!important;
+ --by4-ink:#eff1ed!important;--by4-soft:#b9c0ba!important;--by4-faint:#a2ada6!important;--by4-edge:#393f3b!important;--by4-line:#303632!important;
+ --by4-accent:#e2eae4!important;--by4-deep:#f2f6f2!important;--by4-on:#19201c!important;--by4-ink-btn:#e6eee7!important;--by4-ring:#92aa9e!important;
+ --by4-aqua:#233a31!important;--by4-teal:#accebd!important;--by4-dialogue:#bdd7c8!important;--by4-control:#414843!important;
+ --by4-selection:#3a5347!important;--by4-ticket:#232723!important;--by4-stripe:#adbbb2!important;--by4-a-rgb:226,234,228!important;
+ --by4-shade:rgba(0,0,0,.075)!important;--by4-ticket-shadow:rgba(0,0,0,.14)!important;
+}
+html:root[bj80-mono],html:root[bj80-mono] :is(body,[data-app-root],[data-lumiverse-surface=viewport-drawer],[data-liquid-glass-surface],[role=dialog],.lmb-root,#bj-head,#bj-page,#bj-bar){
+ --lumiverse-bg:var(--by4-sheet)!important;--lumiverse-bg-deep:var(--by4-sheet)!important;--lumiverse-bg-elevated:var(--by4-paper)!important;--lumiverse-bg-panel:var(--by4-paper)!important;
+ --lumiverse-text:var(--by4-ink)!important;--lumiverse-text-secondary:var(--by4-soft)!important;--lumiverse-text-muted:var(--by4-faint)!important;
+ --lumiverse-primary:var(--by4-accent)!important;--lumiverse-accent:var(--by4-accent)!important;--lumiverse-primary-rgb:var(--by4-a-rgb)!important;
+ --lumiverse-primary-contrast:var(--by4-on)!important;--lumiverse-border:var(--by4-line)!important;--lumiverse-border-neutral:var(--by4-line)!important;
+ --lumiverse-fill:var(--by4-muted-bg)!important;--lumiverse-card-bg:var(--by4-paper)!important;
+ --bj-bg:var(--by4-sheet)!important;--bj-paper:var(--by4-paper)!important;--bj-line:var(--by4-line)!important;--bj-mid:var(--by4-soft)!important;
+ --bj-fg:var(--by4-ink)!important;--bj-brand:var(--by4-accent)!important;--bj-hot:var(--by4-accent)!important;--bj-tint:var(--by4-muted-bg)!important
+}
+html:root[bj80-mono] body,html:root[bj80-mono] [data-app-root]{background-color:var(--by4-sheet)!important;color:var(--by4-ink)}
+html:root[bj80-mono] #bj-logo:before,html:root[bj80-mono] [data-component=LandingPageMain] [class*=emptyState]::before,
+html:root[bj80-mono] #bj-page .bj-empty h2::before,html:root[bj80-mono] body #bj-page>section>.bj-quick>button.bj-tile::before{display:none!important;content:none!important}
+html:root[bj80-mono] #bj-head{background:var(--by4-sheet)!important;border:0;box-shadow:none}
+html:root[bj80-mono] #bj-head #bj-logo{font-size:15px;letter-spacing:-.02em;color:var(--by4-ink)}
+html:root[bj80-mono] #bj-bar{background:var(--by4-paper)!important;border-color:var(--by4-line);box-shadow:none!important}
+html:root[bj80-mono] #bj-bar button{position:relative;background:none;border-radius:0;color:var(--by4-faint);font-weight:500}
+html:root[bj80-mono] #bj-bar button>svg{width:21px;height:21px;fill:none!important}
+html:root[bj80-mono] #bj-bar button[aria-current=page]{color:var(--by4-ink);font-weight:700}
+html:root[bj80-mono] #bj-bar button[aria-current=page]::before{content:"";position:absolute;top:0;width:27px;height:2px;border-radius:3px;background:currentColor}
+html:root[bj80-mono][bj-active] body #bj-page>section>.bj-quick>button.bj-tile{
+ height:auto;min-height:50px!important;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px!important;
+ background:var(--by4-paper)!important;color:var(--by4-ink)!important;border:1px solid var(--by4-edge)!important;box-shadow:none;border-radius:12px;font-size:14px
+}
+html:root[bj80-mono][bj-active] body #bj-page>section>.bj-quick>button.bj-tile>svg{display:block;width:17px;height:17px}
+html:root[bj80-mono] #bj-page .bj-grid button.bj-tile{font-size:15px}
+html:root[bj80-mono] #bj-page .bj79-summary{background:var(--by4-paper);border:1px solid var(--by4-line);border-radius:15px}
+html:root[bj80-mono] #bj-page .bj79-summary .bj79-main>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;min-width:0}
+html:root[bj80-mono] #bj-page .bj79-main>div:first-child>span:first-child{flex:0 0 100%;color:var(--by4-soft)}
+html:root[bj80-mono] #bj-page .bj79-summary .bj79-main strong{font-size:clamp(21px,6.3vw,26px);font-weight:720}
+html:root[bj80-mono] #bj-page .bj79-summary .bj80-usd{font-size:12px}
+html:root[bj80-mono] #bj-page .bj79-summary small{color:var(--by4-soft);font-size:11.5px}
+html:root[bj80-mono] #bj-page .bj79-tokens{border-top-color:var(--by4-line);color:var(--by4-soft)}
+html:root[bj80-mono] #bj-page .bj79-tokens b{color:var(--by4-ink)}
+html:root[bj80-mono] #bj-page .bj79 .bj79-period{background:var(--by4-muted-bg);border-radius:11px}
+html:root[bj80-mono] #bj-page .bj79 .bj79-period button{border-radius:8px}
+html:root[bj80-mono] #bj-page .bj79-record .bj79-words em{color:var(--by4-teal);background:var(--by4-aqua)}
+html:root[bj80-mono] #bj-page .bj79 label select{border-radius:10px!important}
+html:root[bj80-mono] #bj67-paper{--ivory:var(--by4-ticket)!important;--muted:var(--by4-soft)!important;--red:var(--by4-accent)!important;--brown:var(--by4-ink)!important;--rule:var(--by4-edge)!important}
+html:root[bj80-mono] #bj67-paper .bj67-head{padding-top:11px}
+/* Keep native hold and spinner behavior. Only replace the idle glyph. */
+${toolsRowCSS} > [class*=sendBtnShell]>button:not([class*=sendBtnHold]){border-radius:11px!important;box-shadow:none!important}
+${toolsRowCSS} > [class*=sendBtnShell]>button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing]){
+ background:var(--by4-ink-btn,var(--lumiverse-primary,#21312b))!important;color:var(--by4-on,var(--lumiverse-primary-contrast,#fff))!important
+}
+${toolsRowCSS} > [class*=sendBtnShell]>button:not([aria-busy=true],[class*=sendBtnStop],[class*=sendBtnHold],[class*=sendBtnQueueing])>span[class*=sendBtnIcon]::before{width:19px!important;height:19px!important}
+${toolsRowCSS} > [class*=sendBtnShell]>button[class*=sendBtnStop]{background:var(--by4-ink-btn,var(--lumiverse-primary,#26312a))!important;width:31px!important;height:31px!important}
+${toolsRowCSS} > [class*=sendBtnShell]::before{display:none!important}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")}{
+ background:var(--by4-paper)!important;border:1px solid var(--by4-edge)!important;border-radius:16px!important;box-shadow:0 2px 10px var(--by4-shade)!important;
+ padding:5px 10px 9px!important;--bj67-rule:var(--by4-line)!important;
+}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")}:focus-within{border-color:var(--by4-ring)!important}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} > button:is(.bj59-stars,.bj67-quotes,.bj69-magic,.bj78-camera){
+ color:var(--by4-ink)!important;background:var(--by4-muted-bg)!important;border:1px solid transparent!important;border-radius:9px!important;box-shadow:none!important
+}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} > button:is(.bj59-stars,.bj67-quotes,.bj69-magic,.bj78-camera):is(:active,[aria-pressed=true],[aria-expanded=true]){
+ color:var(--by4-on)!important;background:var(--by4-ink-btn)!important
+}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} > button.bj51-model{border-radius:10px!important;border:1px solid var(--by4-line)!important;height:29px!important;color:var(--by4-soft)!important}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} > .bj5-pair button{color:var(--by4-soft)!important}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} > .bj5-pair button.bj52-books[data-bj-count]{color:var(--by4-teal)!important;background:var(--by4-aqua)!important;border-radius:9px!important}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} > :is(textarea[name=chat-message],div:has(>textarea[name=chat-message])){border-color:var(--by4-line)!important}
+${toolsRowCSS.replace("html","html:root[bj80-mono]")} textarea[name=chat-message]{background:transparent!important;color:var(--by4-ink)!important}
+#bj-tray .bj63-model .bj80-price{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+#bj-tray .bj63-model .bj80-price small{font-weight:400}
+html:root[bj80-mono] #bj67-paper .bj67-body{border-radius:13px;padding:10px 16px 14px}
+html:root[bj80-mono] #bj67-paper .bj67-head{padding:4px 15px 0}
+html:root[bj80-mono] #bj67-paper .bj67-head strong{max-width:100%;font-size:16px}
+html:root[bj80-mono] #bj67-paper .bj67-body::before,html:root[bj80-mono] #bj-tray .bj63-bill::before,html:root[bj80-mono] #bj67-paper::after,html:root[bj80-mono] #bj-tray .bj63-bill::after{display:none!important}
+html:root[bj80-mono] #bj-tray .bj63-bill{padding-top:12px}
+html:root[bj80-mono] #bj67-paper .bj67-rows{border-block:1px solid var(--by4-line)}
 
 /* Native persona picker, list and grid. The host owns filtering, selection and keyboard controls. */
 ${inputCSS} > [data-composer-popover][bj5-float][bj77-picker], html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[class*=createPopoverWrapper]){
@@ -1734,6 +1843,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     let saved
     try{saved=JSON.parse(localStorage.getItem(key77))}catch{}
     return {
+      theme:saved?.theme==='host'?'host':'mono',
       face:letters77.some(a=>a[0]===saved?.face)?saved.face:'host'}
   }
   let look77=read77()
@@ -1748,7 +1858,9 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     }else{
       root.removeAttribute('bj77-face');override77.textContent=''
     }
+    root.toggleAttribute('bj80-mono',look77.theme==='mono')
     for(const sel of all('.bj77-appearance select'))sel.value=look77.face
+    for(const el of all('.bj80-choices button'))el.setAttribute('aria-pressed',String(look77.theme===el.dataset.theme))
   }
   function save77(patch){
     look77={...look77,...patch}
@@ -1774,10 +1886,20 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     heading.append(label)
     const warn=node('small','bj77-error','저장 공간이 막혀 있어 이번 화면에만 적용돼요.')
     warn.hidden=true;warn.setAttribute('role','status')
-    box.append(heading,warn)
+    const themes=node('div','bj77-head bj80-themes'),choices=node('div','bj80-choices')
+    choices.setAttribute('role','group');choices.setAttribute('aria-label','화면 테마')
+    for(const [theme,name] of [['host','기존'],['mono','모노']]){
+      const pick=button(name,()=>save77({theme}))
+      pick.dataset.theme=theme
+      pick.setAttribute('aria-pressed',String(look77.theme===theme))
+      choices.append(pick)
+    }
+    themes.append(node('strong','','화면 테마'),choices)
+    box.append(themes,heading,warn)
     return box
   }
   function storage77(event){
+    if(event.key===keyFX80||event.key===null)fx80=readFX80()
     if(event.key!==null&&event.key!==key77)return
     look77=read77();apply77()
   }
@@ -1814,7 +1936,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   for(const ev of ['pointerdown','mousedown','dblclick'])logo.addEventListener(ev,e=>e.stopPropagation())
   page.hidden=head.hidden=bar.hidden=true
   paths.usage='M6 3.5h12A1.5 1.5 0 0 1 19.5 5v16L16 19l-4 2-4-2-3.5 2V5A1.5 1.5 0 0 1 6 3.5ZM8 8h8M8 12h3m3 0h2M8 15.5h3m3 0h2'
-  const tabs=[['home','홈',home],['room','대화방',latest],['usage','이용내역',usage79],['settings','설정',settings]]
+  const tabs=[['home','홈',home],['room','대화방',latest],['settings','설정',settings],['usage','이용내역',usage79]]
   for(const [id,name,fn] of tabs){
     const b=button('',fn)
     b.dataset.tab=id
@@ -2010,7 +2132,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     let before=false,searching=false
     function filter(){
       const s=tidy(field.value)
-      appearance.hidden=!!s&&!tidy('화면 폰트 글꼴 고운바탕 고운돋움 동글 IBM Plex Sans KR font').includes(s)
+      appearance.hidden=!!s&&!tidy('모노 테마 mono theme 화면 폰트 글꼴 고운바탕 고운돋움 동글 IBM Plex Sans KR font').includes(s)
       let total=appearance.hidden?0:1
       for(const {block,cap,more,n} of sections){
         let matches=0
@@ -2377,16 +2499,16 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
   // Full pages include the otherwise omitted rerolls. extra.usage is the
   // projection of the selected version, never an additional transaction.
-  function addBill63(t,m){
+  function addBill63(t,m,room){
     const x=m.extra||{}
-    if(m.is_user||m.is_system||['user','system'].includes(m.role)||['user','system'].includes(x.spindle_role)||x._loom_inject)return
+    if(m.is_user||m.is_system||['user','system','tool'].includes(m.role)||['user','system','tool'].includes(x.spindle_role)||x._loom_inject||x.greeting||x.is_greeting||x.type==='greeting')return
     const active=Number.isSafeInteger(m.swipe_id)&&m.swipe_id>=0?m.swipe_id:0
     const variants=Array.isArray(m.swipes)?m.swipes:[]
     const per=Array.isArray(x.usageBySwipe)?x.usageBySwipe:null
     const generations=Array.isArray(x.generationMetricsBySwipe)?x.generationMetricsBySwipe:null
     const count=Math.max(1,variants.length,per?.length||0,generations?.length||0)
     for(let i=0;i<count;i++){
-      const selected=i===active||(!per&&active>=count&&i===0)
+      const selected=i===active||(active>=count&&i===0)
       const usage=per?per[i]:selected?x.usage:null
       const metrics=generations?generations[i]:selected?x.generationMetrics:null
       const content=variants[i]||(selected?m.content:'')
@@ -2394,9 +2516,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       // Treat it as missing data, not as a free or nonexistent generation.
       if(!usage&&!metrics&&(x.greeting||x.is_greeting||x.type==='greeting'||(!content?.trim?.()&&variants[i]!==null)))continue
       const rec=metrics61({extra:{usage,generationMetrics:metrics}})
-      const label=metrics?.model||usage?.provider_raw?.model||x.model
+      const label=metrics?.model||usage?.provider_raw?.model||usage?.model||(selected?x.model:'')
+      if(!label&&!metrics&&!usage)continue
       const key=typeof label==='string'&&label.trim()?label.trim().slice(0,150):'모델 미기록'
-      if(!t.models.has(key))t.models.set(key,{count:0,sum:0,known:0})
+      if(!t.models.has(key))t.models.set(key,{count:0,sum:0,known:0,won:0,est:0})
       const group=t.models.get(key)
       group.count++;t.count++
       if(i>0)t.rerolls++
@@ -2405,7 +2528,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         t[k].sum+=rec[k];t[k].known++
       }
       if(rec.cost!=null){
+        const fx=receiptFX80(room,m,i,usage,metrics)
         group.known++;group.sum+=rec.cost
+        t.won+=rec.cost*fx.rate;group.won+=rec.cost*fx.rate
+        if(fx.estimated&&rec.cost>0){t.est++;group.est++}
       }
     }
   }
@@ -2422,6 +2548,12 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const count=v=>v.toLocaleString('ko-KR')
     const amount=v=>v==null?'미기록':v>0&&v<1e-8?'< $0.00000001':'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8})
     const money=x=>amount(x.priced?x.cost:null)
+    const krw=x=>won80(x.priced?x.won:null,x.est>0)
+    function priceTag(c,w,est){
+      const b=node('b',c==null?'bj79-na':'bj80-price',c==null?'미기록':won80(w,est))
+      if(c!=null)b.append(node('small','',amount(c)))
+      return b
+    }
     const plus9=32400000, day=86400000
     const stamp=ms=>Number.isFinite(ms)&&ms>0&&ms<253402268400000?new Date(ms+plus9).toISOString():''
     const dateKey=n=>stamp(Date.now()-n*day).slice(0,10)
@@ -2475,6 +2607,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const bottom=node('details','bj79-how')
     bottom.append(node('summary','','집계 기준'),node('p','','최근 대화방 목록에서 조회 가능한 저장 응답과 리롤을 집계해요. 사용자 입력, 시스템 메시지, 첫 인사, 삭제된 응답, 별도 요약·캐시 유지 호출은 제외해요. 분기된 방에 복사된 기록은 방마다 집계될 수 있어요.'))
     bottom.append(node('p','','비용은 응답에 남은 달러 금액만 더해요. 미기록은 0달러와 구별하며 실제 결제 내역과 차이가 날 수 있어요. 캐시 읽기는 입력에, 추론은 출력에 포함돼요. 리롤 시각이 없으면 원본 시각을 표시하고 별도로 알려 드려요.'))
+    bottom.append(node('p','','원화는 각 응답의 달러 비용에 해당 영수증 환율을 곱해 합산한 뒤 소수 둘째 자리까지 표시해요. ≈는 당시 환율이나 리롤 시각이 없는 추정액을 포함해요. 이전 기록은 업데이트 당시 설정값으로 환산해요. 시세를 실시간으로 조회하지 않아요.'))
     body.append(top,dates,range,filterBox,summary,status,tabs,list,more,bottom)
     function filters(){
       const names=new Map()
@@ -2501,8 +2634,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const n=Math.max(versions.length,usages?.length||0,gens?.length||0,1)
       for(let i=0;i<n;i++){
         const selected=i===active||(active>=n&&i===0)
-        const usage=usages?.[i]??(selected?x.usage:null)
-        const metrics=gens?.[i]??(selected?x.generationMetrics:null)
+        const usage=usages?usages[i]:selected?x.usage:null
+        const metrics=gens?gens[i]:selected?x.generationMetrics:null
         const raw=usage?.provider_raw||{}
         const model=clean(metrics?.model)||clean(raw.model)||clean(usage?.model)||(selected?clean(x.model):'')
         const text=versions[i]??(selected?m.content:'')
@@ -2510,18 +2643,19 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         const rec=metrics61({extra:{usage,generationMetrics:metrics}})
         const own=stamp(millis54(m.swipe_dates?.[i]))
         const iso=own||stamp(millis54(m.send_date))||stamp(millis54(m.created_at))
-        out.push({room,model:model||'모델 미기록',provider:clean(metrics?.provider)||clean(raw.provider),preset:clean(metrics?.presetName),
+        const fx=receiptFX80(room.id,m,i,usage,metrics)
+        out.push({room,fx,won:num(rec.cost)==null?null:rec.cost*fx.rate,model:model||'모델 미기록',provider:clean(metrics?.provider)||clean(raw.provider),preset:clean(metrics?.presetName),
           iso,day:iso.slice(0,10),time:iso.slice(11,19),approx:i>0&&!own,slot:i,
           input:num(rec.input),output:num(rec.output),cost:num(rec.cost),cached:num(rec.cached),reasoning:num(rec.reasoning),visible:num(rec.visible),
           duration:num(metrics?.durationMs)})
       }
     }
     function totals(){
-      return {n:0,cost:0,priced:0,input:0,output:0,withIn:0,withOut:0,cached:0,withCache:0,reasoning:0,withReason:0,retries:0}
+      return {n:0,cost:0,won:0,est:0,priced:0,input:0,output:0,withIn:0,withOut:0,cached:0,withCache:0,reasoning:0,withReason:0,retries:0}
     }
     function add(t,v){
       t.n++;if(v.slot)t.retries++
-      if(v.cost!=null){t.priced++;t.cost+=v.cost}
+      if(v.cost!=null){t.priced++;t.cost+=v.cost;t.won+=v.won;if(v.fx.estimated&&v.cost>0)t.est++}
       if(v.input!=null){t.withIn++;t.input+=v.input}
       if(v.output!=null){t.withOut++;t.output+=v.output}
       if(v.cached!=null){t.withCache++;t.cached+=v.cached}
@@ -2548,7 +2682,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       }
       const main=node('div','bj79-main')
       const moneyBox=node('div')
-      moneyBox.append(node('span','','기록된 비용'),node('strong','',money(sum)))
+      moneyBox.append(node('span','','기록된 비용'),node('strong','',krw(sum)))
+      if(sum.priced)moneyBox.append(node('span','bj80-usd',money(sum)))
       const sumCount=node('div')
       sumCount.append(node('b','',count(sum.n)+'건'),node('span','',sum.retries?'리롤 '+count(sum.retries)+'건 포함':'저장 응답'))
       main.append(moneyBox,sumCount)
@@ -2557,14 +2692,18 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         const box=node('div');box.append(node('span','',k),node('b','',n?count(value):'—'));sub.append(box)
       }
       summary.replaceChildren(main,sub)
-      if(sum.n>sum.priced)summary.append(node('small','','금액 미기록 '+count(sum.n-sum.priced)+'건은 합계에서 제외'))
-      if([sum.withIn,sum.withOut,sum.withCache].some(v=>v>0&&v<sum.n))summary.append(node('small','','토큰은 각 항목에 기록이 있는 응답만 합산'))
+      const notes=[]
+      if(sum.est)notes.push('≈ 추정액 '+count(sum.est)+'건 포함')
+      if(sum.n>sum.priced)notes.push('금액 미기록 '+count(sum.n-sum.priced)+'건 제외')
+      if(notes.length)summary.append(node('small','',notes.join(' · ')))
+      if(!fx80.saved)summary.append(node('small','','기기에 환율 내역을 저장하지 못했어요.'))
+      if([sum.withIn,sum.withOut,sum.withCache].some(v=>v>0&&v<sum.n))summary.append(node('small','','토큰은 기록이 있는 응답만 합산'))
       series=Array.from(groups.values())
       if(mode==='time'){
         const compare=(a,b)=>!a?(!b?0:1):!b?-1:(a<b?-1:a>b?1:0)*(sortNew?-1:1)
         series.sort((a,b)=>compare(a.key,b.key))
         for(const g of series)g.rows.sort((a,b)=>compare(a.iso,b.iso)||(sortNew?b.slot-a.slot:a.slot-b.slot))
-      }else series.sort((a,b)=>b.t.cost-a.t.cost||b.t.n-a.t.n)
+      }else series.sort((a,b)=>b.t.won-a.t.won||b.t.priced-a.t.priced||b.t.n-a.t.n)
       drawList(reversed)
     }
     function row79(v){
@@ -2576,7 +2715,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const label=node('span','',shortName(v.model))
       if(v.slot)label.prepend(node('em','','리롤'))
       words.append(title,label)
-      toggle.append(time,words,node('b',v.cost==null?'bj79-na':'',amount(v.cost)),icon('bj53Down'))
+      toggle.append(time,words,priceTag(v.cost,v.won,v.fx.estimated),icon('bj53Down'))
       detail.append(toggle)
       detail.addEventListener('toggle',()=>{
         if(!detail.open||detail.children.length>1)return
@@ -2592,7 +2731,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         if(v.duration!=null)pair('생성 시간',(v.duration/1000).toFixed(1)+'초')
         for(const [k,n] of [['입력',v.input],['캐시 읽기',v.cached],['출력',v.output],['추론',v.reasoning],['본문 출력',v.visible]])pair(k,n==null?'미기록':count(n)+' 토큰')
         if(v.input>0&&v.cached!=null)pair('캐시 적중률',cacheRate79(v))
-        if(v.cost!=null)pair('기록 비용',amount(v.cost))
+        if(v.cost!=null){
+          pair('기록 비용',amount(v.cost));pair('원화 환산',won80(v.won,v.fx.estimated))
+          pair('적용 환율',fxLabel80(v.fx))
+        }
         info.append(data,button('대화방 열기',()=>route('/chat/:chatId',{chatId:v.room.id}),'bj79-go'))
         detail.append(info)
       })
@@ -2614,7 +2756,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
             const d=new Date(g.key+'T00:00:00Z')
             date=(g.key===dateKey(0)?'오늘 · ':g.key===dateKey(1)?'어제 · ':'')+g.key.replaceAll('-','.')+' ('+'일월화수목금토'[d.getUTCDay()]+')'
           }
-          h.append(node('span','',date),node('span','',count(g.t.n)+'건 · '+money(g.t)));fragment.append(h)
+          h.append(node('span','',date),node('span','',count(g.t.n)+'건 · '+(g.t.priced?krw(g.t)+' · ':'')+money(g.t)));fragment.append(h)
           for(const v of g.rows.slice(0,left))fragment.append(row79(v))
           left-=g.rows.length
         }else{
@@ -2626,7 +2768,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
           },'bj79-group')
           const words=node('div','bj79-words')
           words.append(node('strong','',title),node('span','',count(g.t.n)+'건'+(g.t.retries?' · 리롤 '+count(g.t.retries)+'건':'')+' · '+(g.t.priced?count(g.t.priced)+'건 금액 기록':'금액 미기록')))
-          b.append(node('span','',String(++rank)),words,node('b','',money(g.t)),icon('bj53Down'))
+          b.append(node('span','',String(++rank)),words,priceTag(g.t.priced?g.t.cost:null,g.t.won,g.t.est>0),icon('bj53Down'))
           fragment.append(b);left--
         }
       }
@@ -2725,7 +2867,6 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const body=node('div','bj63-sums')
     title.id='bj-tray-name';body.setAttribute('aria-live','polite')
     cap.append(title,reload,iconKey('bj52Close','닫기',closeSheet,'bj-dismiss'))
-    title.prepend(cat67())
     sheet.append(cap,body)
     const here=()=>alive&&dialogNode.open&&sheet.isConnected&&currentId()===id&&!hash()
     const count=n=>n.toLocaleString('ko-KR')
@@ -2736,8 +2877,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const missing=t.count-t.cost.known
       const sub=node('div','bj63-sub','응답 '+count(t.count)+'건 · 리롤 '+count(t.rerolls)+'건 포함')
       const main=node('div','bj63-total')
-      const won=node('span','bj63-krw')
-      main.append(node('strong','',t.cost.known?usd(t.cost.sum):'금액 미기록'),won)
+      const won=node('strong','bj63-krw')
+      main.append(won,node('span','',t.cost.known?usd(t.cost.sum):'금액 미기록'))
       body.append(sub,main)
       if(missing)body.append(node('div','bj63-note',t.cost.known?'금액이 기록된 '+count(t.cost.known)+'건의 합계예요. 미기록 '+count(missing)+'건은 제외했어요.':'저장된 응답에 비용 정보가 없어요. 확인 가능한 토큰만 표시해요.'))
       const list=node('dl','bj63-lines')
@@ -2763,29 +2904,26 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         const row=node('div','bj63-model')
         const who=node('span','',model)
         who.append(node('small','',r.known===r.count?count(r.count)+'건':count(r.count)+'건 중 '+count(r.known)+'건 기록'))
-        row.append(who,node('span','',r.known?usd(r.sum):'미기록'))
+        const price=node('span','bj80-price',r.known?won80(r.won,r.est>0):'미기록')
+        if(r.known)price.append(node('small','',usd(r.sum)))
+        row.append(who,price)
         detail.append(row)
       }
       body.append(detail)
       if(t.cost.known){
         const fx=node('details','bj63-detail'),rate=node('input'),line=node('label','bj63-fx','1달러')
-        const key='byeolji.receipt.usdkrw'
-        rate.type='text';rate.inputMode='decimal';rate.maxLength=10;rate.placeholder='환율 입력'
+        won.textContent=won80(t.won,t.est>0)
+        if(t.est)body.append(node('p','bj63-note','≈ 당시 환율 또는 리롤 시각이 없는 '+count(t.est)+'건은 추정액이에요.'))
+        rate.type='text';rate.inputMode='decimal';rate.maxLength=12;rate.value=String(rate67())
         rate.setAttribute('aria-label','1달러당 원화 환율')
-        const convert=()=>{
-          const v=rate.value.trim().replaceAll(',','')
-          const valid=/^\d+(\.\d*)?$/.test(v)&&Number(v)>0&&Number(v)<1000000
-          won.textContent=valid?'약 '+count(Math.round(t.cost.sum*Number(v)))+'원':''
-          return valid
-        }
-        rate.value=String(rate67())
-        convert()
-        rate.addEventListener('input',()=>{
-          const ok=convert()
-          try{if(ok)localStorage.setItem(key,rate.value);else localStorage.removeItem(key)}catch{}
+        const note=node('p','bj63-note','새 응답부터 적용해요. 지난 영수증 금액은 유지돼요.')
+        rate.addEventListener('change',()=>{
+          const v=validFX80(rate.value)
+          if(v)note.textContent=storeFX80(v)?'새 응답에 적용할 환율을 저장했어요.':'기기에 환율을 저장하지 못했어요.'
+          rate.value=String(rate67())
         })
         line.append(rate,node('span','','원'))
-        fx.append(node('summary','','원화 환산'),line)
+        fx.append(node('summary','','새 응답 환율 설정'),line,note)
         body.append(fx)
       }
       body.append(node('p','bj63-note','이 방에 저장된 응답의 사용량 기준이에요. 삭제된 응답과 별도 요약·캐시 유지 요청은 빠져요.'))
@@ -2795,7 +2933,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       reload.disabled=true
       const progress=node('p','bj63-note','저장된 응답을 확인하고 있어요…')
       body.replaceChildren(progress)
-      const t={count:0,rerolls:0,models:new Map()}
+      const t={count:0,rerolls:0,won:0,est:0,models:new Map()}
       for(const k of ['cost','input','output','cached','reasoning','visible','unclassified'])t[k]={sum:0,known:0}
       let offset=0,total=null
       const seen=new Set()
@@ -2812,7 +2950,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
           for(const m of rows){
             if(!m||(m.chat_id!=null&&m.chat_id!==id)||(m.id&&seen.has(m.id)))throw Error('message')
             if(m.id)seen.add(m.id)
-            addBill63(t,m)
+            addBill63(t,m,id)
           }
           offset+=rows.length
           if(offset>=total)break
@@ -4308,7 +4446,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.25.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.26.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -6439,28 +6577,69 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
   // 5.17 • Read-only summaries scoped to the open room. No prompt or connection changes.
   paths.bj67Won='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M6.25 8.2l3.1 7.6L12 9.5l2.65 6.3 3.1-7.6M5.5 11h13'
-  function cat67(){
-    // Original paper stamp. No external image, network or font required.
-    const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg')
-    svg.setAttribute('class','bj67-cat');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true')
-    const draw=(d,fill='none',stroke='#865437',w=2.2)=>{
-      const p=doc.createElementNS(svg.namespaceURI,'path')
-      for(const [a,b] of Object.entries({d,fill,stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}))p.setAttribute(a,b)
-      svg.append(p)
+  // Rate history is local. No conversation body, token counts or provider data
+  // are saved here. A rate change starts a new period, without repricing the past.
+  const keyFX80='byeolji.receipt.fx.v1', legacy80='byeolji.receipt.usdkrw'
+  function validFX80(v){
+    if(typeof v==='string'){
+      v=v.trim()
+      if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?$/.test(v))return 0
+      v=Number(v.replaceAll(',',''))
     }
-    draw('M8 27 Q5 11 9.5 14.2 L18 20 Q24 18.3 29 20 L36.5 15.5 Q40 14 37 27 Q43 41 24 42 Q3 42 8 27Z','#fff9ec')
-    draw('M10.2 18 L11.6 24 L15.5 21.9Z M35 19 L34 24 L31 22Z','#f2b4a6','none')
-    draw('M16.2 30v1.6m13.5-1.6v1.6','none','#73452d',3.4)
-    draw('M20.7 34Q22 35.7 23 33.4Q24 35.7 25.5 34M22.5 32.9h1','none','#804b34',1.4)
-    draw('M11.8 34h2.3m17.6 0h2.3','none','#f2b4a6',2.6)
-    draw('M16 18Q22 1.5 34 7 Q40 9 42 16 Q36 12 33 14 L33 19Z','#c63537','#873d32',1.7)
-    draw('M16 15 Q23 13.7 33 17Q37 18.6 34 22.1Q33.2 23.6 30 22 Q24 20 16 21Q12 21 13.3 17 Q14 15.5 16 15Z M45 16.7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0','#fffdf5','#a57450',1.6)
-    return svg
+    return Number.isFinite(v)&&v>0&&v<1e6?v:0
   }
-  function rate67(){
-    try{const n=Number(localStorage.getItem('byeolji.receipt.usdkrw')?.replaceAll(',',''));if(n>0&&n<1e6)return n}catch{}
-    return 1334.75 // user's last displayed USD/KRW rate; adjustable, not a live quote
+  function readFX80(){
+    let d,base
+    try{d=JSON.parse(localStorage.getItem(keyFX80));base=validFX80(localStorage.getItem(legacy80))}catch{}
+    if(Array.isArray(d?.rates)&&d.rates.length&&d.rates.every((e,i)=>Array.isArray(e)&&Number.isSafeInteger(e[0])&&e[0]>0&&(!i||e[0]>=d.rates[i-1][0])&&validFX80(e[1]))){
+      return {rates:d.rates,fix:new Map(Array.isArray(d.fix)?d.fix.filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&validFX80(a[1])):[]),saved:true}
+    }
+    const rates=[[Date.now(),base||1334.75]]
+    let saved=false
+    try{localStorage.setItem(keyFX80,JSON.stringify({rates,fix:[]}));saved=true}catch{}
+    return {rates,fix:new Map(),saved}
   }
+  let fx80=readFX80()
+  function rate67(){return fx80.rates.at(-1)[1]}
+  function storeFX80(value,key){
+    const rate=validFX80(value)
+    if(!rate)return false
+    if(rate!==rate67())fx80.rates.push([Math.max(Date.now(),fx80.rates.at(-1)[0]),rate])
+    if(key)fx80.fix.set(key,rate)
+    try{
+      localStorage.setItem(keyFX80,JSON.stringify({rates:fx80.rates,fix:Array.from(fx80.fix)}))
+      fx80.saved=true
+      try{localStorage.setItem(legacy80,String(rate))}catch{}
+    }catch{fx80.saved=false}
+    return fx80.saved
+  }
+  function receiptFX80(room,m,slot,usage,metrics){
+    const key=m.id&&room?JSON.stringify([room,m.id,slot]):''
+    const fixed=key&&fx80.fix.get(key)
+    if(fixed)return {key,rate:fixed,label:'영수증에서 지정',estimated:false}
+    // Only explicitly identified KRW per USD fields. Never infer currency
+    // from a generic provider exchange rate or use one swipe for another.
+    for(const obj of [usage,usage?.provider_raw,metrics,m.extra?.receiptBySwipe?.[slot]]){
+      if(!obj)continue
+      const rate=validFX80(obj.usdKrw)||validFX80(obj.usd_krw)||validFX80(obj.krwPerUsd)||validFX80(obj.krw_per_usd)||validFX80(obj.usdKrwRate)
+      if(rate)return {key,rate,label:'응답에 기록된 환율',estimated:false}
+    }
+    const own=millis54(m.swipe_dates?.[slot])
+    const at=own||millis54(m.send_date)||millis54(m.created_at)
+    let lo=0,hi=fx80.rates.length
+    while(lo<hi){
+      const mid=(lo+hi)>>>1
+      if(fx80.rates[mid][0]<=at)lo=mid+1
+      else hi=mid
+    }
+    const instant=lo>0&&(!slot||own)
+    const label=!lo?'추정 · 초기 설정':!instant?'추정 · 원본 시각':'당시 별지 환율'
+    return {key,rate:fx80.rates[Math.max(0,lo-1)][1],label,estimated:!instant}
+  }
+  const wonFmt80=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2})
+  const fxFmt80=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:8})
+  const won80=(n,est=false)=>n==null?'미기록':(est&&n>0?'≈ ':'')+(n>0&&n<.005?'<₩0.01':'₩'+wonFmt80.format(n))
+  const fxLabel80=fx=>fx.label+' · $1 = ₩'+fxFmt80.format(fx.rate)
   // Recorded cost is final. A reference figure is only used for the crossed-out price.
   const compareKey68='byeolji.receipt.showCarbonStandard'
   function compare68(){
@@ -6489,14 +6668,15 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const pick=(...vals)=>vals.find(n=>Number.isFinite(n)&&n>=0)
     const rec=metrics61(m)
     const write=pick(...[raw,u].flatMap(y=>[y.cache_creation_input_tokens,y.cache_write_tokens,y.prompt_tokens_details?.cache_write_tokens,y.input_tokens_details?.cache_write_tokens]))
-    const label=String(metrics.model||raw.model||m.extra?.model||'').trim().slice(0,150)
+    const label=String(metrics.model||raw.model||u.model||m.extra?.model||'').trim().slice(0,150)
     const model=isCarbon67(label)?'Carbon':label.split('/').pop()||'메시지 영수증'
     const when=millis54(m.swipe_dates?.[m.swipe_id??0]||m.send_date||m.created_at)
     const date=new Date(when)
     const at=when>0&&Number.isFinite(+date)?clock67.format(date):''
     const clock=at?[String(date.getFullYear()).padStart(4,'0'),pad54(date.getMonth()+1),pad54(date.getDate())].join('.')+' '+rec.stamp.slice(0,5):''
     const standard=comparison68(rec,u,metrics,label,write)
-    return {...rec,write,model,at,clock,standard,slot:m.swipe_id??0}
+    const fx=receiptFX80(m.chat_id||currentId(),m,m.swipe_id??0,u,metrics)
+    return {...rec,write,model,at,clock,standard,slot:m.swipe_id??0,fx}
   }
   let paper67=null,receiptFrame67=0,later67=0,dirty67=true
   const lines67=new Set(),recent67=new Map(),pages67=new Map()
@@ -6671,7 +6851,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   function closeTicket67(restore=false){
     const t=paper67
     if(!t)return
-    paper67=null;t.life.abort();t.resize?.disconnect()
+    t.commitFX?.();paper67=null;t.life.abort();t.resize?.disconnect()
     t.wrap.remove();t.anchor.setAttribute('aria-expanded','false');t.anchor.removeAttribute('aria-controls')
     if(restore&&t.anchor.isConnected)t.anchor.focus({preventScroll:true})
     if(alive)schedule()
@@ -6684,11 +6864,12 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
   function drawTicket67(item,rec,waiting=false){
     const {card,body}=item
+    item.commitFX=null
     body.replaceChildren()
     const head=node('div','bj67-head'),actions=node('div','bj67-corner')
     const name=node('strong','',rec?.model||(waiting?'불러오는 중…':'메시지 영수증'))
     name.id='bj67-model'
-    head.append(cat67(),name)
+    head.append(name)
     if(rec?.at)head.append(node('time','',rec.at))
     const prefs=node('section','bj67-pref')
     prefs.hidden=true
@@ -6726,13 +6907,15 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const total=node('div','bj67-sum'),desc=node('span'),old=node('s'),price=node('strong')
     const raw=node('small'),rate=node('input'),rateLabel=node('label','','1달러 환율'),compare=node('input')
     const toggle=node('label','','표준가 비교 표시')
-    const note=node('small')
+    const note=node('small'),hint=node('small','bj80-fxhint')
     total.append(desc,old,price)
     body.append(dl,total,prefs)
     const paint=()=>{
-      const fx=Number(rate.value.replaceAll(',','').trim())
-      const valid=Number.isFinite(fx)&&fx>0&&fx<1000000
-      const money=n=>valid?'₩'+fmt67(Math.round(n*fx)):usd67(n)
+      const fx=validFX80(rate.value)
+      const valid=!!fx
+      const estimate=rec.fx.estimated&&fx===rec.fx.rate
+      const money=n=>valid?won80(n*fx,estimate):usd67(n)
+      hint.textContent=(fx80.saved?'':'환율 저장 실패 · ')+(valid?(fx===rec.fx.rate?fxLabel80(rec.fx):'수정 중'):'환율을 확인해 주세요.')
       price.textContent=rec.cost==null?'미기록':money(rec.cost)
       old.hidden=!compare.checked||rec.standard==null||!valid||money(rec.standard)===price.textContent
       old.textContent=old.hidden?'':money(rec.standard)
@@ -6744,13 +6927,20 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     }
     if(rec.cost!=null){
       raw.textContent='기록 금액  '+usd67(rec.cost)
-      rate.type='text';rate.inputMode='decimal';rate.value=String(rate67());rate.maxLength=10;rate.setAttribute('aria-label','1달러당 원화 환율')
+      rate.type='text';rate.inputMode='decimal';rate.value=String(rec.fx.rate);rate.maxLength=12;rate.setAttribute('aria-label','1달러당 원화 환율')
       rateLabel.append(rate)
-      rate.addEventListener('input',()=>{
-        if(paint())try{localStorage.setItem('byeolji.receipt.usdkrw',rate.value)}catch{}
-      })
-      rate.addEventListener('blur',()=>{if(!paint()){rate.value=String(rate67());paint()}})
-      prefs.append(raw,rateLabel)
+      rate.addEventListener('input',paint)
+      const commit=()=>{
+        const next=validFX80(rate.value)
+        if(next&&next!==rec.fx.rate){
+          storeFX80(next,rec.fx.key)
+          rec.fx={...rec.fx,rate:next,estimated:false,label:'영수증에서 지정'}
+        }
+        rate.value=String(rec.fx.rate);paint()
+      }
+      rate.addEventListener('change',commit)
+      item.commitFX=commit
+      prefs.append(raw,hint,rateLabel,node('small','','수정한 환율은 이 응답과 다음 새 응답에 적용돼요.'))
       if(rec.standard!=null){
         compare.type='checkbox';compare.checked=compare68()
         compare.addEventListener('change',()=>{
@@ -7871,7 +8061,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.25.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.26.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -9068,6 +9258,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     closeSheet()
     window.removeEventListener('storage',storage77)
     root.removeAttribute('bj77-face')
+    root.removeAttribute('bj80-mono')
     for(const n of [theme,style,override77,bar,page,logo,head,dialogNode,...added])n.remove()
     added.clear()
     if(oldSheet)oldSheet.disabled=false

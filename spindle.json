@@ -1,11 +1,11 @@
 {
-  "version": "5.25.0",
+  "version": "5.26.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "하단 이용내역 탭에서 날짜·대화방·모델별 사용량을 확인하고, 입력창 하트카메라로 문단을 골라 이미지로 저장해요.",
+  "description": "영수증별 원화 환산과 이용내역, 모노 테마, 입력창 단축어와 하트카메라를 함께 사용해요.",
   "permissions": [
     "chats",
     "characters"
