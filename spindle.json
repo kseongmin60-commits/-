@@ -1,11 +1,11 @@
 {
-  "version": "5.26.0",
+  "version": "5.29.2",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "영수증별 원화 환산과 이용내역, 모노 테마, 입력창 단축어와 하트카메라를 함께 사용해요.",
+  "description": "입력창의 / 버튼으로 내 단축어를 만들고 불러와요. 전체 대화방과 이 방 전용으로 나눠 저장하고, /이름으로 검색할 수 있어요.",
   "permissions": [
     "chats",
     "characters"
