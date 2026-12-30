@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.31.0. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.31.1. Uses the host router, editors and message appendices.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -1620,21 +1620,45 @@ html[bj-active][bj-reader] [data-component="ChatView"] button[data-component="Sc
   #bj-tray .bj89-gallery .bj72-tile{font-size:13.5px}
 }
 
-html[bj-reader] [data-component=InputArea] [bj88-link]{position:relative!important}
-html[bj-reader] body [data-component=InputArea] .bj88-ink{
-  display:block!important;position:absolute!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;
-  text-size-adjust:100%!important;-webkit-text-size-adjust:100%!important;z-index:3;overflow:hidden!important;
-  box-sizing:border-box!important;white-space:pre-wrap!important;border:0!important;margin:0!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;box-shadow:none!important;text-shadow:none!important;
-  --bj88-blue:#1c64c8
+html[bj-reader] body [data-component=InputArea]{
+  --bj90-link:#145eba
 }
-html:is([data-theme-mode="dark"],[data-theme="dark"],.dark)[bj-reader] body [data-component=InputArea] .bj88-ink{--bj88-blue:#89bcff}
+html:is([data-theme-mode="dark"],[data-theme="dark"],.dark)[bj-reader] body [data-component=InputArea]{--bj90-link:#90c2ff}
+html[bj-reader] body [data-component=InputArea] [bj88-link]{position:relative!important}
+html[bj-reader] body [data-component=InputArea] textarea[name=chat-message][bj90-only]{
+  -webkit-text-fill-color:var(--bj90-link)!important;
+  text-decoration:underline solid var(--bj90-link) 1px!important;text-underline-offset:2px!important
+}
+/* Mixed text uses native glyphs as the only ink. The measuring layer
+   contains no painted text, even while a replacement typeface loads. */
+html[bj-reader] body [data-component=InputArea] .bj88-ink{
+  display:block!important;position:absolute!important;pointer-events:none!important;
+  text-size-adjust:100%!important;-webkit-text-size-adjust:100%!important;
+  z-index:auto!important;overflow:hidden!important;box-sizing:border-box!important;
+  border:0!important;margin:0!important;background:none!important;box-shadow:none!important
+}
+html[bj-reader] body [data-component=InputArea] :is(.bj88-ink,.bj88-ink *){
+  color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-width:0!important;
+  text-shadow:none!important;user-select:none!important;-webkit-user-select:none!important
+}
 html[bj-reader] body [data-component=InputArea] .bj88-ink .bj88-word{
-  display:inline!important; font:inherit!important;letter-spacing:inherit!important;word-spacing:inherit!important;white-space:inherit!important;
-  padding:0!important;margin:0!important;border:0!important;cursor:text;
-  color:var(--bj88-blue)!important;-webkit-text-fill-color:var(--bj88-blue)!important;
-  text-decoration:underline solid var(--bj88-blue) 1px!important;text-underline-offset:2px;
-  background:color-mix(in srgb,var(--bj88-blue) 10%,transparent)!important;border-radius:3px
+  position:relative!important;z-index:4!important;display:inline!important;font:inherit!important;letter-spacing:inherit!important;word-spacing:inherit!important;
+  white-space:inherit!important;padding:0!important;margin:0!important;border:0!important;
+  text-decoration:underline solid var(--bj90-link) 1px!important;text-underline-offset:2px!important;
+  background:color-mix(in srgb,var(--bj90-link) 9%,transparent)!important;border-radius:3px
+}
+
+@media (forced-colors:none){
+ html[bj-reader] body [data-component=InputArea] .bj88-ink:not([bj90-flat])::before{
+   content:"";position:absolute;pointer-events:none;inset:0;z-index:3;mix-blend-mode:screen;
+   background:var(--bj90-areas,none);height:var(--bj90-height,100%)
+ }
+ html[bj-reader] body [data-component=InputArea] .bj88-ink[bj90-paper]::after{
+   content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;
+   height:var(--bj90-height,100%);background-color:var(--bj90-paper);
+   -webkit-mask:var(--bj90-areas,none);mask:var(--bj90-areas,none)
+ }
+ html:is([data-theme-mode="dark"],[data-theme="dark"],.dark)[bj-reader] body [data-component=InputArea] .bj88-ink::before{mix-blend-mode:multiply}
 }
 #bj-tray .bj85-body .bj85-field{margin-bottom:0}
 #bj-tray .bj85-body .bj85-field textarea{
@@ -1702,6 +1726,30 @@ ${toolsRowCSS} > button.bj51-model{max-width:max(0px,calc(100% - 178px))!importa
 #bj-tray .bj85-search input{background:transparent;border:none;box-shadow:none;padding:4px 0;min-height:42px}
 #bj-tray .bj85-panel :is(.bj85-search:focus-within,.bj85-field input:focus,.bj85-field textarea:focus){outline:1.5px solid var(--c85);outline-offset:0}
 #bj-tray .bj85-list{margin-top:8px}
+html[bj-reader] [data-component=MessageList]{--bj90-ink:#145eba}
+html:is([data-theme-mode=dark],[data-theme=dark],.dark)[bj-reader] [data-component=MessageList]{--bj90-ink:#90c2ff}
+html[bj-active] #bj-tray:has(.bj85-main:not([hidden])){
+  bottom:var(--bj90-offset,0px);overflow:hidden;
+  max-height:min(calc(var(--bj90-view,100dvh) - 8px),calc(100dvh - var(--bj-top,0px) - 12px))
+}
+#bj-tray .bj85-panel:has(>.bj85-main:not([hidden])){
+  display:flex;flex-direction:column;box-sizing:border-box;
+  max-height:min(526px,74dvh,calc(var(--bj90-view,100dvh) - 12px),calc(100dvh - var(--bj-top,0px) - 14px));
+  overflow:hidden
+}
+#bj-tray .bj85-panel :is(.bj-tray-head,.bj85-search,.bj85-help,.bj85-error){flex:none}
+#bj-tray .bj85-panel .bj85-main{display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+#bj-tray .bj85-panel .bj85-list{
+  min-height:0;flex:0 1 auto;max-height:min(325px,45dvh);overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--bj-line) transparent;scroll-padding-block:5px
+}
+#bj-tray .bj85-list::-webkit-scrollbar{width:4px}
+#bj-tray .bj85-list::-webkit-scrollbar-thumb{border-radius:4px;background:var(--bj-line)}
+#bj-tray .bj85-panel[bj90-short] .bj85-main>.bj85-help{display:none}
+#bj-tray .bj85-panel[bj90-short]:has(>.bj85-main:not([hidden])){padding-block:4px 8px;max-height:calc(var(--bj90-view,100dvh) - 14px)}
+#bj-tray .bj85-panel[bj90-short] .bj-tray-head{padding-block:0 5px}
+
 #bj-tray .bj85-row{display:flex;width:100%;align-items:center;gap:4px;min-height:61px;border-bottom:1px solid var(--bj-line);border-radius:0}
 #bj-tray .bj85-row :is(.bj85-pin,.bj85-edit){padding:0;flex:0 0 36px;color:var(--bj-mid)}
 #bj-tray .bj85-row .bj85-pin[aria-pressed=true]{color:var(--c85);background:var(--fill85);min-height:36px;border-radius:11px}
@@ -3379,6 +3427,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     else rules+=branch(tag)+'{'+(ink==='preset'?'color:inherit!important;':paint('ink'))+'}'
     rules+=base+'[bj62-dialogue]{'+paint('dialogue')+'}'
     rules+='::highlight(bj62-dialogue){color:'+color62('dialogue')+';-webkit-text-fill-color:currentColor;}'
+    rules+='::highlight(bj90-command){color:var(--bj90-ink,#145eba);-webkit-text-fill-color:currentColor;background-color:color-mix(in srgb,var(--bj90-ink,#145eba) 9%,transparent);text-decoration:underline solid var(--bj90-ink,#145eba) 1px;}'
+    rules+='[bj90-sent]{color:var(--bj90-ink,#145eba)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline;text-underline-offset:2px}'
     return rules+photoRules62(shadow)
   }
   const watchOpts62={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','srcset','data-src','data-original','data-lightbox']}
@@ -3404,6 +3454,92 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   const high62=registry62&&typeof globalThis.Highlight==='function'?new Highlight():null
   if(high62)registry62.set('bj62-dialogue',high62)
   let draw62=0,lastMarks62='',lastWidth62=''
+  // Colour only the visible names that have an attached user appendix.
+  // The render cache holds names and message ids only. No body is copied
+  // back into the conversation, no extra requests are made.
+  const sentRanges90=new Map(),namesById90=new Map()
+  const marks90=high62?new Highlight():null
+  if(marks90){marks90.priority=4;registry62.set('bj90-command',marks90)}
+  function forget90(owner){
+    const prev=sentRanges90.get(owner)
+    if(!prev)return
+    for(const r of prev){
+      if(marks90)marks90.delete(r)
+      else if(r.parentNode)r.replaceWith(...r.childNodes)
+    }
+    sentRanges90.delete(owner)
+  }
+  function reset90(){
+    for(const el of sentRanges90.keys())forget90(el)
+    namesById90.clear();marks90?.clear()
+  }
+  function readSent90(count){
+    const id=currentId()
+    if(!id)return
+    let list
+    try{list=ctx.messages?.getRecent?.(count)}catch{return}
+    if(!Array.isArray(list))return
+    let oldPersonal
+    for(const m of list){
+      if(!m?.is_user||!m.id||m.chat_id&&m.chat_id!==id)continue
+      const key=String(m.id)
+      if(namesById90.has(key))continue
+      const raw=m.extra?.associative_regex_append
+      const names=new Map()
+      if(Array.isArray(raw))for(const entry of raw.slice(0,20)){
+        if(typeof entry?.content!=='string'||!entry.content.trim())continue
+        if(typeof entry.byeolji_shortcut==='string'&&validName85.test(entry.byeolji_shortcut)){
+          names.set(normalize85(entry.byeolji_shortcut),true);continue
+        }
+        // v5.30 / v5.31: match only saved instructions or an emitted card format.
+        if(entry.action_id||entry.regex_id)continue
+        const body=entry.content.trim()
+        if(!oldPersonal)oldPersonal=usable85(load85(),id)
+        for(const item of oldPersonal)if(item.text.trim()===body)names.set(normalize85(item.name),true)
+        if(body.startsWith('[이번 턴만 본편 정지.')||body.startsWith('[OOC: 이번 답변은 본편의 현재 상황과')){
+          const k=kinds69.findIndex(kind=>body.includes('별지|'+kind+'|'))
+          if(k>=0)for(const word of String(m.content||'').matchAll(/\/((?:본편\d*-)?[\p{L}\p{M}\p{N}_-]+)/gu)){
+            if(word[1].replace(/^본편\d*-/u,'')===labels89[k])names.set(normalize85(word[1]),true)
+          }
+        }
+      }
+      if(namesById90.size>=600)namesById90.delete(namesById90.keys().next().value)
+      namesById90.set(key,names)
+    }
+  }
+  function paintSent90(owner,pass){
+    const card=(owner.host||owner).closest(msg53)
+    if(!card||card.dataset.part!=='user'||!owner.textContent?.includes('/'))return
+    if(card.querySelector('[data-component=MessageEditArea],textarea[name=message-edit-content]'))return
+    const id=card.dataset.messageId
+    if(!namesById90.has(id)&&!pass.read){pass.read=true;readSent90(12)}
+    if(!namesById90.has(id)&&!pass.older){pass.older=true;readSent90(200)}
+    const names=namesById90.get(id)
+    if(!names?.size)return
+    const walker=doc.createTreeWalker(owner,NodeFilter.SHOW_TEXT),list=[]
+    const omit='script,style,pre,code,a,button,textarea,input,select,[hidden],[contenteditable=true],[data-message-reasoning-text],[data-component=MessageEditArea],[aria-hidden=true],.bj69-deck'
+    let t
+    while((t=walker.nextNode())){
+      const el=t.parentElement
+      if(!el||el.closest(omit)||!t.data.includes('/'))continue
+      for(const hit of match88(t.data,names)){
+        const r=doc.createRange()
+        r.setStart(t,hit.start);r.setEnd(t,hit.end);list.push(r)
+      }
+    }
+    if(!list.length)return
+    if(marks90){
+      for(const r of list)marks90.add(r)
+      sentRanges90.set(owner,list)
+    }else{
+      const spans=[]
+      for(const r of list.reverse()){
+        const el=node('span');el.setAttribute('bj90-sent','')
+        r.surroundContents(el);spans.push(el)
+      }
+      sentRanges90.set(owner,spans)
+    }
+  }
   function mountViews62(){
     if(!readerId60)return
     for(const [el,obs] of views62)if(!el.isConnected){obs.disconnect();views62.delete(el);purge62()}
@@ -3431,6 +3567,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     marked62.delete(el)
   }
   function purge62(){
+    for(const el of sentRanges90.keys())if(!el.isConnected)forget90(el)
     for(const el of marked62.keys())if(!el.isConnected)forget62(el)
     clearImages62(true)
   }
@@ -3528,12 +3665,15 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     draw62=0
     const batch=[...pending62];pending62.clear()
     if(!readerId60)return
+    const pass90={}
     for(const el of batch){
       if(!el.isConnected)continue
       try{photos62(el)}catch{}
       if(el.tagName==='IMG'||el.matches?.('[class*=inlineImageBtn]'))continue
       if(el.host||el.matches?.('[data-component=MessageContent]'))planLabels76(el)
+      forget90(el)
       try{dialogue62(el)}catch{}
+      try{paintSent90(el,pass90)}catch{}
     }
     // Fallback browsers use spans. Suppress only our synchronous mark changes.
     if(!high62){
@@ -3547,7 +3687,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     for(const [view,obs] of views62){obs.disconnect();clearPlans76(view)}
     views62.clear()
     for(const el of marked62.keys())forget62(el)
-    high62?.clear()
+    high62?.clear();reset90()
     clearImages62(false)
     lastMarks62='';lastWidth62=''
   }
@@ -3845,6 +3985,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     window.removeEventListener('resize',centerOnResize62)
     if(check62)cancelAnimationFrame(check62)
     for(const el of all('[bj62-orphan],[bj62-restored]')){el.removeAttribute('bj62-restored');el.removeAttribute('bj62-orphan')}
+    if(marks90&&registry62.get('bj90-command')===marks90)registry62.delete('bj90-command')
     if(high62&&registry62.get('bj62-dialogue')===high62)registry62.delete('bj62-dialogue')
   }
   // Read the active reply on demand. Do not persist or copy messages, names, IDs or credentials.
@@ -4566,7 +4707,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.31.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.31.1'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -6696,7 +6837,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(length+body.length>50000)throw Error('단축어 본문을 합쳐 5만 자를 넘어요. 나눠 보내 주세요.')
       length+=body.length
       if(body.length>10000)throw Error('/'+row.name+' 본문이 1만 자를 넘어요. 나눠서 저장해 주세요.')
-      add.push({content:body})
+      add.push({content:body,byeolji_shortcut:row.name})
     }
     if(old.length+add.length>20)throw Error('숨은 지시문을 한 번에 20개까지 붙일 수 있어요.')
     return {...init,body:JSON.stringify({...msg,extra:{...msg.extra,associative_regex_append:[...old,...add]}})}
@@ -6723,40 +6864,96 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     }
     return true
   }
-  function clear88(state){
+  function removePaint90(state){
     if(state.frame)cancelAnimationFrame(state.frame)
     state.frame=0
-    state.release?.()
     state.watch?.disconnect();state.watch=null
+    state.metrics?.disconnect();state.metrics=null
     state.layer?.remove();state.layer=null
     state.ta.parentElement?.removeAttribute('bj88-link')
-    state.rows=null;state.hits=null;state.prefix=null
+    state.ta.removeAttribute('bj90-only')
+    state.prefix=null
+  }
+  function clear88(state){
+    removePaint90(state)
+    state.release?.()
+    state.rows=null;state.hits=null
+  }
+  // Input glyphs are painted once, by the original textarea. No mirror
+  // at all is required for a draft containing just a shortcut.
+  function only90(state){
+    if(state.hits.length!==1)return false
+    const h=state.hits[0]
+    return h.start===0&&h.end===state.text.length
+  }
+  const copy90=['font-family','font-size','line-height','font-weight','font-style','font-stretch','font-variant','font-kerning','font-feature-settings','font-variation-settings','font-variant-ligatures','font-synthesis','text-rendering','letter-spacing','word-spacing','text-indent','text-transform','text-align','text-align-last','word-break','overflow-wrap','white-space','tab-size','direction','padding-top','padding-right','padding-bottom','padding-left']
+  // An isolated transparent wrapper leaves no paper for screen/multiply.
+  // Supply the nearest opaque surface only behind the shortcut rectangles.
+  function paper90(ta){
+    let isolated=false
+    for(let n=ta;n;n=n.parentElement){
+      const s=getComputedStyle(n)
+      if(s.backgroundColor.startsWith('rgb('))return isolated?s.backgroundColor:''
+      if(n===ta)continue
+      if(s.isolation==='isolate'||s.zIndex!=='auto'||s.transform!=='none'||s.filter!=='none'||s.opacity!=='1'||
+         /fixed|sticky/.test(s.position)||/paint|layout|strict|content/.test(s.contain)||s.mixBlendMode!=='normal'||
+         /transform|opacity|filter/.test(s.willChange))isolated=true
+    }
+    return isolated?'none':''
+  }
+  function tint90(state){
+    const {ta,layer}=state
+    const base=layer.getBoundingClientRect()
+    if(!layer.offsetWidth||!base.width||!base.height)return
+    const sx=base.width/parseFloat(layer.style.width)||1,sy=base.height/parseFloat(layer.style.height)||1
+    const rects=[],bottoms=[]
+    for(const token of layer.querySelectorAll('.bj88-word')){
+      for(const r of token.getClientRects()){
+        if(!r.width)continue
+        const left=(r.left-base.left)/sx+layer.scrollLeft,top=(r.top-base.top)/sy+layer.scrollTop
+        if(rects.length>160){layer.style.removeProperty('--bj90-areas');return}
+        bottoms.push(top+r.height/sy+1)
+        rects.push('linear-gradient(var(--bj90-link) 0 0) '+left+'px '+(top-1)+'px / '+r.width/sx+'px '+(r.height/sy+2)+'px no-repeat')
+      }
+    }
+    const mask=rects.join(',')||'none'
+    if(layer.style.getPropertyValue('--bj90-areas')!==mask)layer.style.setProperty('--bj90-areas',mask)
+    layer.style.setProperty('--bj90-height',Math.ceil(Math.max(...bottoms,layer.clientHeight))+'px')
   }
   function paint88(state){
-    if(state!==linked88||state.frame||!state.rows?.length)return
+    if(state!==linked88||state.frame||!state.rows?.length||!state.layer)return
     state.frame=requestAnimationFrame(()=>{
       state.frame=0
       if(state!==linked88||!state.rows?.length||!state.ta.isConnected)return
       const {ta,layer}=state
       if(!layer)return
+      let recolor=!!state.dirty
       if(state.dirty){
+        const paper=paper90(ta)
+        layer.toggleAttribute('bj90-flat',paper==='none')
+        layer.toggleAttribute('bj90-paper',!!paper&&paper!=='none')
+        if(paper&&paper!=='none')layer.style.setProperty('--bj90-paper',paper)
+        else layer.style.removeProperty('--bj90-paper')
         const style=getComputedStyle(ta)
-        for(const name of ['font-family','font-size','line-height','font-weight','font-style','font-variant','font-kerning','font-feature-settings','font-variant-ligatures','font-synthesis','text-rendering','letter-spacing','word-spacing','text-indent','text-transform','text-align','word-break','overflow-wrap','tab-size','direction','padding-top','padding-right','padding-bottom','padding-left']){
-          layer.style.setProperty(name,style.getPropertyValue(name),'important')
-        }
+        state.align90=/right|center|end|justify/.test(style.textAlign)||style.direction==='rtl'
+        const fields=copy90.map(name=>[name,style.getPropertyValue(name)])
         const rect=ta.getBoundingClientRect(),box=ta.parentElement.getBoundingClientRect()
-        const scale=ta.offsetWidth?rect.width/ta.offsetWidth:1
-        layer.style.left=((rect.left-box.left)/(scale||1)+ta.clientLeft)+'px'
-        layer.style.top=((rect.top-box.top)/(scale||1)+ta.clientTop)+'px'
-        layer.style.width=ta.clientWidth+'px';layer.style.height=ta.clientHeight+'px'
+        const scale=rect.width/parseFloat(style.width)||1
+        const width=ta.offsetWidth===ta.clientWidth?parseFloat(style.width):ta.clientWidth
+        const height=ta.offsetHeight===ta.clientHeight?parseFloat(style.height):ta.clientHeight
+        const pos=[(rect.left-box.left)/scale+ta.clientLeft,(rect.top-box.top)/scale+ta.clientTop,width,height]
+        for(const [name,val] of fields)layer.style.setProperty(name,val,'important')
+        for(const [i,name] of ['left','top','width','height'].entries())layer.style.setProperty(name,pos[i]+'px','important')
         state.dirty=false
       }
-      // Keep the already painted links in place while typing the rest.
       const ends=state.hits[state.hits.length-1].end
       const prefix=state.text.slice(0,ends)
       const suffix=state.text.slice(ends)+'\u200b'
       if(state.prefix===prefix&&layer.lastChild?.nodeType===3){
-        if(layer.lastChild.data!==suffix)layer.lastChild.data=suffix
+        if(layer.lastChild.data!==suffix){
+          layer.lastChild.data=suffix
+          if(state.align90||ta.scrollTop)recolor=true
+        }
       }else{
         const children=[]
         let last=0
@@ -6767,10 +6964,34 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         }
         children.push(suffix)
         layer.replaceChildren(...children)
-        state.prefix=prefix
+        state.prefix=prefix;recolor=true
       }
+      if(recolor)tint90(state)
       layer.scrollTop=ta.scrollTop;layer.scrollLeft=ta.scrollLeft
     })
+  }
+  function show90(state){
+    const ta=state.ta
+    if(only90(state)){
+      if(state.layer)removePaint90(state)
+      ta.toggleAttribute('bj90-only',true)
+      return
+    }
+    ta.removeAttribute('bj90-only')
+    if(!state.layer){
+      const layer=state.layer=node('div','bj88-ink')
+      layer.setAttribute('aria-hidden','true')
+      ta.parentElement.setAttribute('bj88-link','')
+      ta.after(layer)
+      state.dirty=true
+      if(typeof ResizeObserver==='function'){
+        state.watch=new ResizeObserver(state.fit);state.watch.observe(ta);state.watch.observe(ta.parentElement)
+      }
+      const attrs={attributes:true,attributeFilter:['style','class','data-theme-mode','data-theme','bj52-size','bj63-expand','dir']}
+      state.metrics=new MutationObserver(state.fit)
+      for(let n=ta;n;n=n.parentElement)state.metrics.observe(n,attrs)
+    }
+    paint88(state)
   }
   function sync88(state){
     if(!state||state!==linked88||!alive)return
@@ -6787,17 +7008,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     if(!hits.length){if(state.rows)clear88(state);return}
     state.hits=hits;state.rows=[...new Set(hits.map(m=>m.row))]
     if(!arm88(state)){clear88(state);notifyRoom('이 환경에서 단축어 연결을 사용할 수 없어요.');return}
-    if(!state.layer){
-      const layer=state.layer=node('div','bj88-ink')
-      layer.setAttribute('aria-hidden','true')
-      ta.parentElement.setAttribute('bj88-link','')
-      ta.after(layer)
-      state.dirty=true
-      if(typeof ResizeObserver==='function'){
-        state.watch=new ResizeObserver(state.fit);state.watch.observe(ta);state.watch.observe(ta.parentElement)
-      }
-    }
-    paint88(state)
+    show90(state)
   }
   function bind88(ta,signal){
     const state=linked88={id:currentId(),path:location.pathname,ta,index:null,text:'',frame:0}
@@ -6807,7 +7018,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     ta.addEventListener('input',update,{signal})
     ta.addEventListener('compositionend',update,{signal})
     ta.addEventListener('focus',update,{signal})
-    ta.addEventListener('scroll',()=>{if(state.layer){state.layer.scrollTop=ta.scrollTop;state.layer.scrollLeft=ta.scrollLeft}},{passive:true,signal})
+    ta.addEventListener('scroll',()=>{if(state.layer)paint88(state)},{passive:true,signal})
     window.addEventListener('storage',e=>{if(!e.key||e.key===store85)next88()},{signal})
     window.addEventListener('resize',state.fit,{passive:true,signal})
     doc.fonts?.addEventListener?.('loadingdone',state.fit,{signal})
@@ -7014,6 +7225,25 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     cap.append(title,add,dismiss)
     wrap.append(cap,main,warn)
     const gate=new AbortController(),signal=gate.signal
+    list.setAttribute('role','region')
+    list.setAttribute('aria-label','저장한 단축어 목록')
+    const viewport90=window.visualViewport
+    const fit90=()=>{
+      const v=viewport90&&viewport90.scale<=1.02?viewport90:null
+      const height=Math.floor(v?.height||innerHeight)
+      const offset=v?Math.max(0,Math.round(innerHeight-v.height-v.offsetTop)):0
+      dialogNode.style.setProperty('--bj90-view',height+'px')
+      dialogNode.style.setProperty('--bj90-offset',offset+'px')
+      wrap.toggleAttribute('bj90-short',height<460)
+    }
+    fit90()
+    window.addEventListener('resize',fit90,{signal})
+    viewport90?.addEventListener('resize',fit90,{signal})
+    viewport90?.addEventListener('scroll',fit90,{signal,passive:true})
+    signal.addEventListener('abort',()=>{
+      dialogNode.style.removeProperty('--bj90-view')
+      dialogNode.style.removeProperty('--bj90-offset')
+    },{once:true})
     let editing=null,confirming=null,dirty=()=>false
     const home=()=>{
       editing?.remove();editing=null;confirming=null
@@ -7137,7 +7367,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     dialogNode.addEventListener('cancel',guard,{capture:true,signal})
     dialogNode.addEventListener('click',guard,{capture:true,signal})
     dialogNode.addEventListener('close',()=>{if(!dialogNode.open||!wrap.isConnected)finish()},{signal})
-    query.oninput=render
+    query.oninput=()=>{list.scrollTop=0;render()}
     dialogNode.removeAttribute('bj53-message')
     dialogNode.replaceChildren(wrap)
     render()
@@ -7864,6 +8094,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
           const mid=payload?.messageId||payload?.message?.id
           if(key==='GENERATION_ENDED'||key==='GENERATION_METRICS_READY'||key==='MESSAGE_SWIPED')queueChapter68()
           if(!mid||mid===paper67?.id)closeTicket67()
+          if(key==='MESSAGE_EDITED'||key==='MESSAGE_DELETED'){
+            if(mid)namesById90.delete(String(mid));else namesById90.clear()
+            for(const el of all(chat60))if(!mid||el.closest(msg53)?.dataset.messageId===String(mid))queueContent62(el)
+          }
           if(mid){pages67.delete(mid);recent67.delete(mid)}
           else {pages67.clear();recent67.clear()}
           dirty67=true;pendingMessages53=true;schedule()
@@ -9117,7 +9351,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.31.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.31.1'))
     }
     function observeHidden(){
       let rounds=0

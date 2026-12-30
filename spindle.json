@@ -1,11 +1,11 @@
 {
-  "version": "5.31.0",
+  "version": "5.31.1",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "본편 단축어도 파란 이름으로 넣고, 캐릭터 폰과 받은 연락에 테마 10종을 골라 쓸 수 있어요.",
+  "description": "입력창의 단축어 글자 겹침을 고치고 전송한 내 메시지에도 단축어를 파란 밑줄로 표시해요. 긴 목록은 안에서 스크롤해요.",
   "permissions": [
     "chats",
     "characters"
