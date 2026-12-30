@@ -1,4 +1,27 @@
-// Byeolji Navigation • UI 5.31.1. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.31.2. Uses the host router, editors and message appendices.
+// Only a complete outer *...* enclosing at least one **...** is eligible.
+// Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
+function nested91(text){
+  const spans=[]
+  const pair=/(?<![\\*])\*(?!\s)([^*\r\n]*(?:\*\*[^*\r\n]+\*\*[^*\r\n]*)+)\*(?!\*)/gu
+  for(const match of text.matchAll(pair)){
+    if(match[0].includes('\\*')||match[0].includes('`'))continue
+    const start=match.index,end=start+match[0].length
+    const words=[...match[1].matchAll(/\*\*([^*]+)\*\*/gu)]
+    if(!words.length||words.some(m=>!m[1].trim()))continue
+    const mark=(from,to,kind)=>{if(to>from)spans.push({from,to,kind})}
+    mark(start,start+1,0)
+    let p=start+1
+    for(const word of words){
+      const a=start+1+word.index,b=a+word[0].length
+      mark(p,a,1);mark(a,a+2,0);mark(a+2,b-2,2);mark(b-2,b,0)
+      p=b
+    }
+    mark(p,end-1,1);mark(end-1,end,0)
+  }
+  return spans
+}
+
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -3431,7 +3454,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     rules+='[bj90-sent]{color:var(--bj90-ink,#145eba)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline;text-underline-offset:2px}'
     return rules+photoRules62(shadow)
   }
-  const watchOpts62={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','srcset','data-src','data-original','data-lightbox']}
+  const watchOpts62={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','srcset','data-src','data-original','data-lightbox','data-message-streaming']}
   const scope62='[data-component=MessageContent],[class*=inlineImageBtn]'
   const extraImg62='[data-message-id] img[data-lightbox],[data-message-id] img[class*=proseImage],[data-message-id] img[src^="http" i],[data-message-id] img[src^="//"]'
   const candidates62=scope62+','+extraImg62
@@ -3540,6 +3563,119 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       sentRanges90.set(owner,spans)
     }
   }
+  // A particle immediately after a strong word can leave the two outer
+  // asterisks intact. Read only the rendered paragraph, not the chat store.
+  const edits91=new Map()
+  const skip91=excluded60+',script,style,template,noscript,math,br,hr,img,video,iframe,input,details:not([open]),[hidden],[aria-hidden=true],[bj91-run],[data-message-reasoning-text],[data-component=MessageEditArea],.bj69-deck,'+plan76
+  const section91='p,div,section,article,blockquote,li,ul,ol,td,th,h1,h2,h3,h4,h5,h6'
+  const strong91='strong,b,[class*="proseBold"],[class*="proseInlineEmphasis"]'
+  function undo91(owner){
+    const changes=edits91.get(owner)
+    if(!changes)return
+    for(const [wrap,original] of changes){
+      if(!wrap.parentNode||!wrap.hasAttribute('bj91-run'))continue
+      if(original){
+        if(wrap.textContent===original.visible)wrap.replaceWith(original.source)
+        else wrap.replaceWith(doc.createTextNode(wrap.textContent))
+      }else wrap.replaceWith(...wrap.childNodes)
+    }
+    edits91.delete(owner)
+  }
+  function repair91(owner){
+    const cached=edits91.get(owner)
+    if(cached){
+      for(const wrap of cached.keys())if(!owner.contains(wrap)||!wrap.hasAttribute('bj91-run'))cached.delete(wrap)
+      if(!cached.size)edits91.delete(owner)
+    }
+    if((owner.host||owner).closest('[data-message-streaming=true],[contenteditable=true],[data-component=MessageEditArea]'))return false
+    if(!owner.textContent?.includes('*'))return false
+    const changes=cached||new Map()
+    let flat='',parts=[],stars=0,changed=false
+    function apply(){
+      if(!stars||flat.length<7)return
+      const spans=nested91(flat)
+      if(!spans.length)return
+      let pos=0
+      for(const {n,start,end} of parts){
+        while(pos<spans.length&&spans[pos].to<=start)pos++
+        if(pos===spans.length)break
+        if(spans[pos].from>=end)continue
+        if(n.nodeType===1){
+          if(spans[pos].kind!==2)continue
+          const em=node('em')
+          em.setAttribute('bj91-run','')
+          n.replaceWith(em);em.append(n)
+          changes.set(em,null);changed=true
+          continue
+        }
+        const wrap=node('span')
+        wrap.setAttribute('bj91-run','')
+        let last=start
+        for(let j=pos;j<spans.length&&spans[j].from<end;j++){
+          const {from,to,kind}=spans[j]
+          const a=Math.max(start,from),b=Math.min(end,to)
+          if(a>last)wrap.append(n.data.slice(last-start,a-start))
+          if(kind){
+            const em=node('em'),s=n.data.slice(a-start,b-start)
+            em.append(kind===2?node('strong','',s):s)
+            wrap.append(em)
+          }
+          last=b
+        }
+        if(last<end)wrap.append(n.data.slice(last-start))
+        n.replaceWith(wrap)
+        changes.set(wrap,{source:n,visible:wrap.textContent});changed=true
+      }
+    }
+    function flush(){
+      apply();flat='';parts=[];stars=0
+    }
+    function visit(parent,depth){
+      if(depth>64){flush();return}
+      for(const n of Array.from(parent.childNodes)){
+        if(n.nodeType===3){
+          if(!n.length)continue
+          const start=flat.length
+          flat+=n.data
+          if(n.data.includes('*'))stars++
+          parts.push({n,start,end:flat.length})
+          continue
+        }
+        if(n.nodeType!==1)continue
+        if(n.tagName==='BR'&&n.nextSibling&&n.nextSibling.nodeName!=='BR'&&n.previousSibling?.nodeName!=='BR'&&!/^\s*\*/.test(n.nextSibling.textContent)){
+          flat+='\ufffc';continue
+        }
+        if(n.matches(skip91)){flush();continue}
+        if(n.matches(strong91)){
+          if(!n.textContent.trim()||n.querySelector('code,pre,br,button,textarea')){flush();continue}
+          // A native strong node is a single token. Preserve its subtree.
+          const start=flat.length+2
+          flat+='**\ufffc**';parts.push({n,start,end:start+1});continue
+        }
+        if(n.matches(emphasis62)){
+          // In **“말”**이라고 the parser may consume the second closing
+          // star as the start of an em. Recover that missing boundary.
+          if(flat.endsWith('*')&&!flat.endsWith('**')&&flat.includes('**')&&!n.textContent.includes('*')){
+            flat+='*\ufffc*'
+          }else if(n.textContent.includes('**')){
+            flat+='*';visit(n,depth+1);flat+='*'
+          }else flat+='\ufffc'
+          continue
+        }
+        const block=n.matches(section91)
+        if(block)flush()
+        visit(n,depth+1)
+        if(block)flush()
+      }
+    }
+    const roots=owner.querySelectorAll('[data-message-prose],[class*="dem-page-"],.dem-phi-note>p,[class*="markdownContent"],[class*="messageText"],[class*="prose" i]:not([class*="proseItalic"],[class*="proseBold"],[class*="proseDialogue"],[class*="proseInlineEmphasis"])')
+    for(const el of roots){
+      if(el.closest(skip91)||el.parentElement?.closest(writing62)||!el.textContent.includes('*'))continue
+      visit(el,0);flush()
+    }
+    if(changed)edits91.set(owner,changes)
+    return changed
+  }
   function mountViews62(){
     if(!readerId60)return
     for(const [el,obs] of views62)if(!el.isConnected){obs.disconnect();views62.delete(el);purge62()}
@@ -3567,6 +3703,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     marked62.delete(el)
   }
   function purge62(){
+    for(const el of edits91.keys())if(!el.isConnected)undo91(el)
     for(const el of sentRanges90.keys())if(!el.isConnected)forget90(el)
     for(const el of marked62.keys())if(!el.isConnected)forget62(el)
     clearImages62(true)
@@ -3581,6 +3718,9 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const el=r.target.nodeType===1?r.target:r.target.parentElement
       const owner=el?.closest('[data-component=MessageContent],[class*=inlineImageBtn]')
       if(owner){
+        if(r.attributeName==='data-message-streaming'&&!owner.hasAttribute('data-message-streaming')){
+          for(const [host,entry] of islands60)if(owner.contains(host))queueContent62(entry.shadow)
+        }
         if(r.type==='characterData'&&owner.matches('[data-component=MessageContent]')){
           const card=owner.closest(msg53)
           if(card?.dataset.part==='character'&&(seen69.has(card)||owner.textContent.includes('별지')))queueInfo67(card)
@@ -3666,17 +3806,19 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const batch=[...pending62];pending62.clear()
     if(!readerId60)return
     const pass90={}
+    let repaired91=false
     for(const el of batch){
       if(!el.isConnected)continue
       try{photos62(el)}catch{}
       if(el.tagName==='IMG'||el.matches?.('[class*=inlineImageBtn]'))continue
       if(el.host||el.matches?.('[data-component=MessageContent]'))planLabels76(el)
       forget90(el)
+      try{if(repair91(el))repaired91=true}catch{}
       try{dialogue62(el)}catch{}
       try{paintSent90(el,pass90)}catch{}
     }
-    // Fallback browsers use spans. Suppress only our synchronous mark changes.
-    if(!high62){
+    // Suppress only our synchronous prose and fallback mark changes.
+    if(!high62||repaired91){
       for(const obs of views62.values())obs.takeRecords()
       for(const {watch} of islands60.values())watch.takeRecords()
     }
@@ -3688,6 +3830,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     views62.clear()
     for(const el of marked62.keys())forget62(el)
     high62?.clear();reset90()
+    for(const el of edits91.keys())undo91(el)
     clearImages62(false)
     lastMarks62='';lastWidth62=''
   }
@@ -3714,7 +3857,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const entry=islands60.get(host)
     if(!entry)return
     const {shadow,fallback,watch}=entry
-    watch.disconnect();forget62(shadow)
+    watch.disconnect();forget62(shadow);undo91(shadow)
     host.removeAttribute('bj76-reply');clearPlans76(shadow)
     if(fallback)fallback.remove()
     else try{shadow.adoptedStyleSheets=shadow.adoptedStyleSheets.filter(s=>s!==sheet60)}catch{}
@@ -4707,7 +4850,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.31.1'))
+    if(side==='right')heading.append(node('span','bj61-version','5.31.2'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -9351,7 +9494,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.31.1'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.31.2'))
     }
     function observeHidden(){
       let rounds=0
@@ -11550,6 +11693,23 @@ function heartCamera78(abort,exit78){
     ({ text, styles } = regexReplaceStyled(text, styles, /\n{3,}/g, '\n\n'));
     // 문단 안 빈 줄은 없앤다 (문단 사이 간격은 그림에서 따로 준다)
     if (opt.joinBlank) ({ text, styles } = regexReplaceStyled(text, styles, /\n{2,}/g, '\n'));
+    // Preserve both styles in unrendered nested markdown, including raw captures.
+    if (text.includes('**')) {
+      const spans = nested91(text)
+      if (spans.length) {
+        const out = [], next = []
+        let k = 0
+        for (let j = 0; j < text.length; j++) {
+          while (k < spans.length && spans[k].to <= j) k++
+          const kind = spans[k]?.from <= j ? spans[k].kind : -1
+          if (!kind) continue
+          out.push(text[j])
+          next.push(kind < 0 ? styles[j] : { ...styles[j], i: true, ...(kind === 2 ? { b: true } : {}) })
+        }
+        text = out.join('')
+        styles = next
+      }
+    }
     // 화면에서 안 바뀐 *기울임*, **굵게** 표시를 진짜 서식으로
     {
       let out = '';

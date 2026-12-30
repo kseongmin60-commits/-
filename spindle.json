@@ -1,11 +1,11 @@
 {
-  "version": "5.31.1",
+  "version": "5.31.2",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "입력창의 단축어 글자 겹침을 고치고 전송한 내 메시지에도 단축어를 파란 밑줄로 표시해요. 긴 목록은 안에서 스크롤해요.",
+  "description": "지문 안에서 강조한 단어에 조사가 붙어도 지문 색과 굵은 글씨가 함께 표시돼요.",
   "permissions": [
     "chats",
     "characters"
