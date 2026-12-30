@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.29.2. Local UI only. Uses the host's own router and editors.
+// Byeolji Navigation • UI 5.31.0. Uses the host router, editors and message appendices.
 export function setup(ctx) {
   const doc=document, root=doc.documentElement
   const q=(s,p=doc)=>p.querySelector(s)
@@ -1604,6 +1604,56 @@ html[bj-active][bj-reader] [data-component="ChatView"] button[data-component="Sc
   content:""!important; position:absolute!important; inset:-7px!important;
   background:transparent!important; pointer-events:auto!important;
 }
+#bj-tray .bj89-gallery .bj72-guide{font-size:12.5px;margin-bottom:9px}
+#bj-tray .bj89-gallery .bj72-grid{gap:5px}
+#bj-tray .bj89-gallery .bj72-tile{min-height:40px;padding-inline:5px;gap:5px;justify-content:center}
+#bj-tray .bj89-gallery .bj72-current{margin:10px 3px 0}
+#bj-tray .bj89-gallery .bj72-preview{scroll-margin-block:5px 68px}
+#bj-tray .bj89-gallery .bj72-preview .bj69-deck{margin:6px auto 9px}
+#bj-tray .bj89-gallery .bj72-tile .bj72-swatch{width:14px;height:14px}
+@media(min-width:352px){
+  #bj-tray .bj89-gallery .bj72-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #bj-tray .bj89-gallery .bj72-tile{padding-inline:2px;font-size:12.5px;letter-spacing:-.04em;gap:4px}
+  #bj-tray .bj89-gallery .bj72-tile .bj72-swatch{width:12px;height:12px}
+}
+@media(min-width:435px){
+  #bj-tray .bj89-gallery .bj72-tile{font-size:13.5px}
+}
+
+html[bj-reader] [data-component=InputArea] [bj88-link]{position:relative!important}
+html[bj-reader] body [data-component=InputArea] .bj88-ink{
+  display:block!important;position:absolute!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;
+  text-size-adjust:100%!important;-webkit-text-size-adjust:100%!important;z-index:3;overflow:hidden!important;
+  box-sizing:border-box!important;white-space:pre-wrap!important;border:0!important;margin:0!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;box-shadow:none!important;text-shadow:none!important;
+  --bj88-blue:#1c64c8
+}
+html:is([data-theme-mode="dark"],[data-theme="dark"],.dark)[bj-reader] body [data-component=InputArea] .bj88-ink{--bj88-blue:#89bcff}
+html[bj-reader] body [data-component=InputArea] .bj88-ink .bj88-word{
+  display:inline!important; font:inherit!important;letter-spacing:inherit!important;word-spacing:inherit!important;white-space:inherit!important;
+  padding:0!important;margin:0!important;border:0!important;cursor:text;
+  color:var(--bj88-blue)!important;-webkit-text-fill-color:var(--bj88-blue)!important;
+  text-decoration:underline solid var(--bj88-blue) 1px!important;text-underline-offset:2px;
+  background:color-mix(in srgb,var(--bj88-blue) 10%,transparent)!important;border-radius:3px
+}
+#bj-tray .bj85-body .bj85-field{margin-bottom:0}
+#bj-tray .bj85-body .bj85-field textarea{
+  min-height:88px;max-height:1400px!important;resize:vertical;overflow:auto!important;overscroll-behavior:contain
+}
+#bj-tray .bj85-panel .bj88-resize{
+  display:grid;grid-template-columns:1fr minmax(90px,1fr) 1fr;align-items:center;
+  min-height:38px;margin:1px 0 8px;color:var(--bj-mid)
+}
+#bj-tray .bj85-panel .bj88-count{font-size:12px;font-variant-numeric:tabular-nums;margin-left:3px}
+#bj-tray .bj85-panel .bj88-grip{height:37px;display:grid;place-items:center;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+#bj-tray .bj85-panel .bj88-grip::after{content:'';background:currentColor;width:42px;height:4px;opacity:.46;border-radius:8px}
+#bj-tray .bj85-panel .bj88-grip:is(:active,:focus-visible)::after{opacity:1;color:var(--c85)}
+#bj-tray .bj85-panel .bj88-expand{min-height:35px;justify-self:end;padding:0 5px;font-size:13px;font-weight:630;color:var(--c85)}
+#bj-tray .bj85-panel .bj85-use:disabled{opacity:.55;cursor:default}
+#bj-tray .bj85-panel .bj85-copy strong,#bj85-hints .bj85-copy strong{color:#215dac}
+html[data-theme-mode=dark] :is(#bj-tray .bj85-panel,#bj85-hints) .bj85-copy strong{color:#92bfff}
+
+
 /* Personal shortcuts share the other writing tools' dimensions. */
 ${toolsRowCSS} > button.bj85-slash{
  grid-area:3/1/4/2!important;display:inline-grid!important;align-self:center!important;justify-self:start!important;place-items:center!important;
@@ -1652,14 +1702,11 @@ ${toolsRowCSS} > button.bj51-model{max-width:max(0px,calc(100% - 178px))!importa
 #bj-tray .bj85-search input{background:transparent;border:none;box-shadow:none;padding:4px 0;min-height:42px}
 #bj-tray .bj85-panel :is(.bj85-search:focus-within,.bj85-field input:focus,.bj85-field textarea:focus){outline:1.5px solid var(--c85);outline-offset:0}
 #bj-tray .bj85-list{margin-top:8px}
-#bj-tray .bj85-row,#bj-tray .bj85-panel .bj85-preset{display:flex;width:100%;align-items:center;gap:4px;min-height:61px;border-bottom:1px solid var(--bj-line);border-radius:0}
-#bj-tray .bj85-panel .bj85-preset{gap:14px;justify-content:flex-start;padding:8px 10px;text-align:left}
-#bj-tray .bj85-preset>svg{color:var(--c85)}
+#bj-tray .bj85-row{display:flex;width:100%;align-items:center;gap:4px;min-height:61px;border-bottom:1px solid var(--bj-line);border-radius:0}
 #bj-tray .bj85-row :is(.bj85-pin,.bj85-edit){padding:0;flex:0 0 36px;color:var(--bj-mid)}
 #bj-tray .bj85-row .bj85-pin[aria-pressed=true]{color:var(--c85);background:var(--fill85);min-height:36px;border-radius:11px}
 #bj-tray .bj85-pin[aria-pressed=true] svg{fill:currentColor}
 #bj-tray .bj85-panel .bj85-use{flex:1;padding:9px 3px;min-width:0;justify-content:flex-start;text-align:left}
-#bj-tray .bj85-next{font-size:21px;color:var(--bj-mid);font-weight:400}
 #bj-tray .bj85-copy,#bj85-hints .bj85-copy{display:block;flex:1;min-width:0;text-align:left}
 .bj85-copy>strong,.bj85-copy>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bj-tray .bj85-copy>strong,#bj85-hints .bj85-copy>strong{font-size:15px;font-weight:680;color:var(--bj-fg);line-height:1.55}
@@ -1695,7 +1742,7 @@ ${toolsRowCSS} > button.bj51-model{max-width:max(0px,calc(100% - 178px))!importa
 #bj85-hints button[aria-selected=true]{background:var(--fill85)}
 #bj85-hints .bj85-copy>span{margin-top:0}
 @media(hover:hover){
- #bj-tray .bj85-panel :is(.bj85-row,.bj85-preset):hover,#bj85-hints button:hover{background:color-mix(in srgb,var(--fill85) 64%,transparent)}
+ #bj-tray .bj85-panel .bj85-row:hover,#bj85-hints button:hover{background:color-mix(in srgb,var(--fill85) 64%,transparent)}
 }
 
 
@@ -1932,6 +1979,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   function refreshFace87(){
     if(!readerId60)return
     paint60()
+    linked88?.fit()
     updatePanel60?.()
   }
   function save77(patch){
@@ -4518,7 +4566,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.29.2'))
+    if(side==='right')heading.append(node('span','bj61-version','5.31.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5129,8 +5177,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const who=node('span','ownername',title+'의 폰')
     tail.append(sym69('wifi'),sym69('power'));sourceKey(tail)
     status.append(who,tail)
-    const wallpaper=night69()
-    box.append(wallpaper,status,content)
+    box.append(status,content)
     const used=new Set()
     const home=()=>{
       const clock=node('div','phoneclock')
@@ -5210,16 +5257,12 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     if(kind==='단톡')items.forEach(m=>add(m.name+' · '+m.body,'〈'+title+'〉에서 '+m.name+'의 메시지 ('+m.time+') — '+m.body))
     return pieces
   }
-  function put71(ta,room,before,command,text,status){
+  function put71(ta,room,before,text,status){
     const warn=t=>{status.textContent=t;status.setAttribute('data-error','')}
     if(!dialogNode.open||!status.isConnected||ta!==draft69()||!ta?.isConnected||room!==roomKey||room!==location.pathname||ta.disabled||ta.readOnly||ta.value!==before){
       warn('입력창이나 대화가 바뀌었어요. 닫고 다시 열어 주세요.');return
     }
-    if(command?.field===ta){
-      insert85(command,text,warn,true)
-      return
-    }
-    const original=command&&before===command?'':before
+    const original=before
     if(!text.trim()){warn('붙일 내용을 입력해 주세요.');return}
     if(original.includes(text)){warn('같은 내용이 이미 입력창에 있어요.');return}
     const out=original+(original&&!original.endsWith('\n')?'\n':'')+text
@@ -5265,7 +5308,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(!holder.isConnected||!source.isConnected||!groupCurrent75(sources75.get(source))||!sources75.get(source).views.includes(holder)){
         note.textContent='원래 답변이 바뀌었어요. 닫고 다시 확인해 주세요.';return
       }
-      put71(ta,room,before,'',area.value.trim(),note)
+      put71(ta,room,before,area.value.trim(),note)
     },'bj69-go bj71-apply')
     wrap.append(cap,label,edit,note,add)
     wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();closeSheet()}e.stopPropagation()})
@@ -5789,11 +5832,198 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
 
 
+  // Matching phone and notification themes are view-only and live inside
+  // the generated card. Preserve open apps and read badges when switching.
+  const phoneThemes89=[
+    // id, label, layout, paper, tint, ink, accent, tile, dark paper, dark tint, dark ink, dark accent, dark tile
+    ['mono','모노','mono','f3f3ef e2e4df 262c2c 374544 fffffd','1e2122 333839 f1f2ee d0d8d4 303536'],
+    ['haze','물안개','glass','eef4f8 b4cbdc 223952 365a82 f7fdff','172333 30475d e5f1ff b4d4ef 2e435a'],
+    ['forest','포레','list','eff2e9 d4dfcf 243d35 355d4d f8faf4','162824 2b4236 dfeee3 b0d8bf 263b32'],
+    ['rose','로제','round','fff6f5 e9c6c6 572f3a 94515e fffbfa','301f28 56343b fbe7e9 f4bbc4 472e39'],
+    ['film','필름','film','252421 35332e f4eddd e7bd7a 38362e','1a1917 2e2b25 f7efdd e5b87a 333029'],
+    ['ink','잉크','ledger','f8f7f1 e3e2db 262727 343636 fffffb','202224 343637 f0eee7 deddd5 313334'],
+    ['red','버밀리언','band','faf5ed f1e3d7 392b29 9d3932 fffbf5','2d2423 44302e f8eeea f1afa1 3b3130'],
+    ['violet','라일락','tiles','f3f0f9 ddd6ed 393053 685886 fbfaff','251f33 3c3351 f2ebff cbbced 39304b'],
+    ['blue','블루아워','blue','172840 304764 eef5ff b0d6fb 293f5a','101d30 293d58 e9f2ff b5d5f8 25364e'],
+    ['sand','샌드','sand','f7f0e4 e6d9c3 483726 835836 fffaf1','29241f 483b30 f9efde e5c397 3c3128']
+  ]
+  function installPhone89(){
+    const sheet=`  article:is(.lock,.pocket){
+    --pad89:clamp(12px,5cqi,22px);--paper:var(--tile89);--ink:var(--ink89);--blue:var(--ac89);
+    --hair:color-mix(in srgb,var(--ink) 14%,var(--bg89));--sky:color-mix(in srgb,var(--tint89) 66%,var(--tile89));
+    --muted:color-mix(in srgb,var(--ink) 74%,var(--bg89));--badge89:var(--ac89);
+    --rim89:color-mix(in srgb,var(--ink) 10%,transparent);
+    --panel89:var(--tile89);--glyph89:var(--ac89);--r89:29%;
+    --hl89:color-mix(in srgb,var(--ac89) 10%,var(--tile89));
+    background:var(--bg89);color:var(--ink);border:1px solid var(--hair);
+    min-height:0;border-radius:27px;padding:10px var(--pad89) 10px;
+    box-shadow:0 6px 16px #151c2809,0 1px 2px #151c2809;isolation:isolate;
+    font-family:var(--by4-f,system-ui,sans-serif);font-weight:480;line-height:1.44
+  }
+  .night,.phonehint{display:none}
+  article .status{color:var(--ink);font-size:12px;letter-spacing:-.01em;font-weight:650;min-height:32px;padding:0 2px;gap:6px}
+  article .status>span:last-child{flex:none;gap:6px}
+  article .status .src{color:var(--muted);margin-right:-6px;opacity:1}
+  article .status svg{stroke-width:1.75}
+  article .status .src svg{width:16px}
+  article .status .ownername{flex:auto;min-width:0}
+  .phoneclock,.lockhead{margin:23px 0 30px;text-align:center;text-shadow:none;letter-spacing:-.025em;line-height:1.4;font-size:13px;color:var(--ac89);font-weight:600}
+  .phoneclock strong,.lockhead strong{display:block;color:var(--ink);font:450 clamp(45px,19cqi,74px)/1.1 system-ui,sans-serif;letter-spacing:-.067em;font-variant-numeric:tabular-nums;margin:1px 0;overflow-wrap:anywhere}
+  article.lock .lockhead{margin:12px auto 21px;min-width:0}
+  .lockhead>svg{width:15px;height:15px;margin-bottom:8px}
+  .phoneclock>span:empty{display:none}
+  .appgrid{margin:0;gap:18px 5px;padding:4px 0 10px}
+  .appicon{color:var(--ink);text-shadow:none;letter-spacing:-.025em;min-width:0;min-height:44px;font-weight:530;gap:6px;justify-content:flex-start;border-radius:16px}
+  .appicon>span:last-child{font-size:12px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .appicon:active .apptile{transform:scale(.93)}
+  .apptile{
+    color:var(--glyph89);width:clamp(39px,15cqi,58px);border-radius:var(--r89);
+    background:var(--panel89)!important;box-shadow:inset 0 0 0 1px var(--rim89),0 2px 3px #00000005;
+    border:0
+  }
+  .apptile svg{width:49%;height:49%;stroke-width:1.65}
+  .apptile small,.alerts small{
+    display:inline-grid;place-items:center;
+    border-radius:12px;font:650 10px/1.1 system-ui,sans-serif;letter-spacing:-.03em;
+    min-width:17px;height:17px;padding:0 4px;background:var(--badge89);color:var(--bg89);
+    box-shadow:0 0 0 1.5px var(--bg89);top:-4px;right:-4px
+  }
+  .alerts small[hidden]{display:none}
+  .pocket:after,.lock:after{content:'';display:block;background:var(--ink);opacity:.74;width:28%;height:4px;border-radius:8px;margin:17px auto 0}
+  .appwindow{background:var(--tile89);color:var(--ink);min-height:260px;border:1px solid var(--rim89);margin-top:7px}
+  .apphead{padding:4px 12px;background:transparent;border-bottom:1px solid var(--hair)}
+  .appback,.apphead .amount,.appglyph,.phoneempty,.caption,.loghead time,.trashpeek{color:var(--muted)!important}
+  .apphead strong{font-size:14px}
+  .appback,.appglyph{color:var(--ac89)!important}
+  .apphead .amount{font-size:11px}
+  .logitem{margin:0 13px;padding:14px 0}
+  .loghead{gap:6px;align-items:center}
+  .loghead b{min-width:0;flex:1;overflow-wrap:anywhere}
+  .loghead time{max-width:40%;font-variant-numeric:tabular-nums;opacity:1;overflow-wrap:anywhere;letter-spacing:-.025em}
+  .logitem p{font-size:14px;line-height:1.65}
+  .logitem.app0 p{background:var(--hl89);color:var(--ink);border-radius:5px 15px 15px 15px;margin-top:9px}
+  .logitem:is(.app3,.app6) p{font-size:20px;line-height:1.54;overflow-wrap:anywhere}
+  .appwindow .trashpeek{white-space:pre-wrap;overflow-wrap:anywhere}
+  .trashpeek[aria-expanded=true]{background:var(--hl89);border-color:transparent;color:var(--ink)!important;text-align:left}
+  article .alerts{color:var(--ink);text-shadow:none;font-size:13px;font-weight:660}
+  article.lock[data-look] .push{background:var(--tile89);border:1px solid var(--rim89);color:var(--ink);margin-top:7px;box-shadow:none;border-radius:18px;padding:12px}
+  .push .badge{background:var(--hl89);color:var(--ac89);border-radius:11px}
+  .push .badge:after{background:var(--badge89);border-color:var(--tile89)}
+  .push header{flex-wrap:wrap;column-gap:6px;row-gap:0}
+  .push header b{max-width:100%;overflow-wrap:anywhere}
+  .push header span,.push time{font-size:11px;opacity:1;color:var(--muted)}
+  .push .detail{margin-top:2px}
+  .push[aria-expanded=true] .detail{white-space:pre-wrap}
+  article button:focus-visible{outline:2px solid var(--ac89)}
+  /* Layouts */
+  article:is(.pocket,.lock)[data-look=mono]{--panel89:var(--ink);--glyph89:var(--bg89);--badge89:var(--ink)}
+  [data-look=mono] .phoneclock{margin:20px 0 27px;display:flex;flex-direction:column-reverse;text-align:left;gap:4px;padding:0 5px 20px;border-bottom:1px solid var(--hair)}
+  [data-look=mono] :is(.phoneclock,.lockhead) strong{font-weight:540;letter-spacing:-.08em}
+  [data-look=mono] .apptile small{background:var(--tile89);color:var(--ink);border:1px solid var(--hair);box-shadow:0 0 0 1.5px var(--bg89)}
+  [data-look=mono] .push .badge{background:var(--ink);color:var(--bg89)}
+  article:is(.pocket,.lock)[data-look=glass]{
+    background:radial-gradient(ellipse 84% 43% at 85% 42%,var(--bg89),transparent),linear-gradient(150deg,var(--tint89),var(--bg89) 55%,var(--tint89));
+    --panel89:color-mix(in srgb,var(--tile89) 68%,transparent);
+    --rim89:#ffffff40;--r89:32%
+  }
+  [data-look=glass] .apptile{box-shadow:inset 0 1px 1px #ffffff89,0 5px 11px #49627e12}
+  [data-look=glass] .appgrid{padding:18px 3px 13px;border:1px solid var(--rim89);border-radius:25px;background:color-mix(in srgb,var(--tile89) 29%,transparent)}
+  [data-look=glass] :is(.phoneclock,.lockhead) strong{font-weight:340;letter-spacing:-.06em}
+  article:is(.pocket,.lock)[data-look=list]{--panel89:transparent;--r89:12px}
+  [data-look=list] .phoneclock{padding:15px 18px 17px;text-align:left;border-radius:18px;background:var(--tint89);margin:11px 0 12px}
+  [data-look=list] .phoneclock strong{font-size:clamp(38px,16cqi,61px);font-weight:450}
+  [data-look=list] .appgrid,[data-look=ledger] .appgrid,[data-look=tiles] .appgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:0}
+  :is([data-look=list],[data-look=ledger],[data-look=tiles]) .appicon{display:flex;flex-direction:row;align-items:center;min-height:47px;gap:7px;position:relative;padding:8px 24px 8px 10px}
+  :is([data-look=list],[data-look=ledger],[data-look=tiles]) .apptile{width:20px;position:static;box-shadow:none;flex:none;aspect-ratio:1;background:transparent!important}
+  :is([data-look=list],[data-look=ledger],[data-look=tiles]) .apptile svg{width:100%;height:100%;stroke-width:1.7}
+  :is([data-look=list],[data-look=ledger],[data-look=tiles]) .apptile small{position:absolute;right:9px;top:50%;transform:translateY(-50%);box-shadow:none;background:transparent;color:var(--ac89);font-size:11px;min-width:0;padding:0}
+  [data-look=list] .appicon{background:var(--tile89);border:1px solid var(--rim89);border-radius:14px}
+  [data-look=list] .push .badge{border-radius:50%;background:var(--ac89);color:var(--bg89)}
+  article:is(.pocket,.lock)[data-look=round]{background:radial-gradient(ellipse 68% 63% at 50% 102%,var(--tint89),transparent),var(--bg89);--r89:50%;--rim89:transparent}
+  [data-look=round] .apptile{box-shadow:0 3px 10px #56273612,0 1px 2px #56273609}
+  [data-look=round] :is(.phoneclock,.lockhead) strong,[data-look=sand] :is(.phoneclock,.lockhead) strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(46px,21cqi,76px);letter-spacing:-.05em}
+  [data-look=round] .appgrid{row-gap:20px}
+  [data-look=round] .push .badge{border-radius:50%}
+  article:is(.pocket,.lock)[data-look=film]{--r89:11px;--rim89:color-mix(in srgb,var(--ac89) 19%,transparent);border-radius:20px}
+  [data-look=film] .phoneclock,[data-look=film] .lockhead{border-top:1px solid var(--rim89);border-bottom:1px solid var(--rim89);padding:15px 4px;margin:9px 0 21px;letter-spacing:.09em;font-size:12px}
+  [data-look=film] :is(.phoneclock,.lockhead) strong,[data-look=blue] :is(.phoneclock,.lockhead) strong{font-family:ui-monospace,monospace;letter-spacing:-.065em;font-size:clamp(38px,17cqi,66px);font-weight:500;color:var(--ac89)}
+  [data-look=film] .apptile{box-shadow:0 2px 3px #0004,inset 0 1px var(--rim89)}
+  [data-look=film] .lockhead>svg{display:none}
+  article:is(.pocket,.lock)[data-look=ledger]{border:1.5px solid var(--ink);border-radius:15px;box-shadow:0 3px var(--ink)}
+  [data-look=ledger] .phoneclock{display:flex;flex-direction:column-reverse;align-items:flex-start;margin:7px 0 13px}
+  [data-look=ledger] .appgrid{column-gap:14px;row-gap:0}
+  [data-look=ledger] .appgrid .appicon{border-top:1px solid var(--ink);border-radius:0;padding-inline:2px 21px}
+  [data-look=ledger] .appicon>span:last-child{font-weight:650}
+  article.lock[data-look=ledger] .push,[data-look=ledger] .appwindow{border-radius:0;background:none;border:none;border-top:1px solid var(--ink);padding-inline:0}
+  article:is(.pocket,.lock)[data-look=band]{--glyph89:var(--ink);--r89:18%;border-radius:23px}
+  [data-look=band] .phoneclock,article.lock[data-look=band] .lockhead{display:flex;flex-direction:column-reverse;gap:4px;align-items:flex-start;margin:10px calc(-1 * var(--pad89)) 24px;padding:17px calc(var(--pad89) + 4px);background:#9b3c36;color:#fff3e7;line-height:1.15;letter-spacing:.05em;font-size:12px}
+  [data-look=band] :is(.phoneclock,.lockhead) strong{color:inherit;font-weight:640;letter-spacing:-.075em}
+  [data-look=band] .lockhead>svg{display:none}
+  [data-look=band] .apptile{box-shadow:none;background:transparent!important;outline:1px solid var(--hair)}
+  [data-look=tiles] .phoneclock{margin:12px 0 20px}
+  [data-look=tiles] .appicon{background:var(--tile89);border-radius:30px}
+  [data-look=tiles] .appicon:nth-child(4n+1),[data-look=tiles] .appicon:nth-child(4n){background:var(--tint89)}
+  [data-look=tiles] .phoneclock strong{font-weight:360}
+  article:is(.pocket,.lock)[data-look=blue]{--panel89:transparent;background:linear-gradient(162deg,var(--bg89) 22%,var(--tint89));--rim89:color-mix(in srgb,var(--ac89) 35%,transparent);--r89:50%}
+  [data-look=blue] .phoneclock{margin:19px 0 28px;display:flex;flex-direction:column-reverse;gap:7px}
+  [data-look=blue] .apptile{box-shadow:inset 0 0 0 1px var(--rim89)}
+  [data-look=blue] .apptile small{box-shadow:0 0 0 1.5px var(--tint89)}
+  article:is(.pocket,.lock)[data-look=sand]{--panel89:var(--ac89);--glyph89:var(--bg89);--r89:37%}
+  [data-look=sand] .phoneclock{margin:15px 0 25px;display:flex;flex-direction:column-reverse;align-items:flex-end;padding:8px 14px 15px 0;border-right:4px solid var(--ac89);gap:5px}
+  [data-look=sand] .apptile{width:clamp(37px,13cqi,54px)}
+  [data-look=sand] .appgrid{gap:22px 4px}
+  [data-look=sand] .apptile small{background:var(--tile89);color:var(--ink);border:1px solid var(--hair)}
+  :host([data-raw]) article[data-look]{border-radius:13px;padding:2px 12px;min-height:0;box-shadow:none;background:var(--bg89)}
+  :host([data-raw]) article[data-look] :is(.alerts,.lockhead,.push,.phonecontent),:host([data-raw]) article[data-look]:after{display:none}
+  @container(max-width:305px){
+    article:is(.lock,.pocket){--pad89:10px}
+    :is([data-look=list],[data-look=ledger],[data-look=tiles]) .appicon{padding:6px 20px 6px 6px;gap:4px}
+    :is([data-look=list],[data-look=ledger],[data-look=tiles]) .apptile small{right:6px}
+    :is([data-look=list],[data-look=ledger],[data-look=tiles]) .apptile{width:17px}
+    [data-look] .appicon>span:last-child{font-size:11.5px}
+    article.lock[data-look] .push{gap:7px}
+  }
+  @container(max-width:248px){
+    article:is(.lock,.pocket){--pad89:8px}
+    [data-look] .appgrid{gap:13px 2px}
+    :is([data-look=list],[data-look=ledger],[data-look=tiles]) .appgrid{grid-template-columns:1fr;gap:5px}
+    .appicon>span:last-child{font-size:11px}
+    article .apptile{width:34px}
+    .apptile small{top:-6px;right:-4px;min-width:14px;height:14px;font-size:9px}
+    .logitem{margin-inline:8px}
+    .push .badge{width:25px;height:25px}
+    article.lock[data-look] .push{padding:9px}
+  }
+`
+    const colors=s=>s.split(' ').map(t=>'#'+t)
+    const palette=([bg,tint,ink,accent,tile])=>`--bg89:${bg};--tint89:${tint};--ink89:${ink};--ac89:${accent};--tile89:${tile}`
+    const choices=phoneThemes89.map(([id,name,type,light,dark])=>{
+      const [paper,tint,ink,accent]=colors(light)
+      const style=`:host{container-type:inline-size}article{${palette(colors(light))}}:host-context([data-theme-mode="dark"]) article,:host-context([data-theme="dark"]) article,:host-context(html.dark) article{${palette(colors(dark))}}`+sheet
+      return {id,name,type,colors:[tint,accent],style}
+    })
+    choices.push({id:'night',name:'옛 야경',colors:['#263556','#be91a6'],style:''})
+    const storage='byeolji.card-theme.v1.phone'
+    let saved
+    try{saved=localStorage.getItem(storage)}catch{}
+    const group={storage,choices,current:choices.find(t=>t.id===saved)||choices[0]}
+    for(const kind of ['연락','캐릭터폰'])skinGroups72.set(kind,group)
+  }
+  installPhone89()
+
   function styleCard72(view,skin,type=type73){
     const sh=view.shadowRoot
     if(!sh||!skin)return
     face73(view,skin,type)
     if(view.dataset.bj72Skin===skin.id)return
+    const phone=sh.querySelector('article:is(.pocket,.lock)')
+    if(phone){
+      if(skin.type)phone.dataset.look=skin.type
+      else delete phone.dataset.look
+      const art=phone.querySelector('.night')
+      if(skin.id==='night'){if(!art)phone.prepend(night69())}
+      else art?.remove()
+    }
     let style=sh.querySelector('style[data-bj72]')
     if(!skin.style)style?.remove()
     else{
@@ -5881,7 +6111,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const banner=node('div','lockhead'),list=node('div','alerts','알림'),count=node('small','',String(items.length))
       right.append(sym69('wifi'));sourceKey(right);top.append(node('span','','메시지'),right)
       banner.append(sym69('lock'),node('span','',title),node('strong','',items[0].time))
-      list.append(count);box.append(night69(),top,banner,list)
+      list.append(count);box.append(top,banner,list)
       let unread=items.length
       for(const m of items){
         const k=button('',e=>{
@@ -6010,7 +6240,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   const quick69=iconKey('bj69Magic','본편 단축어',e=>{e.stopPropagation();open69()},'bj69-magic')
   quick69.setAttribute('aria-haspopup','dialog')
   const draft69=()=>quick69.parentElement?.querySelector('textarea[name=chat-message]')
-  function open69(index=0,command=''){
+  function open69(index=0){
     const ta=draft69(),room=roomKey
     if(!ta||ta.disabled||ta.readOnly||!room||room!==location.pathname||dialogNode.open)return
     if(doc.activeElement===ta)ta.blur()
@@ -6030,7 +6260,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     for(const [idx,t] of [[2,'받은 연락'],[4,'캐릭터 폰']])modes71.append(button(t,()=>select(idx),'bj71-mode'))
     const demo=node('details','bj69-demo'),toggle=node('summary','','예시 미리보기'),stage=node('div')
     demo.append(toggle,stage)
-    const edits=meta69.map(()=>''),books=meta69.map((_,i)=>book70(i))
+    const edits=meta69.map((_,i)=>picked89(linked88,i)?.topic||''),books=meta69.map((_,i)=>book70(i))
+    const personal89=keys88(load85(),currentId())
     const main=node('div','bj70-main'),editor=node('div','bj70-editor')
     editor.hidden=true
     let editing=false,leaving=null
@@ -6049,7 +6280,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     row.append(field,modify)
     const excerpt=node('p','bj70-excerpt')
     const info=node('p','bj70-info');info.setAttribute('role','status')
-    const warn=node('p','bj69-tip','직접 전송하면 요청과 답변이 본편 대화에 남아요.')
+    const warn=node('p','bj69-tip','')
     warn.setAttribute('role','status')
     function message(note,problem=false){
       info.textContent=note;info.hidden=!note;info.toggleAttribute('data-error',problem)
@@ -6172,7 +6403,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(!group)return
       const font=index===1?' · '+fonts73.find(f=>f[0]===type73)[1]:''
       const name=node('span','bj72-name',group.current.name+font)
-      theme72.append(icon('theme'),node('span','','카드 테마'),swatch72(group.current),name,sym69('down'))
+      theme72.append(icon('theme'),node('span','',index===2||index===4?'폰 테마':'카드 테마'),swatch72(group.current),name,sym69('down'))
       theme72.setAttribute('aria-label',meta69[index][0]+' 카드 테마 변경 · '+group.current.name)
     }
     function openThemes72(){
@@ -6194,6 +6425,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       }
       const gallery=node('div','bj72-gallery')
       const guide=node('p','bj72-guide','예시로 미리 봐요. 적용하면 이 기기의 모든 채팅에서 이전 카드도 함께 바뀌어요.')
+      if(kind==='캐릭터폰'||kind==='연락'){gallery.classList.add('bj89-gallery');guide.textContent='캐릭터 폰과 받은 연락의 이전 카드에도 적용돼요.'}
       const grid=node('div','bj72-grid')
       grid.setAttribute('role','group');grid.setAttribute('aria-label','테마 목록')
       const status=node('div','bj72-current')
@@ -6219,6 +6451,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         catch{warning='저장 공간을 사용할 수 없어 이번 화면에서만 테마를 적용했어요.'}
         group.current=next
         refreshCards72(kind,next)
+        if(kind==='캐릭터폰'||kind==='연락')refreshCards72(kind==='연락'?'캐릭터폰':'연락',next)
         displayTheme72();show()
         leave()
         if(warning)message(warning,true)
@@ -6231,13 +6464,22 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         grid.append(tile)
         return tile
       })
-      function pickSkin(i){
+      function pickSkin(i,initial89=false){
         chosen=i
         const t=options[i],same=group.current===t&&fontId===type73
         tiles.forEach((tile,j)=>tile.setAttribute('aria-pressed',String(j===i)))
         status.replaceChildren(node('b','',t.name+(same?' · 사용 중':'')),node('span','',String(i+1)+' / '+options.length))
         apply.textContent=same?'선택 유지':t.name+' 적용'
         preview.replaceChildren(build69(example,null,t,fontId))
+        if(!initial89&&gallery.classList.contains('bj89-gallery')&&dialogNode.open&&gallery.isConnected){
+          requestAnimationFrame(()=>{
+            if(!preview.isConnected||!dialogNode.open)return
+            const bottom=panel.getBoundingClientRect().top
+            const rect=preview.getBoundingClientRect()
+            const available=bottom-dialogNode.getBoundingClientRect().top-70
+            if(rect.bottom>bottom+1&&rect.height<available)dialogNode.scrollTop+=rect.bottom-bottom+2
+          })
+        }
       }
       editing=true;leaving=leave;main.hidden=true;editor.hidden=false
       title.textContent=meta69[index][0]+' 테마'
@@ -6245,7 +6487,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(fontLine)gallery.append(fontLine)
       gallery.append(status,preview,panel)
       editor.replaceChildren(gallery)
-      pickSkin(chosen);dialogNode.scrollTop=0
+      pickSkin(chosen,true);dialogNode.scrollTop=0
       tiles[chosen].focus({preventScroll:true})
     }
 
@@ -6261,6 +6503,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       modes71.hidden=index!==2&&index!==4
       Array.from(modes71.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(index===(j?4:2))))
       hint.textContent=meta69[i][1];focus.placeholder=meta69[i][2]
+      const active=picked89(linked88,i),tag='/'+label89(i,linked88,personal89,before)
+      go.textContent=tag+(active?' 요청 수정하기':' 입력창에 넣기')
+      warn.removeAttribute('data-error')
+      warn.textContent=active?'입력창에 있는 '+tag+'의 요청을 바꿔요.':'채팅에는 '+tag+'만 보여요. 지시문은 전송할 때 함께 저장돼요.'
       displayTheme72();updateBrief();paint();show()
     }
     demo.addEventListener('toggle',show)
@@ -6268,7 +6514,6 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const pick=button('',()=>select(i),'bj69-pick')
       pick.append(sym69(choices[i]),node('span','',spec[0]));tabs.append(pick)
     })
-    select(index)
     wrap.addEventListener('keydown',e=>{
       if(e.key==='Escape'&&!e.isComposing){
         e.preventDefault();if(editing)leaveEditor();else closeSheet()
@@ -6284,10 +6529,11 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     dialogNode.addEventListener('click',guard,true)
     const go=button('본편 입력창에 넣기',()=>{
       const book=books[index]
-      put71(ta,room,before,command,request73(index,focus.value.trim(),book.rows[book.active].text),warn)
+      putStory89(ta,room,before,index,focus.value.trim(),book.rows[book.active].text,warn)
     },'bj69-go')
     const bottom=node('div','bj69-bottom')
     bottom.append(go,warn)
+    select(index)
     const extra73=node('div','bj73-extras')
     extra73.append(demo,briefToggle)
     main.append(tabs,modes71,hint,theme72,namebar,row,excerpt,info,lab,extra73,bottom)
@@ -6300,14 +6546,357 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     },{once:true})
     dialogNode.showModal();dialogNode.scrollTop=0;schedule()
   }
-  // Personal commands only change the host's editable draft. No send or generation hook.
+  // A preset is bound only by an explicit pick in the story menu. Its
+  // one-turn request and format are frozen until edited, removed or sent.
+  const labels89=['단톡방','일기','연락','커뮤니티','캐릭터폰']
+  const key89=id=>'byeolji.story.draft.v1.'+id
+  const pending89=new Map()
+  const openStory89=(state)=>{
+    state.story=new Map()
+    state.waiting=true
+    if(!state.id)return
+    let rows=pending89.get(state.id)
+    try{
+      if(!rows)rows=JSON.parse(sessionStorage.getItem(key89(state.id))||'[]')
+      if(!Array.isArray(rows))return
+      for(const r of rows.slice(0,labels89.length)){
+        if(!Number.isInteger(r?.preset)||!labels89[r.preset]||typeof r.name!=='string'||
+           !validName85.test(r.name)||typeof r.text!=='string'||!r.text.trim()||r.text.length>10000||
+           typeof r.topic!=='string'||!r.name.endsWith(labels89[r.preset]))continue
+        state.story.set(normalize85(r.name),r)
+      }
+    }catch{}
+  }
+  function remember89(state){
+    const rows=[...state.story.values()]
+    if(rows.length)pending89.set(state.id,rows)
+    else pending89.delete(state.id)
+    try{
+      if(rows.length)sessionStorage.setItem(key89(state.id),JSON.stringify(rows))
+      else sessionStorage.removeItem(key89(state.id))
+    }catch{}
+  }
+  function track89(state,hits){
+    if(!state.story?.size)return
+    if(state.waiting&&!state.text)return
+    state.waiting=false
+    let changed=false
+    const active=new Set(hits.map(h=>h.row))
+    for(const [key,row] of state.story){
+      if(!active.has(row)){state.story.delete(key);changed=true}
+    }
+    if(changed)remember89(state)
+  }
+  function picked89(state,i){
+    return state?.rows?.find(r=>r.preset===i)
+  }
+  function label89(i,state,personal,draft){
+    const prev=picked89(state,i)
+    if(prev)return prev.name
+    const base=labels89[i]
+    let n=0,name=base
+    while(personal.has(normalize85(name))||draft.includes('/'+name)){
+      n++;name='본편'+(n===1?'':n)+'-'+base
+    }
+    return name
+  }
+  function putStory89(ta,room,before,i,topic,content,note){
+    const state=linked88
+    const warn=t=>{note.textContent=t;note.setAttribute('data-error','')}
+    if(!dialogNode.open||!note.isConnected||!state||state.ta!==ta||!ready85(ta)||ta.value!==before||
+       !state.id||state.id!==currentId()||state.path!==room||roomKey!==room){
+      warn('대화방이나 초안이 바뀌었어요. 다시 열어 주세요.');return
+    }
+    const text=request73(i,topic,content)
+    if(text.length>10000){warn('형식 지침까지 합해 1만 자를 넘어요. 내용을 조금 줄여 주세요.');return}
+    const book=load85()
+    if(book.error){warn(book.error);return}
+    const personal=keys88(book,state.id)
+    const name=label89(i,state,personal,before),key=normalize85(name)
+    const row={preset:i,name,topic,text}
+    const prev=picked89(state,i)
+    const cmd=prev?'':(before&&!/\s$/u.test(before)?'\n':'')+'/'+name
+    const next=before+cmd
+    const story=new Map(state.story)
+    story.set(key,row)
+    if(!match88(next,personal,story).some(h=>h.row===row)){
+      warn('코드 블록을 닫고 다시 넣어 주세요.');return
+    }
+    if(ta.maxLength>=0&&next.length>ta.maxLength){warn('입력할 수 있는 길이를 넘었어요.');return}
+    if(!arm88(state)){warn('여기서는 단축어를 연결할 수 없어요.');return}
+    state.index=personal;state.story=story;state.waiting=false
+    if(prev){
+      closeSheet();ta.focus({preventScroll:true})
+    }else{
+      insert85({field:ta,before,room,id:state.id,start:before.length,end:before.length},cmd,warn,true)
+    }
+    if(state!==linked88)return
+    state.text=null
+    sync88(state)
+    if(state.rows?.includes(row))remember89(state)
+    else{
+      if(!state.rows)clear88(state)
+      notifyRoom('단축어를 넣지 못했어요. 입력 내용을 확인해 주세요.')
+    }
+  }
+
+  // Personal names are native draft text, never HTML. Only resolved names in
+// the current composer have a backing prompt. The room record wins a clash.
+  let linked88=null
+  const keys88=(book,id)=>{
+    const map=new Map()
+    for(const r of usable85(book,id)){
+      const k=normalize85(r.name)
+      if(!map.has(k)||r.scope)map.set(k,r)
+    }
+    return map
+  }
+  function match88(text,map,story=null){
+    const hits=[]
+    // Require whole words. Leave URLs, escaped slashes and code examples alone.
+    const re=/\x60{3}[\s\S]*?(?:\x60{3}|$)|\x60[^\x60\n]*\x60|(^|\s)\/([\p{L}\p{M}\p{N}_-]{1,32})(?=$|[\s.,!?;:…。，！？、)\]}])/gu
+    let m
+    while((m=re.exec(text))){
+      if(!m[2])continue
+      const key=normalize85(m[2]),row=story?.get(key)||map.get(key)
+      if(row)hits.push({start:m.index+m[1].length,end:re.lastIndex,row})
+    }
+    return hits
+  }
+  function next88(){
+    if(!linked88)return
+    linked88.index=null;linked88.prefix=null
+    sync88(linked88)
+  }
+  // Lumiverse 0.3.5 uses the same message-create route for normal and
+  // queued turns. Reuse its hidden user appendices; never touch generation,
+  // edits, other chats, or third-party requests. No extra network operation.
+  function withPrompt88(state,url,init){
+    if(!alive||state!==linked88||!state.rows?.length||!state.ta.isConnected||
+       init?.method!=='POST'||typeof init.body!=='string'||typeof url!=='string'||
+       !url.includes('/chats/')||!url.endsWith('/messages')||state.id!==currentId()||
+       !state.id||state.path!==location.pathname||state.path!==roomKey)return init
+    let dst,msg
+    try{
+      dst=new URL(url,location.href)
+      if(dst.origin!==location.origin||dst.pathname!=='/api/v1/chats/'+state.id+'/messages'||dst.search||dst.hash)return init
+      msg=JSON.parse(init.body)
+    }catch{return init}
+    const draft=state.ta.value.trim()
+    if(!draft||!msg||msg.is_user!==true||typeof msg.content!=='string'||
+       !(msg.content===draft||msg.content.startsWith(draft+'\n\n'))||state.text.trim()!==draft)return init
+    const old=msg.extra?.associative_regex_append??[]
+    if(!Array.isArray(old)||msg.extra!=null&&(typeof msg.extra!=='object'||Array.isArray(msg.extra)))
+      throw Error('단축어를 붙일 수 없는 메시지 형식이에요. 초안을 확인해 주세요.')
+    const add=[]
+    let length=old.reduce((n,r)=>n+(typeof r?.content==='string'?Math.min(r.content.trim().length,10000):0),0)
+    for(const row of state.rows){
+      const body=row.text.trim()
+      // Do not let the server clip even one character at its metadata limits.
+      if(length+body.length>50000)throw Error('단축어 본문을 합쳐 5만 자를 넘어요. 나눠 보내 주세요.')
+      length+=body.length
+      if(body.length>10000)throw Error('/'+row.name+' 본문이 1만 자를 넘어요. 나눠서 저장해 주세요.')
+      add.push({content:body})
+    }
+    if(old.length+add.length>20)throw Error('숨은 지시문을 한 번에 20개까지 붙일 수 있어요.')
+    return {...init,body:JSON.stringify({...msg,extra:{...msg.extra,associative_regex_append:[...old,...add]}})}
+  }
+  function arm88(state){
+    if(state.release)return true
+    const previous=window.fetch
+    if(typeof previous!=='function')return false
+    let current=state
+    function post88(input,init){
+      let options=init
+      if(current&&init?.method==='POST'){
+        try{options=withPrompt88(current,input,init)}
+        catch(err){notifyRoom(err.message);return Promise.reject(err)}
+      }
+      return Reflect.apply(previous,this,options===init?arguments:[input,options])
+    }
+    try{window.fetch=post88}catch{return false}
+    if(window.fetch!==post88)return false
+    state.release=()=>{
+      current=null
+      if(window.fetch===post88)window.fetch=previous
+      state.release=null
+    }
+    return true
+  }
+  function clear88(state){
+    if(state.frame)cancelAnimationFrame(state.frame)
+    state.frame=0
+    state.release?.()
+    state.watch?.disconnect();state.watch=null
+    state.layer?.remove();state.layer=null
+    state.ta.parentElement?.removeAttribute('bj88-link')
+    state.rows=null;state.hits=null;state.prefix=null
+  }
+  function paint88(state){
+    if(state!==linked88||state.frame||!state.rows?.length)return
+    state.frame=requestAnimationFrame(()=>{
+      state.frame=0
+      if(state!==linked88||!state.rows?.length||!state.ta.isConnected)return
+      const {ta,layer}=state
+      if(!layer)return
+      if(state.dirty){
+        const style=getComputedStyle(ta)
+        for(const name of ['font-family','font-size','line-height','font-weight','font-style','font-variant','font-kerning','font-feature-settings','font-variant-ligatures','font-synthesis','text-rendering','letter-spacing','word-spacing','text-indent','text-transform','text-align','word-break','overflow-wrap','tab-size','direction','padding-top','padding-right','padding-bottom','padding-left']){
+          layer.style.setProperty(name,style.getPropertyValue(name),'important')
+        }
+        const rect=ta.getBoundingClientRect(),box=ta.parentElement.getBoundingClientRect()
+        const scale=ta.offsetWidth?rect.width/ta.offsetWidth:1
+        layer.style.left=((rect.left-box.left)/(scale||1)+ta.clientLeft)+'px'
+        layer.style.top=((rect.top-box.top)/(scale||1)+ta.clientTop)+'px'
+        layer.style.width=ta.clientWidth+'px';layer.style.height=ta.clientHeight+'px'
+        state.dirty=false
+      }
+      // Keep the already painted links in place while typing the rest.
+      const ends=state.hits[state.hits.length-1].end
+      const prefix=state.text.slice(0,ends)
+      const suffix=state.text.slice(ends)+'\u200b'
+      if(state.prefix===prefix&&layer.lastChild?.nodeType===3){
+        if(layer.lastChild.data!==suffix)layer.lastChild.data=suffix
+      }else{
+        const children=[]
+        let last=0
+        for(const h of state.hits){
+          if(last<h.start)children.push(state.text.slice(last,h.start))
+          children.push(node('span','bj88-word',state.text.slice(h.start,h.end)))
+          last=h.end
+        }
+        children.push(suffix)
+        layer.replaceChildren(...children)
+        state.prefix=prefix
+      }
+      layer.scrollTop=ta.scrollTop;layer.scrollLeft=ta.scrollLeft
+    })
+  }
+  function sync88(state){
+    if(!state||state!==linked88||!alive)return
+    const ta=state.ta,txt=ta.value
+    if(state.text===txt&&(state.index!==null||!txt.includes('/'))&&state.path===location.pathname)return
+    if(state.path!==location.pathname||state.id!==currentId()){
+      clear88(state);state.index=null;state.id=currentId();state.path=location.pathname;openStory89(state)
+    }
+    state.text=txt
+    if(!state.id||!txt.includes('/')){track89(state,[]);if(state.rows)clear88(state);return}
+    if(!state.index)state.index=keys88(load85(),state.id)
+    const hits=match88(txt,state.index,state.story)
+    track89(state,hits)
+    if(!hits.length){if(state.rows)clear88(state);return}
+    state.hits=hits;state.rows=[...new Set(hits.map(m=>m.row))]
+    if(!arm88(state)){clear88(state);notifyRoom('이 환경에서 단축어 연결을 사용할 수 없어요.');return}
+    if(!state.layer){
+      const layer=state.layer=node('div','bj88-ink')
+      layer.setAttribute('aria-hidden','true')
+      ta.parentElement.setAttribute('bj88-link','')
+      ta.after(layer)
+      state.dirty=true
+      if(typeof ResizeObserver==='function'){
+        state.watch=new ResizeObserver(state.fit);state.watch.observe(ta);state.watch.observe(ta.parentElement)
+      }
+    }
+    paint88(state)
+  }
+  function bind88(ta,signal){
+    const state=linked88={id:currentId(),path:location.pathname,ta,index:null,text:'',frame:0}
+    openStory89(state)
+    state.fit=()=>{state.dirty=true;paint88(state)}
+    const update=()=>sync88(state)
+    ta.addEventListener('input',update,{signal})
+    ta.addEventListener('compositionend',update,{signal})
+    ta.addEventListener('focus',update,{signal})
+    ta.addEventListener('scroll',()=>{if(state.layer){state.layer.scrollTop=ta.scrollTop;state.layer.scrollLeft=ta.scrollLeft}},{passive:true,signal})
+    window.addEventListener('storage',e=>{if(!e.key||e.key===store85)next88()},{signal})
+    window.addEventListener('resize',state.fit,{passive:true,signal})
+    doc.fonts?.addEventListener?.('loadingdone',state.fit,{signal})
+    signal.addEventListener('abort',()=>{clear88(state);if(linked88===state)linked88=null},{once:true})
+    sync88(state)
+  }
+  function shortcut88(tx,row,warn,modal){
+    const left=tx.before.slice(0,tx.start),right=tx.before.slice(tx.end)
+    const previous=left&&!/\s$/u.test(left)?' ':''
+    const next=right&&!/^[\s.,!?;:…。，！？、)\]}]/u.test(right)?' ':''
+    const cmd=previous+'/'+row.name+next
+    const dest=left+cmd+right
+    const book=load85(),index=keys88(book,tx.id)
+    const matches=match88(dest,index,linked88?.story)
+    const token=matches.find(m=>m.start===left.length+previous.length)
+    if(!token||token.row.scope!==row.scope||token.row.text!==row.text){
+      warn(book.error||'목록이 바뀌었거나 단축어를 넣을 수 없는 위치예요. 다시 확인해 주세요.');return
+    }
+    if(linked88)linked88.index=index
+    insert85(tx,cmd,warn,modal)
+    if(linked88){linked88.text=null;sync88(linked88)}
+  }
+
+  // A native resize corner isn't reachable on all Android WebViews.
+  function resize88(text,form,example){
+    const frame=node('div','bj85-body'),label=text.parentElement
+    form.append(frame);frame.append(label)
+    if(example){
+      frame.append(example)
+      text.oninput=()=>{example.hidden=!!text.value.trim()}
+    }
+    const foot=node('div','bj88-resize'),grip=node('div','bj88-grip'),caption=node('small','bj88-count')
+    const toggle=button('늘리기',()=>{
+      const big=toggle.getAttribute('aria-expanded')==='true'
+      if(big){text.style.removeProperty('height');state(false);requestAnimationFrame(actual)}
+      else{height(Math.max(text.offsetHeight+96,Math.round(view()*.55)))}
+      requestAnimationFrame(()=>{if(frame.isConnected)frame.scrollIntoView({block:'nearest'})})
+    },'bj88-expand')
+    const view=()=>window.visualViewport?.height||innerHeight
+    const state=big=>{
+      toggle.setAttribute('aria-expanded',String(big));toggle.textContent=big?'줄이기':'늘리기'
+      toggle.setAttribute('aria-label','본문 입력칸 '+toggle.textContent)
+    }
+    const height=px=>{
+      const h=Math.max(88,Math.min(1400,Math.round(px)))
+      text.style.setProperty('height',h+'px','important')
+      grip.setAttribute('aria-valuenow',String(h))
+      state(true)
+    }
+    const count=()=>{caption.textContent=text.value.length.toLocaleString('ko-KR')+'자'}
+    text.addEventListener('input',count)
+    example?.addEventListener('click',count)
+    count();state(false)
+    grip.setAttribute('role','separator');grip.setAttribute('aria-label','단축어 본문 높이 조절')
+    grip.setAttribute('aria-orientation','horizontal');grip.tabIndex=0
+    grip.setAttribute('aria-valuemin','88');grip.setAttribute('aria-valuemax','1400')
+    grip.title='위아래로 끌어 본문 높이 조절'
+    grip.setAttribute('aria-valuenow','150')
+    const actual=()=>{if(text.isConnected)grip.setAttribute('aria-valuenow',String(text.offsetHeight))}
+    requestAnimationFrame(actual)
+    let drag=null
+    grip.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return
+      e.preventDefault();e.stopPropagation()
+      grip.setPointerCapture(e.pointerId)
+      drag={id:e.pointerId,px:e.clientY,h:text.offsetHeight,scale:text.getBoundingClientRect().height/text.offsetHeight||1}
+    }
+    // Consume a fast handle drag locally so a WebView cannot treat it
+    // as a fling and swallow the next tap on Save.
+    grip.addEventListener('touchmove',e=>{
+      if(drag&&e.cancelable&&e.touches.length===1)e.preventDefault()
+    },{passive:false})
+    grip.onpointermove=e=>{
+      if(drag?.id!==e.pointerId)return
+      e.preventDefault()
+      height(drag.h+(e.clientY-drag.px)/drag.scale)
+    }
+    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=()=>{drag=null;actual()}
+    grip.onkeydown=e=>{
+      if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return
+      e.preventDefault();e.stopPropagation()
+      height(e.key==='Home'?88:e.key==='End'?Math.max(view()*.65,text.offsetHeight):text.offsetHeight+(e.key==='ArrowDown'?32:-32))
+    }
+    foot.append(caption,grip,toggle);frame.append(foot)
+  }
+
   const store85='byeolji.slash.v1'
   const normalize85=s=>s.normalize('NFC').toLowerCase()
   const validName85=/^[\p{L}\p{M}\p{N}_-]{1,32}$/u
-  const library85=[['단톡방','단톡'],['일기'],['연락'],['커뮤','커뮤니티'],['폰','캐릭터폰','캐폰']].map((names,index)=>({
-    name:names[0],aliases:names,index,desc:meta69[index][1]
-  }))
-  const builtin85=name=>library85.find(s=>s.aliases.includes(normalize85(name)))
   let hint85=null,listener85=null,finish85=null,exit85=null,inserting85=false
   paths.slash85='M16.5 3.5 7.5 20.5'
   paths.pin85='M8 3h8l-1 6 3 3v2H6v-2l3-3-1-6zm4 11v7'
@@ -6317,7 +6906,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const field=field63
     if(!ready85(field))return
     if(composing59===field){field.blur();composing59=null}
-    const token=token85(field)
+    let token=token85(field)
+    if(token&&linked88?.story?.has(normalize85(token.query)))token=null
     open85(snapshot85(field,token),token?.query||'')
   },'bj85-slash')
   key85.setAttribute('aria-haspopup','dialog')
@@ -6336,7 +6926,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(localStorage.getItem(store85)!==book.raw)return '다른 창에서 목록이 바뀌었어요. 작성한 문구를 복사한 뒤 다시 열어 주세요.'
       const raw=JSON.stringify(all)
       localStorage.setItem(store85,raw)
-      book.raw=raw;book.all=all
+      book.raw=raw;book.all=all;next88()
       return ''
     }catch{return '저장하지 못했어요. 기기 저장 공간과 권한을 확인해 주세요.'}
   }
@@ -6391,11 +6981,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
   function choose85(tx,row,warn,modal=false){
     if(!current85(tx)){warn('입력창이나 대화가 바뀌었어요. 다시 열어 주세요.');return}
-    if(row.aliases){
-      hide85()
-      if(modal){closeSheet();finish85?.()}
-      open69(row.index,tx)
-    }else insert85(tx,row.text,warn,modal)
+    shortcut88(tx,row,warn,modal)
   }
   const summary85=r=>r.desc||r.text.slice(0,90).replace(/\s+/g,' ')
   function entry85(r){
@@ -6423,7 +7009,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     query.value=seed;query.autocomplete='off'
     search.append(icon('search'),query)
     const list=node('div','bj85-list'),main=node('div','bj85-main')
-    const helper=node('p','bj85-help','/이름 뒤에 공백을 넣어도 문구가 펼쳐져요. 전송 전에 수정할 수 있어요.')
+    const helper=node('p','bj85-help','파란 /이름만 채팅에 보여요. 전송하면 선택한 지시문이 메시지에 함께 저장돼요.')
     main.append(search,list,helper)
     cap.append(title,add,dismiss)
     wrap.append(cap,main,warn)
@@ -6436,8 +7022,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     }
     function render(){
       const needle=normalize85(query.value.trim().replace(/^\/+/,''))
-      const include=r=>!needle||normalize85(r.name+' '+r.desc).includes(needle)||r.aliases?.some(a=>a.startsWith(needle))
-      const mine=usable85(book,tx.id).filter(include),built=library85.filter(include)
+      const include=r=>!needle||normalize85(r.name+' '+r.desc).includes(needle)
+      const mine=usable85(book,tx.id).filter(include),active=keys88(book,tx.id)
       list.replaceChildren()
       showError(book.error)
       if(mine.length){
@@ -6449,24 +7035,20 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
           },'bj85-pin')
           pin.setAttribute('aria-pressed',String(!!r.pin))
           const use=button('',()=>choose85(tx,r,showError,true),'bj85-use')
-          use.append(entry85(r))
+          const label=entry85(r)
+          if(active.get(normalize85(r.name))!==r){
+            use.disabled=true;label.lastChild.textContent='이 방 전용이 우선이에요 · 전체용 수정 가능'
+          }
+          use.append(label)
           const change=iconKey('j54write','/'+r.name+' 수정',()=>editor(r),'bj85-edit')
           line.append(pin,use,change);list.append(line)
         }
-      }else if(!book.error&&(!needle||!built.length)){
+      }else if(!book.error){
         const blank=node('div','bj85-blank')
         blank.append(node('strong','',needle?'일치하는 단축어가 없어요':'자주 쓰는 문구를 저장해 보세요'),
           node('span','',needle?'검색어를 단축어 이름으로 쓸 수 있어요.':'예를 들어 /회상으로 과거 장면을 불러올 수 있어요.'),
           button('단축어 만들기',()=>editor(null,query.value),'bj85-new'))
         list.append(blank)
-      }
-      if(built.length){
-        list.append(node('h3','','본편 단축어'))
-        for(const r of built){
-          const row=button('',()=>choose85(tx,r,showError,true),'bj85-preset')
-          row.append(icon('bj69Magic'),entry85(r),node('span','bj85-next','›'))
-          list.append(row)
-        }
       }
     }
     function editor(item,prefill=''){
@@ -6484,7 +7066,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const key=field('input','단축어 이름','회상',item?.name??(validName85.test(suggest)?suggest:''))
       key.parentElement.classList.add('bj85-name')
       const desc=field('input','설명','목록에 보일 짧은 설명 (선택)',item?.desc||'')
-      const text=field('textarea','프롬프트 본문','입력창에 넣을 문구를 그대로 적어 주세요.',item?.text||'')
+      const text=field('textarea','프롬프트 본문','AI에 전달할 지시문을 적어 주세요.',item?.text||'')
       text.rows=5
       const example=button('예시 채우기',()=>{
         if(text.value.trim())return
@@ -6493,11 +7075,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         text.value='[OOC: 지금 장면과 연결되는 과거의 한 순간을 짧게 보여 줘. 이미 정해진 사건과 말투를 지키고, 마지막에는 현재 장면으로 돌아와 줘.]'
         example.hidden=true
       },'bj85-example')
-      if(!item){
-        const bodyBox=node('div','bj85-body')
-        form.append(bodyBox);bodyBox.append(text.parentElement,example)
-        text.oninput=()=>{example.hidden=!!text.value.trim()}
-      }
+      resize88(text,form,item?null:example)
       const scope=node('div','bj85-scope')
       let only=!!item?.scope
       const scopes=[false,true].map(v=>button(v?'이 대화방만':'모든 대화방',()=>{only=v;paint()}))
@@ -6525,7 +7103,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       const save=()=>{
         const name=key.value.trim().replace(/^\/+/,'').normalize('NFC')
         if(!validName85.test(name)){showError('이름은 공백 없이 글자, 숫자, 밑줄, 붙임표로 1~32자까지 적어 주세요.');return}
-        if(builtin85(name)){showError('본편 단축어에서 쓰는 이름이에요. 다른 이름을 적어 주세요.');return}
+        if(text.value.trim().length>10000){showError('본문은 단축어 한 개당 1만 자까지 저장할 수 있어요.');return}
         if(!text.value.trim()){showError('본문을 입력해 주세요.');return}
         const scope=only?tx.id:''
         if(book.all.some(r=>r!==item&&normalize85(r.name)===normalize85(name)&&r.scope===scope)){
@@ -6651,26 +7229,18 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const t=token85(ta,space)
     if(!t)return hide85()
     const query=normalize85(t.query)
+    if(linked88?.story?.has(query))return hide85()
     const h=hint85||mount85(ta)
     h.tx=snapshot85(ta,t);h.token=t
     if(!h.rows){
-      h.rows=usable85(h.book,h.tx.id).concat(library85)
+      h.rows=[...keys88(h.book,h.tx.id).values()]
     }
-    if(space){
-      const match=x=>!x.aliases&&normalize85(x.name)===query
-      const found=query&&(h.rows.find(x=>x.scope&&match(x))||h.rows.find(match))
-      hide85()
-      if(found){
-        const tx=h.tx
-        queueMicrotask(()=>{if(current85(tx)&&!dialogNode.open&&ta.selectionStart===tx.end&&ta.selectionEnd===tx.end)insert85(tx,found.text,notifyRoom,false)})
-      }
-      return
-    }
+    if(space){hide85();return}
     if(h.query===query)return
     h.query=query
     const exact=[],others=[]
     for(const row of h.rows){
-      const keys=row.aliases||[normalize85(row.name)]
+      const keys=[normalize85(row.name)]
       if(keys.includes(query))exact.push(row)
       else if(keys.some(k=>k.startsWith(query)))others.push(row)
     }
@@ -6679,7 +7249,6 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const nodes=h.items.map((item,i)=>{
       const opt=button('',()=>useHint85(h,i),'bj85-opt')
       opt.append(entry85(item))
-      if(item.aliases)opt.append(icon('bj69Magic'))
       return opt
     })
     const more=button(query&&!h.items.length?'“/'+t.query+'” 만들기':'내 단축어 열기',()=>useHint85(h,h.items.length),'bj85-manage')
@@ -6695,6 +7264,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     if(!ta)return
     listener85=new AbortController()
     const signal=listener85.signal
+    bind88(ta,signal)
     ta.addEventListener('input',suggest85,{signal})
     ta.addEventListener('compositionend',e=>{if(hint85||(e.data||'').includes('/'))suggest85(e)},{signal})
     ta.addEventListener('blur',hide85,{signal})
@@ -6714,14 +7284,6 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
 
 
-  function slash69(e){
-    if(!e.isTrusted||e.isComposing||e.inputType!=='insertText'||e.target!==field63)return
-    // A complete shortcut including slash and space is at most six characters.
-    if(field63.textLength>6)return
-    const raw=e.target.value,match=raw.match(/^\/(단톡방?|일기|연락|커뮤(?:니티)?|캐릭터폰|캐폰|폰) $/)
-    if(match){hide85();open69(match[1].endsWith('폰')?4:match[1]==='일기'?1:match[1]==='연락'?2:match[1].startsWith('커뮤')?3:0,raw)}
-  }
-  doc.addEventListener('input',slash69,true)
   const seen69=new WeakMap()
   const sources75=new WeakMap()
   const skip75='[data-message-reasoning-text],[data-component=MessageEditArea],[contenteditable=true],.dem-scene-plan,.dem-thinking-fallback,.dem-modules,.dem-hidden-truths,.dem-scratchpad,.bj69-deck,[data-spindle-mount=message_widgets]'
@@ -6821,7 +7383,6 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     return keep
   }
   function restore69(){
-    doc.removeEventListener('input',slash69,true)
     for(const card of all(msg53))if(seen69.has(card))cards69(card,false)
   }
   let capture78=null
@@ -7811,6 +8372,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       gesture=null;pendingName=null;selectedName=selectedId=''
       finish78()
       roomKey=room
+      if(linked88)sync88(linked88)
       reconcileRoom68()
     }
     attr('bj-reader',!!room)
@@ -8555,7 +9117,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.29.2'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.31.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -9689,6 +10251,13 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     }
     // React can replace the textarea's default text and the mirror's pill nodes
     // on every edit. Ignore just those records, never a simultaneous UI change.
+    if(linked88){
+      if(linked88.layer){
+        records=records.filter(r=>!linked88.layer.contains(r.target))
+        if(!records.length)return
+      }
+      if(records.some(r=>r.target===field63||r.target===mirror63))sync88(linked88)
+    }
     if(hint85){records=records.filter(r=>!hint85.box.contains(r.target));if(!records.length)return}
     if(field63){
       const draftOnly=r=>r.type==='childList'&&(r.target===field63||mirror63?.contains(r.target))
