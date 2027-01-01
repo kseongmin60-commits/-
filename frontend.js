@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.35.0. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.35.2. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -2495,8 +2495,6 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
 .bj98.w-big .w-content{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:6px}
 .bj98.w-big .w-content textarea{grid-column:1/-1;width:100%;height:100%;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain}
 .bj98.w-big .w-content button{margin:0}
-#bj52-rails .bj99-badge{position:absolute;top:29px;right:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid color-mix(in srgb,currentColor 13%,transparent);border-right:0;background:var(--b5-bg,Canvas);color:var(--b5-ink,CanvasText);border-radius:16px 0 0 16px;padding:0 5px 0 8px;height:32px;min-width:32px;font:600 12px/1 system-ui;cursor:pointer;opacity:.87}
-#bj52-rails .bj99-badge svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor}
 .bj98 .w99-name{display:block;font-size:16px;margin:4px 0 6px}
 .bj98 .w99-hit{display:inline-block;font-size:13px;font-weight:600;background:var(--wash);border-radius:8px;padding:5px 9px;margin:3px 5px 3px 0}
 .bj98 .w99-body{white-space:pre-wrap;line-height:1.65;font-size:14px;margin-top:9px;user-select:text}
@@ -2504,8 +2502,14 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
 .bj98 button.w100-edit,.bj98 button.w100-go{display:block;position:relative;width:100%;text-align:left;background:none;padding:2px 28px 2px 0;border-radius:5px;font-weight:400}
 .bj98 button.w100-go{padding:6px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
 .bj98 .w100-edit svg{position:absolute;right:1px;top:4px;width:17px;height:17px;color:var(--soft)}
-.bj100-link svg{width:16px;height:16px;vertical-align:middle;margin-right:7px}
 [bj100-target]{outline:2px solid var(--bj-mid,currentColor)!important;outline-offset:-2px;border-radius:10px}
+#bj52-rails .bj101-bookmark{position:fixed;top:calc(var(--b5-top,0px) + 5px);right:max(7px,env(safe-area-inset-right,0px));width:40px;height:40px;pointer-events:auto;display:grid;place-items:center;padding:0;border:0;cursor:pointer;color:var(--b5-ink,CanvasText);background:transparent;touch-action:manipulation;-webkit-app-region:no-drag}
+#bj52-rails .bj101-bookmark svg{box-sizing:content-box;width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;border-radius:50%;padding:7px;background:color-mix(in srgb,var(--b5-bg,Canvas) 92%,transparent);box-shadow:0 1px 5px #0001}
+#bj52-rails .bj101-bookmark:active svg{background:var(--bj-tint)}
+html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
+#bj52-rails .bj101-sending{position:fixed;box-sizing:border-box;background:var(--b5-bg,Canvas);color:var(--b5-ink,CanvasText);font:400 15px/1.55 var(--by4-f,system-ui,sans-serif);box-shadow:0 3px 18px #0002;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:15px 15px 4px 15px;padding:9px 14px;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#bj52-rails .bj101-sending span{font-size:12px;opacity:.75}
+#bj52-rails .bj101-sending div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 `
   const added=new Set()
   function mount(parent,cls,name,fn,first=false){
@@ -4898,6 +4902,7 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
   function measureRails(){
     measureFrame=0
     if(!alive||!roomKey||rails.hidden)return
+    if(pending101)check101(pending101)
     const ref=q('[data-component=MessageList]')
     const base=ref?.getBoundingClientRect().top||0
     const bottom=observedArea?.getBoundingClientRect().top
@@ -4926,6 +4931,7 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
     if(shelfActive&&(!isOpen()||!shelfActive.isConnected)){shelfActive.removeAttribute('bj52-shelf');shelfActive=null}
   }
   function endRoomUI(){
+    clear101()
     resetPaper67()
     if(q('.bj63-bill,.bj63-stop',dialogNode))closeSheet()
     stop60();endQuick56(true);loadHidden56('')
@@ -5037,7 +5043,7 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.35.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.35.2'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5202,9 +5208,7 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
     const world98=button('월드북 연결 및 항목 관리  ›',()=>openBooks98(),'bj98-banner')
     const live99=button('월드북 주입 내역  ›',inspect99,'bj98-banner')
     live99.id='bj99-link'
-    const marks=button('대화 북마크  ›',()=>openBooks98(null,'marks'),'bj98-banner bj100-link')
-    marks.prepend(icon('bj100mark'))
-    scroller.append(identity,live99,marks,world98,label,line,feedback,retry)
+    scroller.append(identity,live99,world98,label,line,feedback,retry)
     paint99()
     let initial='',saving=false
     const validate=()=>{save.disabled=saving||input.disabled||!input.value.trim()||input.value.trim()===initial}
@@ -5260,6 +5264,62 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
   const recent92=new Map(), previous92=window.fetch
   // The composer may retain the old persona bindings until the next chat load.
   // Merge only confirmed overrides for this room/persona into generation requests.
+  let pending101=null
+  function clear101(p=pending101){
+    if(!p||p!==pending101)return
+    pending101=null
+    clearTimeout(p.timer);clearTimeout(p.fallback);p.watch?.disconnect()
+    p.el.remove()
+    window.removeEventListener('wheel',p.manual,true)
+    window.removeEventListener('touchmove',p.manual,true)
+  }
+  function check101(p){
+    if(p!==pending101)return
+    if(!alive||currentId()!==p.room||!p.area.isConnected||hash())return clear101(p)
+    const card=p.mid&&q('[data-message-id="'+p.mid+'"][data-part="user"]',p.view)
+    if(card&&card.getClientRects().length){
+      clear101(p)
+      if(!p.moved&&!sideKey&&!wb98?.open){
+        const rect=card.getBoundingClientRect(),limit=p.area.getBoundingClientRect().top
+        if(limit>0&&rect.bottom>limit+1)card.scrollIntoView({block:'end',behavior:'instant'})
+      }
+      return
+    }
+    const rect=p.area.getBoundingClientRect()
+    const v=window.visualViewport
+    const bottom=Math.min(rect.top>0?rect.top:innerHeight-68,v?v.offsetTop+v.height:innerHeight)
+    Object.assign(p.el.style,{bottom:Math.max(0,innerHeight-bottom)+6+'px',right:Math.max(8,innerWidth-rect.right+10)+'px',maxWidth:Math.max(130,Math.min(480,rect.width-24))+'px'})
+  }
+  function begin101(input,init){
+    if(!alive||!isChat()||hash()||init?.method!=='POST'||typeof init.body!=='string')return
+    const room=currentId(),url=new URL(input?.url||input,location.href)
+    if(!validId(room)||url.origin!==location.origin||url.pathname!=='/api/v1/chats/'+room+'/messages')return
+    const view=q('[data-component=ChatView]'),area=view&&q('[data-component=InputArea]',view)
+    if(!area)return
+    const data=JSON.parse(init.body)
+    if(data?.is_user!==true||typeof data.content!=='string'||!data.content.trim())return
+    const draft=q('textarea[name=chat-message]',area)?.value.trim()
+    const preview=draft&&data.content.startsWith(draft)?draft:data.content
+    clear101()
+    const el=node('div','bj101-sending'),label=node('span','','전송 중…')
+    el.setAttribute('role','status')
+    el.append(label,node('div','',preview.slice(0,600)+(preview.length>600?'…':'')))
+    const p=pending101={room,el,label,area,view,moved:false,text:data.content}
+    p.manual=()=>{p.moved=true}
+    for(const k of ['wheel','touchmove'])window.addEventListener(k,p.manual,{capture:true,passive:true})
+    p.timer=setTimeout(()=>clear101(p),60000)
+    rails.append(el)
+    check101(p)
+    return p
+  }
+  function sent101(p,m){
+    if(!p||p!==pending101||p.mid||m?.chat_id&&m.chat_id!==p.room||!validId(m?.id))return
+    p.mid=m.id;setText(p.label,'저장됨 · 화면에 표시 중')
+    p.watch=new MutationObserver(()=>check101(p))
+    p.watch.observe(p.view,{subtree:true,childList:true,attributes:true,attributeFilter:['data-message-id','data-part']})
+    p.fallback=setTimeout(()=>clear101(p),4000)
+    check101(p)
+  }
   function sync92(input,init){
     if(alive&&recent92.size&&init?.method==='POST'&&typeof init.body==='string'){
       try{
@@ -5274,7 +5334,16 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
         }
       }catch{}
     }
-    return previous92.call(this,input,init)
+    let p
+    try{p=begin101(input,init)}catch{}
+    let request
+    try{request=previous92.call(this,input,init)}catch(err){if(p)clear101(p);throw err}
+    if(p)Promise.resolve(request).then(res=>{
+      if(p!==pending101)return
+      if(!res.ok){clear101(p);return}
+      return res.clone().json().then(m=>sent101(p,m))
+    }).catch(()=>clear101(p))
+    return request
   }
   window.fetch=sync92
   async function api92(path,method='GET',payload){
@@ -9345,7 +9414,6 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
   listenChapter68()
   paths.bj100mark='M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z'
   paths.bj100edit='m15 5 4 4M4 20l4-1 13-13-4-4L4 15Z'
-  paths.bj100trace='M3 6h8m4 0h6M3 12h3m4 0h11M3 18h10m4 0h4M15 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
   const prefix100='byeolji_mark_v1_'
   async function marks100(room){
     if(!validId(room))throw Error()
@@ -9397,17 +9465,14 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
     history.pushState(state,'',url.href)
     window.dispatchEvent(new PopStateEvent('popstate',{state}))
   }
+  const bookmark101=iconKey('bj100mark','대화 북마크 열기',()=>openBooks98(null,'marks'),'bj101-bookmark')
+  bookmark101.setAttribute('aria-haspopup','dialog')
+  rails.append(bookmark101)
   const snapshots99=new Map()
   const inspect99=()=>openBooks98(null,true)
-  const badge99=iconKey('bj100trace','월드북 주입 내역',inspect99,'bj99-badge')
-  const count99=node('span')
-  badge99.append(count99);rails.append(badge99)
   function paint99(){
     const s=snapshots99.get(currentId())
     const count=s?.entries?.length
-    const status=count!=null?String(count):s?.pending?'…':''
-    setText(count99,status)
-    count99.hidden=!status
     const panel=doc.getElementById('bj99-link')
     if(panel)setText(panel,'월드북 주입 내역'+(count!=null?' · 발동 '+count+'개':'')+'  ›')
   }
@@ -9420,6 +9485,10 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
       if(snapshots99.size>16)snapshots99.delete(snapshots99.keys().next().value)
       if(id===currentId()){paint99();wb98?.refresh99?.()}
     }
+    on('MESSAGE_SENT',e=>{
+      const p=pending101,m=e?.message
+      if(p&&p.room===e?.chatId&&m?.is_user&&m.content===p.text)sent101(p,m)
+    })
     on('GENERATION_STARTED',p=>{
       if(p?.chatId===currentId()&&!p.backgroundSwipe)update(p.chatId,{pending:true,gid:p.generationId,target:p.targetMessageId})
     })
@@ -10114,7 +10183,7 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.35.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.35.2'))
     }
     function observeHidden(){
       let rounds=0
