@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.32.4. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.32.5. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -1558,7 +1558,16 @@ html[bj-active] body #bj-bar>button[data-tab=usage] svg{fill:none!important}
 #bj-page .bj79-refresh:disabled{opacity:.48}
 #bj-page .bj79 .bj79-period{gap:1px;padding:3px;background:var(--wash);border-radius:13px}
 #bj-page .bj79-period button{min-height:35px;padding:0 2px;flex:1;font-size:13px;border-radius:10px;color:var(--sub);white-space:nowrap}
-#bj-page .bj79-period button:last-child{flex:1.6}
+#bj-page .bj79-period button:first-child{flex:1.4}
+#bj-page .bj79-period button:last-child{flex:1.8}
+#bj-page .bj79-period button{min-width:0;font-size:clamp(11px,3.4vw,13px)}
+#bj-page .bj97-caption,#bj-tray .bj97-caption{font-size:12px;margin:7px 0;color:var(--sub,var(--bj-mid));text-align:center}
+#bj-tray .bj79-period{display:flex;gap:2px;flex-wrap:wrap;padding:3px;border-radius:12px;background:var(--bj-tint)}
+#bj-tray .bj79-period button{flex:1 0 auto;min-height:36px;padding:0 4px;white-space:nowrap;font-size:clamp(11px,3.4vw,13px);border-radius:9px;background:transparent;color:inherit}
+#bj-tray .bj79-period button[aria-pressed=true]{color:var(--bj-hot);font-weight:700;background:var(--b5-bg)}
+#bj-tray .bj79-range:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+#bj-tray .bj79-range[hidden]{display:none!important}
+#bj-tray .bj79-range input{display:block;box-sizing:border-box;width:100%;min-width:0;color:inherit;background:var(--bj-tint);border:0;border-radius:8px;padding:5px;font-size:13px;height:38px}
 #bj-page .bj79-period button[aria-pressed=true]{color:var(--accent);font-weight:700;background:var(--card);box-shadow:0 1px 3px #12185512}
 #bj-page .bj79-range,#bj-page .bj79-filters{margin:10px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #bj-page .bj79 label{position:relative;display:block;color:var(--sub);font-size:12px}
@@ -2728,7 +2737,41 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
   }
   // Full pages include the otherwise omitted rerolls. extra.usage is the
   // projection of the selected version, never an additional transaction.
-  function addBill63(t,m,room){
+  const stamp97=ms=>Number.isFinite(ms)&&ms>0&&ms<253402268400000?new Date(ms+32400000).toISOString():''
+  const dateKey97=(n,now=Date.now())=>stamp97(now-n*86400000).slice(0,10)
+  function period97(refresh){
+    let period='month'
+    const dates=node('div','bj79-period'),range=node('div','bj79-range')
+    const caption=node('div','bj97-caption')
+    dates.setAttribute('role','group');dates.setAttribute('aria-label','조회 기간')
+    const field=label=>{
+      const holder=node('label','',label),el=node('input')
+      el.type='date';el.setAttribute('aria-label',label);el.max=dateKey97(0);el.value=el.max
+      el.onchange=refresh
+      holder.append(el);range.append(holder);return el
+    }
+    const from=field('시작일'),to=field('종료일')
+    from.value=to.value.slice(0,8)+'01'
+    range.hidden=true
+    for(const [k,s] of [['month','이번 달'],['1','1일'],['7','7일'],['30','30일'],['all','전체'],['pick','기간 지정']]){
+      const b=button(s,()=>{period=k;range.hidden=k!=='pick';bounds();refresh()})
+      b.dataset.range=k;dates.append(b)
+    }
+    function bounds(){
+      const now=Date.now(),today=dateKey97(0,now)
+      if(to.max!==today)from.max=to.max=today
+      const lo=period==='all'?'':period==='pick'?from.value:period==='month'?today.slice(0,8)+'01':dateKey97(Number(period)-1,now)
+      const hi=period==='all'?'':period==='pick'?to.value:today
+      const reversed=period==='pick'&&(!lo||!hi||hi<lo||hi>today)
+      for(const b of dates.children)b.setAttribute('aria-pressed',String(b.dataset.range===period))
+      caption.textContent=period==='all'?'전체 기간':reversed?'오늘까지의 시작일과 종료일을 순서대로 선택해 주세요.':
+        (lo===hi?lo:lo+' ~ '+hi)+' · 한국 시간'
+      return {lo,hi,reversed,includes:d=>!reversed&&(period==='all'||!!d&&lo<=d&&d<=hi)}
+    }
+    bounds()
+    return {dates,range,caption,bounds}
+  }
+  function addBill63(records,m,room){
     const x=m.extra||{}
     if(m.is_user||m.is_system||['user','system','tool'].includes(m.role)||['user','system','tool'].includes(x.spindle_role)||x._loom_inject||x.greeting||x.is_greeting||x.type==='greeting')return
     const active=Number.isSafeInteger(m.swipe_id)&&m.swipe_id>=0?m.swipe_id:0
@@ -2748,21 +2791,32 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
       const label=metrics?.model||usage?.provider_raw?.model||usage?.model||(selected?x.model:'')
       if(!label&&!metrics&&!usage)continue
       const key=typeof label==='string'&&label.trim()?label.trim().slice(0,150):'모델 미기록'
+      const day=(stamp97(millis54(m.swipe_dates?.[i]))||stamp97(millis54(m.send_date))||stamp97(millis54(m.created_at))).slice(0,10)
+      const fx=rec.cost!=null?receiptFX80(room,m,i,usage,metrics):null
+      records.push({day,key,reroll:i>0,rec,rate:fx?.rate,est:fx?.estimated})
+    }
+  }
+  function total97(records,period){
+    const t={count:0,rerolls:0,won:0,est:0,models:new Map()}
+    const fields=['cost','input','output','cached','reasoning','visible','unclassified']
+    for(const k of fields)t[k]={sum:0,known:0}
+    for(const {day,key,reroll,rec,rate,est} of records){
+      if(!period.includes(day))continue
       if(!t.models.has(key))t.models.set(key,{count:0,sum:0,known:0,won:0,est:0})
       const group=t.models.get(key)
       group.count++;t.count++
-      if(i>0)t.rerolls++
-      for(const k of ['input','output','cached','cost','reasoning','visible','unclassified']){
+      if(reroll)t.rerolls++
+      for(const k of fields){
         if(!Number.isFinite(rec[k]))continue
         t[k].sum+=rec[k];t[k].known++
       }
       if(rec.cost!=null){
-        const fx=receiptFX80(room,m,i,usage,metrics)
         group.known++;group.sum+=rec.cost
-        t.won+=rec.cost*fx.rate;group.won+=rec.cost*fx.rate
-        if(fx.estimated&&rec.cost>0){t.est++;group.est++}
+        t.won+=rec.cost*rate;group.won+=rec.cost*rate
+        if(est&&rec.cost>0){t.est++;group.est++}
       }
     }
+    return t
   }
   // Read the active account's saved swipes only while the history page is open.
   function usage79(){
@@ -2783,34 +2837,18 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
       if(c!=null)b.append(node('small','',amount(c)))
       return b
     }
-    const plus9=32400000, day=86400000
-    const stamp=ms=>Number.isFinite(ms)&&ms>0&&ms<253402268400000?new Date(ms+plus9).toISOString():''
-    const dateKey=n=>stamp(Date.now()-n*day).slice(0,10)
+    const stamp=stamp97,dateKey=dateKey97
     const shortName=m=>m.replace(/^(?:openrouter|openai|google|deepseek|anthropic|mistralai|x-ai)\//i,'')
     const clean=v=>typeof v==='string'?v.trim().slice(0,180):''
     const num=v=>Number.isFinite(v)&&v>=0?v:null
     const now=()=>alive&&body.isConnected&&active==='usage'&&hash()==='usage'
     const rooms=new Map(),models=new Set(),failed=new Set(),records=[]
-    let loading=false,run=0,mode='time',period='all',pageSize=48,series=[]
+    let loading=false,run=0,mode='time',pageSize=48,series=[]
     let selectedRoom='',selectedModel='',sortNew=true
     const top=node('header','bj79-head')
     const refreshButton=iconKey('bj56Cache','이용내역 새로고침',()=>load(),'bj79-refresh')
     top.append(node('h1','','이용내역'),node('span','','한국 시간'),refreshButton)
-    const dates=node('div','bj79-period')
-    dates.setAttribute('role','group');dates.setAttribute('aria-label','조회 기간')
-    const range=node('div','bj79-range')
-    const dateField=label=>{
-      const holder=node('label','',label),el=node('input')
-      el.type='date';el.setAttribute('aria-label',label);el.max=dateKey(0);el.value=el.max
-      el.onchange=resetPage
-      holder.append(el);range.append(holder);return el
-    }
-    const from=dateField('시작일'),to=dateField('종료일')
-    range.hidden=true
-    for(const [k,s] of [['all','전체'],['1','오늘'],['7','7일'],['30','30일'],['pick','날짜 지정']]){
-      const b=button(s,()=>{period=k;range.hidden=k!=='pick';resetPage()})
-      b.dataset.range=k;dates.append(b)
-    }
+    const {dates,range,caption,bounds}=period97(resetPage)
     const filterBox=node('div','bj79-filters')
     function dropdown(label,fn){
       const wrap=node('label'),sel=node('select')
@@ -2837,7 +2875,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     bottom.append(node('summary','','집계 기준'),node('p','','최근 대화방 목록에서 조회 가능한 저장 응답과 리롤을 집계해요. 사용자 입력, 시스템 메시지, 첫 인사, 삭제된 응답, 별도 요약·캐시 유지 호출은 제외해요. 분기된 방에 복사된 기록은 방마다 집계될 수 있어요.'))
     bottom.append(node('p','','비용은 응답에 남은 달러 금액만 더해요. 미기록은 0달러와 구별하며 실제 결제 내역과 차이가 날 수 있어요. 캐시 읽기는 입력에, 추론은 출력에 포함돼요. 리롤 시각이 없으면 원본 시각을 표시하고 별도로 알려 드려요.'))
     bottom.append(node('p','','원화는 각 응답의 달러 비용에 해당 영수증 환율을 곱해 합산한 뒤 소수 둘째 자리까지 표시해요. ≈는 당시 환율이나 리롤 시각이 없는 추정액을 포함해요. 이전 기록은 업데이트 당시 설정값으로 환산해요. 시세를 실시간으로 조회하지 않아요.'))
-    body.append(top,dates,range,filterBox,summary,status,tabs,list,more,bottom)
+    body.append(top,dates,range,caption,filterBox,summary,status,tabs,list,more,bottom)
     function filters(){
       const names=new Map()
       const all=Array.from(rooms.values())
@@ -2894,14 +2932,10 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     function resetPage(){pageSize=48;draw()}
     function draw(){
       if(!now())return
-      for(const b of dates.children)b.setAttribute('aria-pressed',String(b.dataset.range===period))
+      const {includes,reversed}=bounds()
       for(const b of tabs.querySelectorAll('[data-group]'))b.setAttribute('aria-pressed',String(b.dataset.group===mode))
       order.hidden=mode!=='time';order.textContent=sortNew?'최신순 ↓':'오래된순 ↑'
-      const lo=period==='all'?'':period==='pick'?from.value:dateKey(Number(period)-1)
-      const hi=period==='all'?'':period==='pick'?to.value:dateKey(0)
-      const reversed=!!(lo&&hi&&hi<lo)
-      const visible=records.filter(v=>(!selectedRoom||v.room.id===selectedRoom)&&(!selectedModel||v.model===selectedModel)&&
-        (!(lo||hi)||v.day&&(!lo||lo<=v.day)&&(!hi||v.day<=hi)))
+      const visible=records.filter(v=>(!selectedRoom||v.room.id===selectedRoom)&&(!selectedModel||v.model===selectedModel)&&includes(v.day))
       const sum=totals(),groups=new Map()
       for(const v of visible){
         add(sum,v)
@@ -2973,7 +3007,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     function drawList(reversed=false){
       const fragment=document.createDocumentFragment()
       let left=pageSize,total=0
-      if(!series.length)fragment.append(node('p','bj79-empty',reversed?'종료일을 시작일 이후로 골라 주세요.':loading?'저장 기록을 확인하고 있어요…':records.length?'이 조건에 맞는 내역이 없어요.':'표시할 이용내역이 없어요.'))
+      if(!series.length)fragment.append(node('p','bj79-empty',reversed?'조회 기간을 확인해 주세요.':loading?'저장 기록을 확인하고 있어요…':records.length?'이 조건에 맞는 내역이 없어요.':'표시할 이용내역이 없어요.'))
       let rank=0
       for(const g of series){
         total+=mode==='time'?g.rows.length:1
@@ -3096,13 +3130,21 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     const body=node('div','bj63-sums')
     title.id='bj-tray-name';body.setAttribute('aria-live','polite')
     cap.append(title,reload,iconKey('bj52Close','닫기',closeSheet,'bj-dismiss'))
-    sheet.append(cap,body)
+    let records=null
+    const period=period97(redraw)
+    sheet.append(cap,period.dates,period.range,period.caption,body)
+    function redraw(){
+      const filter=period.bounds()
+      if(!records)return
+      if(filter.reversed){body.replaceChildren();return}
+      draw(total97(records,filter))
+    }
     const here=()=>alive&&dialogNode.open&&sheet.isConnected&&currentId()===id&&!hash()
     const count=n=>n.toLocaleString('ko-KR')
     const usd=n=>'US$ '+n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:9})
     function draw(t){
       body.replaceChildren()
-      if(!t.count){body.append(node('p','bj63-note','아직 합산할 응답이 없어요.'));return}
+      if(!t.count){body.append(node('p','bj63-note','이 기간에 합산할 응답이 없어요.'));return}
       const missing=t.count-t.cost.known
       const sub=node('div','bj63-sub','응답 '+count(t.count)+'건 · 리롤 '+count(t.rerolls)+'건 포함')
       const main=node('div','bj63-total')
@@ -3162,8 +3204,8 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
       reload.disabled=true
       const progress=node('p','bj63-note','저장된 응답을 확인하고 있어요…')
       body.replaceChildren(progress)
-      const t={count:0,rerolls:0,won:0,est:0,models:new Map()}
-      for(const k of ['cost','input','output','cached','reasoning','visible','unclassified'])t[k]={sum:0,known:0}
+      records=null
+      const rows97=[]
       let offset=0,total=null
       const seen=new Set()
       const limit=50
@@ -3179,13 +3221,13 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
           for(const m of rows){
             if(!m||(m.chat_id!=null&&m.chat_id!==id)||(m.id&&seen.has(m.id)))throw Error('message')
             if(m.id)seen.add(m.id)
-            addBill63(t,m,id)
+            addBill63(rows97,m,id)
           }
           offset+=rows.length
           if(offset>=total)break
           progress.textContent='메시지 확인 중  '+count(offset)+' / '+count(total)
         }
-        if(here())draw(t)
+        if(here()){records=rows97;redraw()}
       }catch(e){
         if(!here())return
         const msg=/permission|denied/i.test(String(e))?'별지 내비게이션의 채팅 읽기 권한을 확인해 주세요.':'모든 기록을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
@@ -4905,7 +4947,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.32.4'))
+    if(side==='right')heading.append(node('span','bj61-version','5.32.5'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -9123,6 +9165,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
 
   // Ignore text selection, long press, controls, ordinary scrolling and multi-touch.
   function readerDown(e){
+    cancelReturn97()
     gesture=null
     if(capture78||!canRead()||paper67||e.button!==0||e.isPrimary===false)return
     const el=e.target
@@ -9146,13 +9189,40 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     if(pull)peek()
     else if(tap){if(root.hasAttribute('bj-peek'))peekOff();else peek()}
   }
+  // The host closes its chooser on selection. Wait for the native click
+  // to commit before reopening, including when the same row is selected.
+  let returnTimer97=0
+  function cancelReturn97(){clearTimeout(returnTimer97);returnTimer97=0}
+  function returnToAddons97(){
+    cancelReturn97()
+    const room=roomKey,until=performance.now()+800
+    function restore(){
+      returnTimer97=0
+      if(!alive||!room||room!==roomKey||room!==location.pathname||hash()||sideKey||
+        dialogNode.open||editorModal57()||performance.now()>until)return
+      const picker=getButton('persona'),addons=getButton('addons')
+      if(addons?.matches('[class*=actionBtnActive]'))return
+      if(picker?.matches('[class*=actionBtnActive]')||!stateId()||(!liveBtn(addons)&&!liveBtn(picker))){
+        returnTimer97=setTimeout(restore,25);return
+      }
+      if(q('[data-component=InputArea] [data-composer-popover][class*=popoverSlotOpen]'))return
+      pickOnly92=false
+      const trigger=liveBtn(addons)?addons:picker
+      trigger.click()
+      schedule()
+    }
+    returnTimer97=setTimeout(restore,0)
+  }
   function readerClick(e){
     if(!popup||!e.isTrusted)return
     if(popup.contains(e.target)){
       if(popupId==='persona'){
         const target=e.target.closest?.('button')
         const name=target&&q('[class*=personaNameGroup]>span:first-child',target)?.textContent.trim()
-        if(name)pendingName={name,time:Date.now()}
+        if(name&&target.matches('[class*=popRowBtn]')){
+          pendingName={name,time:Date.now()}
+          returnToAddons97()
+        }
       }
       return
     }
@@ -9163,6 +9233,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
   }
   const cancelGesture=()=>{gesture=null}
   function readerKey(e){
+    if(e.key==='Escape')cancelReturn97()
     if(capture78)return
     if(e.key==='Escape'&&paper67){e.preventDefault();e.stopPropagation();closeTicket67(true);return}
     if(expanded58)return
@@ -9186,6 +9257,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
     if(typeof off==='function')unsubs.push(off)
   }catch{}
   function disposeReader(){
+    cancelReturn97()
     finish78()
     restore69()
     clearPortrait57();stale57=null
@@ -9839,7 +9911,7 @@ ${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.32.4'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.32.5'))
     }
     function observeHidden(){
       let rounds=0
