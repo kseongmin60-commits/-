@@ -1,14 +1,12 @@
 {
-  "version": "5.38.0",
-  "name": "별지 내비게이션",
-  "identifier": "byeolji_nav",
+  "version": "1.1.1",
+  "identifier": "byeolji_reading",
+  "name": "별지 독음",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "월드북 간편 관리에서 항목별 우선순위, 삽입 위치와 깊이를 설정하고 키워드 발동 조건을 확인할 수 있어요.",
-  "permissions": [
-    "chats",
-    "characters"
-  ],
-  "entry_frontend": "frontend.js"
+  "description": "외국어 대사를 두 번 탭하면 선택한 문장이나 문단의 한글 발음을 보여 줘요. 독음 설정에서 모델, 대사 기호, 하이라이트를 조절할 수 있어요.",
+  "permissions": ["generation"],
+  "entry_frontend": "frontend.js",
+  "entry_backend": "backend.js"
 }
