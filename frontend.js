@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.38.0. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.38.1. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -5092,7 +5092,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.38.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.38.1'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -9761,6 +9761,13 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
   }
 
   function backSurface(){
+    // The settings dialog replaces the side panel in the same history entry.
+    // Releasing that entry here would send popstate to the newly opened dialog.
+    const reading=q('body > #bj-reading[role=dialog]:not([hidden])')
+    if(reading&&(reading.classList.contains('br-settings')||layerMark?.kind==='reading')){
+      const close=q('.br-head button[aria-label="닫기"]',reading)
+      if(close)return {kind:'reading',close:()=>close.click(),focusTarget:close}
+    }
     if(wb98?.open)return {kind:'books',close:wb98.goBack}
     if(capture78)return {kind:"heart-camera",close:capture78.back}
     if(paper67)return {kind:'bj67-ticket',close:closeTicket67}
@@ -9839,6 +9846,8 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     }
     if(tryRestore())return
     const surface=backSurface()
+    if(surface?.focusTarget&&layerMark?.kind!==surface.kind&&doc.activeElement===doc.body)
+      surface.focusTarget.focus({preventScroll:true})
     if(layerMark){
       if(!surface){
         if(layerMark.kind==='picker'&&keepPickerUntil>Date.now())return
@@ -10319,7 +10328,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.38.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.38.1'))
     }
     function observeHidden(){
       let rounds=0
