@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.33.0. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.35.0. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -2486,6 +2486,26 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
 .bj98 :is(input,textarea)::placeholder{color:var(--soft);opacity:.88}
 .bj98 .w-status{flex:none}
 .bj98 .w-line .w-linked,.bj98 .w-line .w-note{min-width:0}
+.bj98 textarea.w-keys{height:76px}
+.bj98 .w-test{padding:10px 12px;background:var(--wash);border-radius:12px}
+.bj98 .w-test button{margin-top:8px;width:100%}
+.bj98 .w-test .w-warning{white-space:pre-line;line-height:1.65}
+dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-width:100vw;height:var(--editor-height,100dvh);max-height:none;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+.bj98.w-big .w-main{overflow:hidden;padding:6px 12px 10px}
+.bj98.w-big .w-content{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:6px}
+.bj98.w-big .w-content textarea{grid-column:1/-1;width:100%;height:100%;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain}
+.bj98.w-big .w-content button{margin:0}
+#bj52-rails .bj99-badge{position:absolute;top:29px;right:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid color-mix(in srgb,currentColor 13%,transparent);border-right:0;background:var(--b5-bg,Canvas);color:var(--b5-ink,CanvasText);border-radius:16px 0 0 16px;padding:0 5px 0 8px;height:32px;min-width:32px;font:600 12px/1 system-ui;cursor:pointer;opacity:.87}
+#bj52-rails .bj99-badge svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor}
+.bj98 .w99-name{display:block;font-size:16px;margin:4px 0 6px}
+.bj98 .w99-hit{display:inline-block;font-size:13px;font-weight:600;background:var(--wash);border-radius:8px;padding:5px 9px;margin:3px 5px 3px 0}
+.bj98 .w99-body{white-space:pre-wrap;line-height:1.65;font-size:14px;margin-top:9px;user-select:text}
+.bj98 article details{margin-top:10px}
+.bj98 button.w100-edit,.bj98 button.w100-go{display:block;position:relative;width:100%;text-align:left;background:none;padding:2px 28px 2px 0;border-radius:5px;font-weight:400}
+.bj98 button.w100-go{padding:6px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
+.bj98 .w100-edit svg{position:absolute;right:1px;top:4px;width:17px;height:17px;color:var(--soft)}
+.bj100-link svg{width:16px;height:16px;vertical-align:middle;margin-right:7px}
+[bj100-target]{outline:2px solid var(--bj-mid,currentColor)!important;outline-offset:-2px;border-radius:10px}
 `
   const added=new Set()
   function mount(parent,cls,name,fn,first=false){
@@ -5017,7 +5037,7 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.33.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.35.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5180,7 +5200,12 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
     const status=(t,error=false)=>{setText(feedback,t);feedback.toggleAttribute('data-error',error)}
     line.append(input,save)
     const world98=button('월드북 연결 및 항목 관리  ›',()=>openBooks98(),'bj98-banner')
-    scroller.append(identity,world98,label,line,feedback,retry)
+    const live99=button('월드북 주입 내역  ›',inspect99,'bj98-banner')
+    live99.id='bj99-link'
+    const marks=button('대화 북마크  ›',()=>openBooks98(null,'marks'),'bj98-banner bj100-link')
+    marks.prepend(icon('bj100mark'))
+    scroller.append(identity,live99,marks,world98,label,line,feedback,retry)
+    paint99()
     let initial='',saving=false
     const validate=()=>{save.disabled=saving||input.disabled||!input.value.trim()||input.value.trim()===initial}
     input.addEventListener('input',()=>{status('');validate()})
@@ -8941,6 +8966,7 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
     sheet.append(cap,list)
     const native=msgButtons53(card)
     if(!native.length)return
+    menuMark100(card,list,id)
     const swipes=q(':scope > [class*=bubble] > [data-component=SwipeControls]',card)
     const nav=new Map()
     if(swipes&&!swipes.getClientRects().length){
@@ -9317,6 +9343,110 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
   const unsubs=[]
   listenReceipts67()
   listenChapter68()
+  paths.bj100mark='M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z'
+  paths.bj100edit='m15 5 4 4M4 20l4-1 13-13-4-4L4 15Z'
+  paths.bj100trace='M3 6h8m4 0h6M3 12h3m4 0h11M3 18h10m4 0h4M15 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+  const prefix100='byeolji_mark_v1_'
+  async function marks100(room){
+    if(!validId(room))throw Error()
+    const row=await api92('chats/'+room+'?messages=false')
+    if(row?.id!==room)throw Error()
+    return Object.entries(row.metadata||{}).filter(([k,v])=>k.startsWith(prefix100)&&validId(k.slice(prefix100.length))&&Number.isFinite(v)).map(([k,v])=>[k.slice(prefix100.length),v]).sort((a,b)=>b[1]-a[1])
+  }
+  async function setMark100(room,id,on){
+    if(!validId(room)||!validId(id)||currentId()!==room)throw Error('대화방이 바뀌었어요.')
+    const key=prefix100+id,value=on?Date.now():null
+    const saved=await api92('chats/'+room+'/metadata','PATCH',{[key]:value})
+    if(saved?.id!==room||!saved.metadata||(saved.metadata[key]??null)!==value)throw Error('북마크 저장을 확인하지 못했어요.')
+  }
+  function menuMark100(card,list,id){
+    const room=currentId()
+    if(!validId(id)||!validId(room))return
+    let saved=false
+    const status=node('span','','북마크 확인 중…')
+    const btn=button('',async()=>{
+      if(!card.isConnected||card.dataset.messageId!==id||room!==currentId()){closeSheet();return}
+      btn.disabled=true
+      try{
+        await setMark100(room,id,!saved)
+        if(btn.isConnected&&dialogNode.open)closeSheet()
+        if(room===currentId())notifyRoom(saved?'북마크를 해제했어요.':'이 방의 북마크에 저장했어요.')
+      }catch{status.textContent='저장 실패 · 다시 시도';btn.disabled=false}
+    },'bj53-item')
+    btn.disabled=true;btn.append(icon('bj100mark'),status);list.append(btn)
+    marks100(room).then(rows=>{
+      saved=rows.some(([mid])=>mid===id)
+      status.textContent=saved?'북마크 해제':'북마크 추가'
+      btn.disabled=false
+      if(saved)btn.querySelector('svg').setAttribute('fill','currentColor')
+    }).catch(()=>{status.textContent='북마크 조회 실패 · 메뉴를 다시 열어 주세요.'})
+  }
+  function jump100(room,id){
+    if(!alive||currentId()!==room||!validId(id))return
+    const card=all(msg53).find(c=>c.dataset.messageId===id)
+    if(card){
+      card.scrollIntoView({block:'center',behavior:'instant'})
+      card.setAttribute('bj100-target','')
+      setTimeout(()=>card.removeAttribute('bj100-target'),1600)
+      return
+    }
+    const url=new URL(location.href)
+    url.searchParams.set('message',id)
+    url.searchParams.delete('query')
+    const state={...history.state,idx:(history.state?.idx||0)+1,key:'bm'+Date.now()}
+    history.pushState(state,'',url.href)
+    window.dispatchEvent(new PopStateEvent('popstate',{state}))
+  }
+  const snapshots99=new Map()
+  const inspect99=()=>openBooks98(null,true)
+  const badge99=iconKey('bj100trace','월드북 주입 내역',inspect99,'bj99-badge')
+  const count99=node('span')
+  badge99.append(count99);rails.append(badge99)
+  function paint99(){
+    const s=snapshots99.get(currentId())
+    const count=s?.entries?.length
+    const status=count!=null?String(count):s?.pending?'…':''
+    setText(count99,status)
+    count99.hidden=!status
+    const panel=doc.getElementById('bj99-link')
+    if(panel)setText(panel,'월드북 주입 내역'+(count!=null?' · 발동 '+count+'개':'')+'  ›')
+  }
+  function listen99(){
+    const on=(k,fn)=>{try{const off=ctx.events?.on?.(k,fn);if(typeof off==='function')unsubs.push(off)}catch{}}
+    function update(id,s){
+      if(!validId(id))return
+      snapshots99.delete(id)
+      if(s)snapshots99.set(id,s)
+      if(snapshots99.size>16)snapshots99.delete(snapshots99.keys().next().value)
+      if(id===currentId()){paint99();wb98?.refresh99?.()}
+    }
+    on('GENERATION_STARTED',p=>{
+      if(p?.chatId===currentId()&&!p.backgroundSwipe)update(p.chatId,{pending:true,gid:p.generationId,target:p.targetMessageId})
+    })
+    on('GENERATION_IN_PROGRESS',p=>{
+      const s=snapshots99.get(p?.chatId)
+      if(s?.pending&&p.targetMessageId&&s.target!==p.targetMessageId&&(!s.gid||s.gid===p.generationId))update(p.chatId,{...s,target:p.targetMessageId})
+    })
+    on('WORLD_INFO_ACTIVATED',p=>{
+      const id=p?.chatId,s=snapshots99.get(id)
+      if(!Array.isArray(p?.entries)||id!==currentId()&&!s?.pending)return
+      update(id,{...(s?.pending?s:{}),pending:true,entries:p.entries,stats:p.stats})
+    })
+    on('GENERATION_ENDED',p=>{
+      const id=p?.chatId,s=snapshots99.get(id)
+      if(!s?.pending||s.gid&&p.generationId&&s.gid!==p.generationId)return
+      update(id,{...s,pending:false,mid:p.messageId})
+    })
+    on('GENERATION_BREAKDOWN_READY',p=>{
+      const s=snapshots99.get(p?.chatId)
+      if(s&&s.mid&&s.mid===p.messageId)wb98?.refresh99?.()
+    })
+    for(const k of ['GENERATION_STOPPED','GENERATION_ERROR','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_SWIPED'])
+      on(k,p=>{const id=p?.chatId||currentId();if(snapshots99.has(id))update(id,null)})
+    on('USER_LOGGED_OUT',()=>{snapshots99.clear();paint99();wb98?.close()})
+    unsubs.push(()=>snapshots99.clear())
+  }
+  listen99()
   for(const key of ['connections.active','persona.activeId']){
     try{
       const off=ctx.state?.subscribe?.(key,schedule)
@@ -9984,7 +10114,7 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.33.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.35.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -10707,7 +10837,7 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
         probe.style.cssText='all:initial;position:fixed;z-index:2147483647;opacity:0;pointer-events:none;overflow:hidden;box-sizing:border-box;transform-origin:0 0;user-select:text;display:block'
         for(const k of ['font','fontFamily','fontWeight','fontSize','fontStyle','fontKerning','fontFeatureSettings','fontVariantLigatures','lineHeight','letterSpacing','wordSpacing','textIndent','textAlign','direction','tabSize','whiteSpace','overflowWrap','wordBreak','padding','textTransform','textRendering'])probe.style[k]=css[k]
         probe.textContent=t.value+'\u200b'
-        doc.body.append(probe)
+        ;(t.closest('dialog.bj98')||doc.body).append(probe)
       }
       Object.assign(probe.style,{left:b.r.left+t.clientLeft*b.sx+'px',top:b.r.top+t.clientTop*b.sy+'px',width:t.clientWidth+'px',height:t.clientHeight+'px',transform:'scale('+b.sx+','+b.sy+')'})
       probe.scrollTop=t.scrollTop;probe.scrollLeft=t.scrollLeft
@@ -11185,7 +11315,7 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
   // World books: keep attachment writes scoped to the chosen chat. Entry
   // edits belong to the book, so send only changed fields with its revision.
   let wb98=null
-  function openBooks98(nativeTab){
+  function openBooks98(nativeTab,showLive=false){
     if(wb98?.open)return
     if(sideKey)closeSide(false)
     if(popup)closePopup()
@@ -11199,6 +11329,7 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
     const startPath=location.pathname,initial=isChat()?currentId():''
     dlg.dataset.path=startPath
     let target=initial,rooms=[],library=[],sources=null,book=null,rows=[],view='',busy=false,epoch=0,dirty=false
+    let fromTrace=false,traceY=0
     let filter='all',query='',entryQuery='',entryFilter='all',previous='',catalogY=0,detailY=0,limit=40
     const here=()=>alive&&wb98===dlg&&dlg.open&&location.pathname===startPath
     const text=(s,c='w-note')=>node('div',c,s)
@@ -11216,6 +11347,18 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
     const sourceText=b=>!target?'대화방 미선택':!sources?'연결 확인 필요':!attached(b)?'연결 안 됨':sources.get(b.id).map(s=>({
       chat:'이 방에 직접 연결',global:'전체 채팅',character:'캐릭터 · '+s.name,persona:'페르소나 · '+s.name
     }[s.kind]||'공유 연결')).join(' / ')
+    const viewport=window.visualViewport
+    function fitEditor(){
+      if(!dlg.classList.contains('w-big')||!viewport)return
+      dlg.style.setProperty('--editor-top',viewport.offsetTop+'px')
+      dlg.style.setProperty('--editor-height',viewport.height+'px')
+    }
+    viewport?.addEventListener('resize',fitEditor)
+    viewport?.addEventListener('scroll',fitEditor)
+    dlg.addEventListener('close',()=>{
+      viewport?.removeEventListener('resize',fitEditor)
+      viewport?.removeEventListener('scroll',fitEditor)
+    })
     function page(kind,title){
       epoch++;view=kind;dirty=false;say();dlg.classList.remove("w-big")
       back.hidden=kind==='books';heading.textContent=title
@@ -11226,7 +11369,8 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
       if(busy)return
       if(!close&&dlg.classList.contains('w-big')){q('.w-content button',main)?.click();return}
       if(dirty&&!window.confirm('저장하지 않은 변경 내용을 버릴까요?'))return
-      if(close||view==='books'){dlg.close();return}
+      if(close||view==='marks'||view==='inspect'||view==='books'){dlg.close();return}
+      if(view==='edit'&&fromTrace){fromTrace=false;inspect(traceY);return}
       if(view==='edit'||(view==='rooms'&&previous==='detail'))detail()
       else books()
     }
@@ -11301,6 +11445,42 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
       if(!Array.isArray(data)||data.some(r=>!Array.isArray(r.sources)))throw Error('연결 정보를 확인할 수 없어요.')
       return new Map(data.map(r=>[r.id,r.sources]))
     }
+    const literal=arr=>arr.every(k=>!/[.*+?^${}()|[\]\\]/.test(k))
+    async function enableKoreanDefaults(token){
+      let changed=0,failed=0,skipped=0,index=0
+      const current=()=>here()&&epoch===token
+      const marker=id=>'byeolji.koPartial.v1.'+id
+      const done=id=>{try{return localStorage.getItem(marker(id))==='1'}catch{return false}}
+      const pending=library.filter(b=>!done(b.id))
+      if(!pending.length)return ''
+      foot.replaceChildren()
+      const progress=empty('')
+      main.replaceChildren(progress,text('기존 한글 키워드에 부분 일치를 적용해요. 닫으면 다음에 이어서 진행해요.'))
+      for(const b of pending){
+        if(!current())break
+        index++
+        const path='world-books/'+b.id+'/entries'
+        const before=failed
+        try{
+          progress.textContent='월드북 확인 중 · '+index+' / '+pending.length+' · '+b.name
+          const records=await collect(offset=>api92(path+'?limit=100&offset='+offset),token)
+          for(const r of records){
+            if(!current())return ''
+            if(r.constant||r.vectorized||r.use_regex||r.extensions?.byeolji_ko_partial===false||!Array.isArray(r.key)||!r.key.some(k=>/[가-힣ㄱ-ㅎㅏ-ㅣᄀ-ᇿ]/.test(k)))continue
+            if(!literal([...r.key,...(r.keysecondary||[])])){skipped++;continue}
+            if(!Number.isInteger(r.revision)){failed++;continue}
+            progress.textContent='한글 부분 일치 적용 중 · '+index+' / '+pending.length+'권 · '+changed+'개 완료'
+            try{
+              const saved=await api92(path+'/'+r.id,'PUT',{expected_revision:r.revision,use_regex:true,match_whole_words:false})
+              if(saved?.id!==r.id||!saved.use_regex||saved.match_whole_words)failed++
+              else changed++
+            }catch(e){failed++;if(!/409|412/.test(e?.message))break}
+          }
+          if(current()&&before===failed)try{localStorage.setItem(marker(b.id),'1')}catch{}
+        }catch{failed++}
+      }
+      return [changed?'한글 부분 일치 '+changed+'개 적용':'',skipped?'특수문자 포함 '+skipped+'개 유지':'',failed?'일부 적용 실패 · 다음에 다시 확인해요.':''].filter(Boolean).join(' · ')
+    }
     async function load(){
       page('books','월드북')
       const token=epoch
@@ -11313,7 +11493,10 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
           loadSources(target).catch(()=>null)])
         if(!here()||token!==epoch)return
         library=allBooks;rooms=(allRooms||[]).filter(r=>!r.metadata?.temporary&&!r.metadata?.hidden_from_recent)
+        const report=await enableKoreanDefaults(token)
+        if(!here()||token!==epoch)return
         sources=links;books()
+        if(report)say(report)
         if(!allRooms)say('최근 대화방 조회에 실패했어요. 별지의 채팅 권한을 확인해 주세요.',true)
         else if(target&&!sources)say('연결 정보를 읽지 못했어요. 새로고침하거나 기본 편집기를 이용하세요.',true)
       }catch(e){
@@ -11502,33 +11685,118 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
       if(r?.vectorized)modes.push(['vector',r.constant?'상시 + 벡터':'벡터'])
       const hint=text('')
       main.append(segmented(modes,mode,k=>{dirty=true;mode=k;update()}),hint)
-      const keys=field('기본키',r?.key?.join(', '),'이름과 별칭을 쉼표로 나누세요.','카시안, 북부대공')
+      const raw=(r?.key||[]).join('\n')
+      const keys=label('기본키',node('textarea','w-keys'),'쉼표 또는 줄바꿈으로 구분해요. 띄어쓰기는 한 키에 포함돼요.')
+      keys.value=raw;keys.placeholder='카시안, 북부대공'
+      const secondary=r?.keysecondary||[]
+      const advanced=r?.use_regex&&!literal([...(r.key||[]),...secondary])
+      const parse=()=>r&&keys.value===raw?r.key||[]:keys.value.split(advanced||r?.key?.some(k=>/[,，、]/.test(k))?/\n/:/[,，、\n]/).map(k=>k.trim()).filter(Boolean)
+      if(advanced||r?.key?.some(k=>/[,，、]/.test(k)))keys.nextElementSibling.textContent='기존 패턴을 보존하려면 한 줄에 키 하나씩 입력하세요.'
+      const panel=node('div','w-test'),summary=text(''),result=text('','w-warning')
+      const partial=node('input');partial.type='checkbox';partial.checked=!r||!!r.use_regex&&!advanced
+      let chosen=!!r
+      partial.addEventListener('change',()=>{chosen=true})
+      const option=node('label','w-check','한글 부분 일치');option.append(partial)
+      option.hidden=advanced||!literal(secondary)
+      const info=text(advanced?'사용자 정규식은 기본 편집기에서 확인하세요.':option.hidden?'보조키에 특수문자가 있어 부분 일치 전환을 제한해요.':'켜면 이 항목의 단어 전체 일치를 끄고 정규식으로 검색해요. 카시안 → 카시안은, 카시안의')
+      let seq=0
+      const probe=action('최근 대화에서 키 찾기',async()=>{
+        const id=++seq,ks=parse()
+        if(!target||!validId(target)){result.textContent='먼저 대화방을 선택하세요.';return}
+        if(!ks.length||!depth.validity.valid){result.textContent='기본키와 탐색 깊이를 확인하세요.';return}
+        const n=Math.min(100,Number(depth.value)||100)
+        result.textContent='확인 중…'
+        try{
+          const data=await api92('chats/'+target+'/messages?tail=true&limit='+n)
+          if(!here()||!panel.isConnected||seq!==id)return
+          if(!Array.isArray(data))throw Error()
+          const msgs=data.slice(-n).reverse()
+          const fold=k=>r?.case_sensitive?k:k.toLowerCase()
+          const hits=k=>msgs.findIndex(m=>fold(String(m.content||'')).includes(fold(k)))
+          const found=ks.map(k=>[k,hits(k)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1])[0]
+          const notes=[roomTitle()+' · 최근 '+msgs.length+'개'+(depth.value===''?' (서버 기본 깊이 미반영)':''),found?'“'+found[0]+'” 발견 · 최신부터 '+(found[1]+1)+'번째':'기본키 없음 · 미전송 글은 제외해요.']
+          if(!attached(book))notes.push(sourceText(book))
+          if(!enabled.checked)notes.push('항목 꺼짐')
+          if(!content.value.trim())notes.push('내용 없음')
+          if(!partial.checked&&r?.match_whole_words)notes.push('단어 전체 일치 켜짐')
+          if(r?.selective&&secondary.length){
+            const count=secondary.filter(k=>hits(k)>=0).length
+            if([count===secondary.length,count===0,count>0,count<secondary.length][r.selective_logic??0]===false)notes.push('보조키 조건 불충족')
+          }
+          if(r?.use_probability&&r.probability<100)notes.push('발동 확률 '+r.probability+'%')
+          if(r?.delay||r?.cooldown)notes.push('지연 또는 재발동 제한 설정 있음')
+          notes.push('문자열만 비교해요. 실제 주입은 모의 실행 원문에서 항목 내용으로 확인하세요.')
+          result.textContent=notes.join('\n')
+        }catch{if(seq===id)result.textContent='최근 대화를 불러오지 못했어요.'}
+      })
+      probe.hidden=!!advanced
+      panel.append(summary,option,info,probe,result);main.append(panel)
+      function resetTest(){
+        seq++;result.textContent=''
+        const ks=parse()
+        if(!chosen){
+          partial.checked=literal(ks)
+          info.textContent=partial.checked?'기본으로 켜져요. 카시안 → 카시안은, 카시안의 · 정규식으로 검색해요.':'특수문자가 있어 일반 키워드로 저장해요.'
+        }
+        summary.textContent='기본키 '+ks.length+'개  ·  '+ks.join(' / ')
+      }
+      for(const el of [keys,partial,enabled])el.addEventListener('input',resetTest)
+      resetTest()
       const content=label('AI가 참고할 내용',node('textarea'),'')
       content.value=r?.content||'';content.placeholder='예) 카시안은 북부 영지를 다스린다. 황실을 경계한다.'
-      const expand=action('넓게 편집',()=>{
-        const big=dlg.classList.toggle('w-big')
-        expand.textContent=big?'접기':'넓게 편집'
-        if(big)content.focus({preventScroll:true})
+      let normalScroll=0,composing=false
+      content.addEventListener('compositionstart',()=>composing=true)
+      content.addEventListener('compositionend',()=>composing=false)
+      const expand=action('전체 보기',()=>{
+        const big=!dlg.classList.contains('w-big')
+        if(big)normalScroll=main.scrollTop
+        const y=content.scrollTop
+        dlg.classList.toggle('w-big',big)
+        fitEditor()
+        expand.textContent=big?'접기':'전체 보기'
+        expand.setAttribute('aria-expanded',String(big))
+        cancel.textContent=big?'편집 화면으로':'취소'
+        main.scrollTop=big?0:normalScroll
+        content.scrollTop=y
+        if(!big)content.scrollIntoView({block:'nearest'})
       })
+      expand.setAttribute('aria-expanded','false')
+      expand.addEventListener('mousedown',e=>{if(doc.activeElement===content)e.preventDefault()})
+      function reveal(field){
+        if(dlg.classList.contains('w-big'))expand.click()
+        field.focus()
+      }
       content.parentElement.classList.add('w-content');content.before(expand)
       if(r?.selective||r?.keysecondary?.length)main.append(text('보조키와 선택 조건은 유지돼요. 고급 설정은 기본 편집기에서 변경하세요.'))
       const depth=field('탐색 깊이',r?r.scan_depth?.toString():'4','최근 메시지 개수예요. 4면 보통 나와 AI의 대화 2회분이에요. 비우면 기본 설정을 따라요.')
       depth.type='number';depth.min='0';depth.step='1'
       if(!r)main.append(text('새 항목은 대화 끝(삽입 깊이 0)에 넣어요. 기존 항목의 삽입 위치는 유지해요.'))
+      for(const el of [depth,content])el.addEventListener('input',resetTest)
       function update(){
+        panel.hidden=mode!=='key';resetTest()
         hint.textContent=mode==='always'?'연결된 방에서 매번 참고해요.':mode==='key'?'최근 대화에 기본키가 하나라도 있으면 발동 후보가 돼요.':'기존 벡터 설정을 유지해요.'
         keys.parentElement.hidden=mode!=='key';depth.parentElement.hidden=mode!=='key'
       }
       update()
-      foot.append(action('취소',()=>leave(false)),action('저장',()=>{
-        const key=keys.value.split(',').map(k=>k.trim()).filter(Boolean)
-        if(enabled.checked&&mode==='key'&&!key.length){say('키워드 발동에는 기본키가 필요해요.',true);keys.focus();return}
+      const cancel=action('취소',()=>leave(false))
+      foot.append(cancel,action('저장',()=>{
+        if(composing){say('한글 입력을 마친 뒤 저장해 주세요.',true);return}
+        const key=parse()
+        if(enabled.checked&&mode==='key'&&!key.length){say('키워드 발동에는 기본키가 필요해요.',true);reveal(keys);return}
         if(enabled.checked&&!content.value.trim()){say('먼저 내용을 입력하세요.',true);content.focus();return}
-        if(mode==='key'&&!depth.validity.valid){say('탐색 깊이를 0 이상의 정수로 입력하세요.',true);return}
+        if(mode==='key'&&!depth.validity.valid){say('탐색 깊이를 0 이상의 정수로 입력하세요.',true);reveal(depth);return}
         const patch={comment:r&&title.value===r.comment?r.comment:title.value.trim(),content:content.value,disabled:!enabled.checked}
         if(mode!=='vector'){patch.constant=mode==='always';patch.vectorized=false}
         if(mode==='key'){
-          if(!r||keys.value!==r.key?.join(', '))patch.key=key
+          if(!r||keys.value!==raw)patch.key=key
+          if(!option.hidden&&(partial.checked||r?.use_regex)){
+            if(partial.checked&&!literal(key)){reveal(keys);return say('부분 일치에는 정규식 특수문자를 쓸 수 없어요. 부분 일치를 끄거나 기본 편집기를 사용하세요.',true)}
+            patch.use_regex=partial.checked
+            if(partial.checked&&!r?.use_regex)patch.match_whole_words=false
+          }
+          if(!option.hidden&&chosen&&(!r||partial.checked!==!!r.use_regex)){
+            patch.extensions={...(r?.extensions||{}),byeolji_ko_partial:partial.checked}
+          }
           patch.scan_depth=depth.value===''?null:Number(depth.value)
         }
         if(r){
@@ -11541,15 +11809,200 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
           const saved=await api92(bookPath()+(r?'/'+r.id:''),r?'PUT':'POST',patch)
           if(!here())return
           if(!validId(saved?.id)||(r&&r.id!==saved.id))throw Error('저장 결과를 확인하지 못했어요.')
+          const mismatch=['key','use_regex','match_whole_words','constant'].some(k=>k in patch&&JSON.stringify(saved[k])!==JSON.stringify(patch[k]))
           if(r)Object.assign(r,saved);else rows.unshift(saved)
+          if(fromTrace){
+            fromTrace=false
+            await inspect(traceY)
+            if(here())say(mismatch?'저장된 발동 설정을 다시 확인해 주세요.':'저장했어요. 변경 내용은 다음 답변부터 적용돼요.',mismatch)
+            return
+          }
           entryFilter='all';entryQuery='';detailY=0;detail()
+          if(mismatch)return say('저장된 발동 설정이 달라요. 새로고침 후 기본 편집기에서 확인하세요.',true)
           say(!attached(book)?'저장했어요. 사용할 방과 연결 상태를 확인하세요.':'저장했어요.')
         })
       },'w-primary'))
     }
-    load()
+    async function bookmarks(){
+      page('marks','대화 북마크')
+      back.hidden=true
+      const token=epoch,ok=()=>here()&&token===epoch
+      foot.append(action('새로고침',bookmarks),action('닫기',()=>leave(true),'w-primary'))
+      main.append(empty('이 방의 북마크를 확인하는 중…'))
+      try{
+        const marks=await marks100(initial)
+        if(!ok())return
+        const list=node('div','w-list'),count=text('')
+        const update=()=>{count.textContent='이 방에 저장한 메시지 '+marks.length+'개 · 최근 저장순'
+          if(!marks.length)list.replaceChildren(empty('내 메시지나 AI 답변의 ⋯ 메뉴에서 북마크를 추가하세요.'))}
+        main.replaceChildren(count,list);update()
+        let shown=0
+        async function more(){
+          const group=marks.slice(shown,shown+12);shown+=group.length
+          const tasks=group.map(([id,time])=>{
+            const card=node('article'),meta=text(new Date(time).toLocaleString('ko-KR'),'w-mini')
+            const go=action('불러오는 중…',()=>{
+              dlg.close()
+              const jump=()=>jump100(initial,id)
+              if(!releaseLayer(jump))jump()
+            },'w100-go')
+            go.disabled=true
+            const del=action('해제',()=>write(async()=>{
+              await setMark100(initial,id,false)
+              if(!ok())return
+              const i=marks.findIndex(x=>x[0]===id)
+              if(i>=0){marks.splice(i,1);shown--}
+              card.remove();update()
+            }))
+            del.setAttribute('aria-label','북마크 해제')
+            card.append(line(meta,del),go);list.append(card)
+            return async()=>{
+              if(!ok()||!card.isConnected)return
+              try{
+                const m=await api92('chats/'+initial+'/messages/'+id)
+                if(m?.id!==id||m.chat_id&&m.chat_id!==initial)throw Error()
+                const who=m.is_user||m.role==='user'?'나':m.is_system?'시스템':'AI'
+                meta.textContent=who+' · '+meta.textContent
+                go.textContent=String(m.content||'').trim().slice(0,240)||'메시지로 이동'
+                go.disabled=false
+              }catch(e){go.textContent=/404/.test(e?.message)?'삭제된 메시지':'메시지를 불러오지 못했어요.'}
+            }
+          })
+          if(shown<marks.length){
+            const next=action('더 보기',()=>{next.remove();more()})
+            list.append(next)
+          }
+          async function worker(){while(ok()&&tasks.length)await tasks.shift()()}
+          await Promise.all([worker(),worker(),worker()])
+        }
+        await more()
+      }catch{if(ok())main.replaceChildren(empty('북마크를 불러오지 못했어요. 새로고침해 주세요.'))}
+    }
+    async function inspect(scroll=0){
+      page('inspect','월드북 주입 내역')
+      back.hidden=true
+      const token=epoch,ok=()=>here()&&epoch===token
+      const s=snapshots99.get(initial)
+      foot.append(action('월드북 관리',load),action('새로고침',()=>inspect(),'w-primary'))
+      main.append(empty('이 방의 발동 내역을 확인하는 중…'))
+      try{
+        if(!validId(initial))throw Error()
+        let history=await api92('chats/'+initial+'/messages?tail=true&limit=100').catch(()=>null)
+        if(!ok())return
+        const messages=Array.isArray(history)?history.filter(m=>!m.chat_id||m.chat_id===initial):[]
+        const assistant=m=>!m.is_user&&!m.is_system&&!['user','tool','system'].includes(m.role)&&!m.extra?._loom_inject&&!m.extra?.greeting
+        let end=messages.findLastIndex(assistant)
+        const live=s?.pending||s?.mid&&(messages[end]?.id===s.mid||!messages.some(m=>m.id===s.mid))?s:null
+        if(live?.pending){
+          end=messages.findIndex(m=>m.id===live.target)
+          if(end<0)end=messages.length
+        }
+        if(live?.mid&&messages[end]?.id!==live.mid)end=messages.length
+        const mid=live?.mid||messages[end]?.id
+        const data=!live?.pending&&validId(mid)?await api92('generate/breakdown/'+mid).catch(()=>null):null
+        if(!ok())return
+        const recorded=Array.isArray(data?.entries)
+        const wi=recorded?data.entries.filter(e=>e.type==='world_info'):[]
+        const raw=Array.isArray(data?.messages)?data.messages.map(m=>m.content).filter(v=>typeof v==='string'):[]
+        const items=(live?.entries||[]).map(e=>({e}))
+        const label=r=>r.comment?.trim()||r.key?.join(', ')||r.keysecondary?.join(', ')||''
+        const match=(w,name)=>name&&(w.name===name||w.name?.endsWith(': '+name))
+        const used=new Set()
+        const books=new Map()
+        const records=[]
+        if(items.length||wi.length){
+          const links=items.length&&items.every(i=>validId(i.e.bookId))?[]:await api92('chats/'+initial+'/world-books').catch(()=>[])
+          for(const b of Array.isArray(links)?links:[])if(validId(b.id))books.set(b.id,b.name)
+          for(const {e} of items)if(validId(e.bookId))books.set(e.bookId,e.bookName||books.get(e.bookId))
+          for(const [id] of books){
+            if(!ok())return
+            if(!wi.length&&!items.some(i=>i.e.bookId===id))continue
+            const rs=await collect(offset=>api92('world-books/'+id+'/entries?limit=100&offset='+offset),token).catch(()=>[])
+            for(const r of rs)records.push({r,id})
+          }
+        }
+        if(!ok())return
+        for(const item of items){
+          const e=item.e
+          item.r=records.find(x=>x.r.id===e.id&&x.id===e.bookId)?.r
+          const name=e.comment?.trim()||e.keys?.join(', ')
+          const matches=wi.filter(w=>!used.has(w)&&match(w,name))
+          const w=matches.find(w=>w.content&&w.content===item.r?.content)||(matches.length===1&&items.filter(x=>(x.e.comment?.trim()||x.e.keys?.join(', '))===name).length===1?matches[0]:null)
+          if(w){item.w=w;used.add(w)}
+        }
+        for(const w of wi){
+          if(used.has(w))continue
+          const matches=records.filter(x=>match(w,label(x.r)))
+          const exact=matches.filter(x=>w.content&&w.content===x.r.content)
+          const x=exact.length===1?exact[0]:matches.length===1?matches[0]:null
+          items.push({w,r:x?.r,e:{comment:x?label(x.r):w.name,bookId:x?.id}})
+        }
+        main.replaceChildren()
+        const title=live?.pending?'생성 중':'최근 AI 답변'
+        const subtitle=recorded?'프롬프트 내역 '+wi.length+'건':live?.entries?'발동 '+live.entries.length+'개 · 원문 확인 전':''
+        main.append(node('strong','',title+(subtitle?'  ·  '+subtitle:'')))
+        if(!items.length){
+          main.append(empty(live?.pending&&!live.entries?'발동 정보를 기다리고 있어요.':recorded||live?.entries?'표시할 월드북 항목이 없어요.':'저장된 주입 내역을 찾지 못했어요. 다음 답변이 생성될 때 다시 확인하세요.'))
+          return
+        }
+        main.append(text('키워드는 답변 생성 전 대화와 대조한 추정값이에요. 현재 설정 기준으로 최근 최대 100개를 확인해요.'))
+        const list=node('div','w-list');main.append(list)
+        const prior=messages.slice(0,Math.max(end,0)).reverse()
+        for(const {e,r,w} of items){
+          const card=node('article'),body=w?.content||r?.content||''
+          const keys=e.keys||r?.key||[]
+          const name=e.comment||keys.join(', ')||'이름 없는 항목'
+          const verified=!!w?.content?.trim()&&raw.some(t=>t.includes(w.content))
+          card.append(text([e.bookName||books.get(e.bookId),verified?'원문 포함':w?'프롬프트 내역':'발동 기록',w?.tokens!=null?w.tokens+' 토큰':''].filter(Boolean).join(' · '),'w-mini'),node('strong','w99-name',name))
+          const mode=e.source==='vector'?'벡터 검색':r?.constant?'상시 발동':!e.source&&r?.vectorized?'벡터 설정':r?.use_regex&&!literal(keys)?'정규식':null
+          if(mode)card.append(text(mode,'w-linked'))
+          else if(keys.length){
+            const fold=v=>r?.case_sensitive?v:v.toLowerCase()
+            const scan=prior.slice(0,r?.scan_depth>0?r.scan_depth:100)
+            const hits=[]
+            for(const k of keys){
+              if(!k)continue
+              const i=scan.findIndex(m=>typeof m.content==='string'&&!/wi[-_]exclude/i.test(m.content)&&fold(m.content).includes(fold(k)))
+              if(i>=0)hits.push(k+' · '+(scan[i].is_user||scan[i].role==='user'?'나':'AI')+ (i?' · '+(i+1)+'개 전':' · 직전 메시지'))
+            }
+            if(hits.length)for(const h of hits)card.append(text(h,'w99-hit'))
+            else card.append(text('직접 일치 미확인 · 유지 또는 연쇄 발동 가능','w-note'))
+          }else card.append(text('발동 조건 미확인'))
+          if(validId(e.bookId)&&validId(r?.id||e.id)){
+            const go=action('',()=>{
+              traceY=main.scrollTop
+              const id=r?.id||e.id
+              book={id:e.bookId,name:e.bookName||books.get(e.bookId)||'월드북'}
+              const enter=entry=>{fromTrace=true;edit(entry)}
+              if(r){enter(r);return}
+              write(async()=>{
+                const row=await api92(bookPath()+'/'+id)
+                if(!ok())return
+                if(row?.id!==id||row.world_book_id!==book.id)throw Error('원본 항목을 확인하지 못했어요.')
+                enter(row)
+              })
+            },'w100-edit')
+            go.setAttribute('aria-label',name+' 편집')
+            go.append(...Array.from(card.childNodes),icon('bj100edit'))
+            card.append(go)
+          }else card.append(text('원본 항목을 특정할 수 없어 편집할 수 없어요.','w-mini'))
+          if(keys.length||body){
+            const d=node('details');d.append(node('summary','','등록 키와 내용 보기'))
+            if(keys.length)d.append(text('기본키 · '+keys.join(', ')))
+            if(r?.selective&&r.keysecondary?.length)d.append(text('보조키 · '+r.keysecondary.join(', ')))
+            if(body)d.append(text((w?.content?'프롬프트 내역':'현재 저장 내용')+'\n'+body,'w99-body'))
+            card.append(d)
+          }
+          list.append(card)
+        }
+        main.scrollTop=scroll
+      }catch{if(ok())main.replaceChildren(empty('주입 내역을 불러오지 못했어요. 새로고침해 주세요.'))}
+    }
+    dlg.refresh99=()=>{if(here()&&view==='inspect')inspect()}
+    if(showLive==='marks')bookmarks();else if(showLive)inspect();else load()
   }
   function decorate98(){
+    paint99()
     if(wb98&&wb98.dataset.path!==location.pathname)wb98.close()
     if(!isOpen()&&!getButton('lorebook')?.matches('[class*=actionBtnActive]')&&!q('[data-world-book-identity-content]'))return
     for(const section of all('[class*=panelScroll] > [class*=wiSettingsSection]')){
