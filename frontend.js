@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.31.2. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.32.3. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -320,7 +320,8 @@ html[bj-reader] #bj52-rails,html[bj-reader] #bj52-slide,html[bj-reader] #bj52-no
 #bj52-slide .bj52-copy strong{font-size:16px;font-weight:650;line-height:1.5}
 #bj52-slide small{display:block;color:var(--r-muted);font-size:13px;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
 #bj52-slide .bj52-identity{display:flex;gap:13px;align-items:center;padding:14px 4px 21px;border-bottom:1px solid var(--r-line)}
-#bj52-slide .bj52-identity .bj52-avatar{width:48px;height:48px;font-size:20px}
+#bj52-slide .bj52-identity .bj52-avatar{width:48px;height:48px;font-size:20px;overflow:hidden;position:relative}
+#bj52-slide .bj52-identity .bj52-avatar>img{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none}
 #bj52-slide .bj52-identity strong{font-size:18px}
 #bj52-slide .bj52-label{display:block;margin:23px 0 9px;font-size:14px;font-weight:650;color:var(--r-fg)}
 #bj52-slide .bj52-line{display:flex;gap:8px;align-items:center;justify-content:space-between}
@@ -844,6 +845,10 @@ html[bj-active] body textarea[bj58-size]{
   box-sizing:border-box!important;display:block;resize:none!important;max-height:none!important;
   overflow-y:auto!important;flex:none!important;min-width:0;touch-action:auto
 }
+html[bj-active] body [data-content-flex-region]:has(textarea[bj58-custom]),
+html[bj-active] body [data-content-flex-region] [bj58-wrap]:has(textarea[bj58-custom]){
+  flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important
+}
 html[bj-active] body textarea[bj58-size][bj58-custom]{
   height:var(--bj58-height)!important;min-height:0!important;field-sizing:fixed
 }
@@ -869,17 +874,30 @@ html[bj-active] body [bj58-full] [class*=headerContent]{position:relative}
 html[bj-active] body [bj58-full] [class*=headerContent]>h3{min-height:26px;line-height:26px;padding-right:53px}
 html[bj-active] body [bj58-full] [class*=headerContent]>.bj58-tools{position:absolute;top:0;right:0}
 html[bj-active] body [bj58-full]:has([class*=highlightContainer][hidden]) .bj58-tools{display:none!important}
-html[bj-active] body [bj58-full] :is([class*=highlightPre],textarea[data-keyboard-caret-managed]){
+html[bj-active] body :is([bj58-full],[class*=inlineDialog]) [class*=highlightInner]>:is([class*=highlightPre],textarea){
   font-family:var(--by4-f,var(--lumiverse-font-family,system-ui))!important;letter-spacing:normal!important;
   font-size:max(16px,calc(16px * var(--lumiverse-font-scale,1)))!important;line-height:1.6!important
 }
 html[bj-active] body [bj58-full] [class*=highlightInner]>textarea{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important}
-/* In message edit mode keep glyphs, selection, IME underline and caret on
+/* In expanded edit mode keep glyphs, selection, IME underline and caret on
    the same native surface. Find and preview retain their native rendering. */
-html[bj-active] body [bj75-message]:not(:has([class*=findPanel])) [class*=highlightInner]>pre[class*=highlightPre]{visibility:hidden!important;pointer-events:none!important}
-html[bj-active] body [bj75-message]:not(:has([class*=findPanel])) [class*=highlightInner]>textarea{
+html[bj-active] body :is([bj58-full],[class*=inlineDialog],[class*=overlay]:has([class*=highlightInner]>textarea[data-keyboard-caret-managed])):not(:has([class*=findPanel])) [class*=highlightInner]>pre[class*=highlightPre]{visibility:hidden!important;pointer-events:none!important}
+html[bj-active] body :is([bj58-full],[class*=inlineDialog],[class*=overlay]:has([class*=highlightInner]>textarea[data-keyboard-caret-managed])):not(:has([class*=findPanel])) [class*=highlightInner]>textarea{
   color:var(--lumiverse-text,CanvasText)!important;-webkit-text-fill-color:currentColor!important;
   caret-color:var(--lumiverse-text,CanvasText)!important;opacity:1!important;touch-action:auto!important
+}
+#bj52-slide button.bj52-identity{width:100%;text-align:left;border-radius:0;gap:9px}
+#bj52-slide .bj93-settings,.bj93-open{flex:none;font-size:13px;font-weight:600;color:var(--r-act,var(--lumiverse-primary));padding:9px 10px;background:var(--r-soft,var(--bj-tint));border-radius:11px}
+.bj93-open{border:none;cursor:pointer;min-height:40px;align-self:center}
+html[bj-active] body [class*=highlightInner]:has(>textarea[data-keyboard-caret-managed])>pre[class*=highlightPre]{
+  pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important
+}
+html[bj-active] body [class*=highlightInner]>textarea[data-keyboard-caret-managed]{
+  pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;touch-action:auto!important;
+  overflow-y:auto!important;scroll-behavior:auto!important;overscroll-behavior:contain;resize:none!important
+}
+html[bj-active] body [class*=highlightInner]>textarea[data-keyboard-caret-managed]::selection{
+  background:color-mix(in srgb,var(--lumiverse-primary,#739cfb) 38%,transparent)
 }
 html[bj-active] body [bj75-message] .bj75-save{
   cursor:pointer;flex:none;align-self:flex-start;min-width:48px;min-height:36px;border-radius:10px;
@@ -2365,6 +2383,26 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     dialogNode.showModal()
     schedule()
   }
+  style.textContent+=`
+[bj5-float][bj92]>[class*=popoverSlotInner],[bj5-float][bj92]>.bj5-cap strong{display:none!important}
+[bj5-float][bj92]>.bj5-cap button.bj92-swap{flex:1!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.bj92-box{overflow:auto;overscroll-behavior:contain;padding:14px 16px 18px;min-height:0;overflow-wrap:anywhere;font:14px/1.45 var(--b5-font);color:var(--b5-ink)}
+.bj92-box small{display:block;opacity:.78;font-size:12px;margin:4px 0 10px}
+.bj92-box .bj92-group{margin:16px 0 3px;font-weight:600}
+.bj92-line{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.bj92-item{border-bottom:1px solid var(--b5-line);padding:3px 0}
+.bj92-box button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:0;border-radius:11px;background:var(--bj-tint);color:var(--bj-hot);font:600 14px var(--b5-font);padding:0 12px;min-height:40px}
+.bj92-item button{background:transparent;color:inherit;padding:0}
+.bj92-item .bj92-icon{width:40px;flex:none}
+.bj92-item .bj92-name{flex:1;min-width:0;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.bj92-item [aria-checked=false]{opacity:.5}
+.bj92-item [aria-checked=true]{color:var(--bj-hot);background:var(--bj-tint)}
+.bj92-item button:hover{background:var(--bj-tint)}
+.bj92-box .bj92-danger,.bj92-item button:last-child:hover{color:#de535e}
+.bj92-box :is(input,textarea){display:block;width:100%;box-sizing:border-box;font:16px/1.5 var(--b5-font);color:inherit;background:var(--bj-tint);border:1px solid var(--b5-line);border-radius:12px;padding:10px;margin:10px 0}
+.bj92-box textarea{height:clamp(100px,25dvh,230px);resize:vertical}
+.bj92-note{color:var(--bj-hot);padding:5px 0 10px}
+`
   const added=new Set()
   function mount(parent,cls,name,fn,first=false){
     let el=q(':scope > .'+cls,parent)
@@ -2424,6 +2462,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     !!q('[data-component=ChatView] [class*=panelOuterMobileOpen]'))
   function clearPortrait57(){
     requested57=null
+    for(const b of all('.bj93-open'))b.remove()
     attr('bj57-portrait',false);attr('bj57-dock',false)
   }
   function closePortrait57(){
@@ -2453,6 +2492,15 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       tab.click()
     }
     attr('bj57-portrait',!!opened&&requested57===tab)
+    if(opened&&requested57===tab){
+      const name=q('[data-component=ChatView] [class*=panelOuter] > [class*=panel] > span[class*=name]')
+      if(name&&!q('.bj93-open',name.parentElement)){
+        const id=currentId()
+        const edit=button('캐릭터 설정 ›',()=>character93(id,null,()=>requested57===tab&&name.isConnected),'bj93-open')
+        name.after(edit)
+      }
+    }
+    for(const b of all('.bj93-open'))if(!opened||requested57!==tab)b.remove()
   }
   const peekOff=()=>{clearTimeout(peekTimer);attr('bj-peek',false)}
   const canRead=()=>alive&&!sideKey&&!!roomKey&&location.pathname===roomKey&&!hash()&&!isOpen()&&!dialogNode.open&&!popup&&!q(dlgSel)&&!requested57&&!editorModal57()
@@ -4813,7 +4861,9 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
 
   // Only the active side can render async results. Never keep drafts or chats in storage.
+  let clearPhoto95=null
   function closeSide(restore=true){
+    clearPhoto95?.();clearPhoto95=null
     if(!sideKey)return
     updatePanel60=null
     const key=sideKey==='left'?leftKey:rightKey
@@ -4850,7 +4900,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.31.2'))
+    if(side==='right')heading.append(node('span','bj61-version','5.32.3'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -4922,7 +4972,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(!cid)return null
       const [summaries,character]=await Promise.allSettled([ctx.chats.listForCharacter(cid),ctx.characters?.get?.(cid)])
       const meta=Array.isArray(summaries.value)&&summaries.value.find(x=>x.id===id)
-      return meta?{...meta,character_name:character.value?.name||''}:null
+      return meta?{...meta,character_id:cid,character_name:character.value?.name||meta.character_name||'',
+        character_image_id:character.value?.image_id||meta.character_image_id,avatar_version95:character.value?.updated_at}:null
     }
     if(cid){
       try{const match=await findByCharacter();if(match?.character_name)return match
@@ -4934,11 +4985,74 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     if(row)return row
     throw Error('Chat not found')
   }
+  let opening93=false
+  async function character93(id,known,here){
+    if(opening93||!here()||!validId(id)||currentId()!==id)return
+    opening93=true
+    try{
+      const active=originChat()
+      if(active.chatId&&active.chatId!==id)return
+      let cid=active.chatId===id?active.characterId:null
+      if(!validId(cid))cid=known
+      if(!validId(cid)){
+        const chat=await api92('chats/'+id+'?messages=false')
+        if(chat?.id===id&&!chat.is_group)cid=chat.character_id
+      }
+      if(!here()||currentId()!==id)return
+      const now=originChat()
+      if(!validId(cid)||(now.chatId&&now.chatId!==id)||(now.chatId===id&&now.characterId&&now.characterId!==cid)){
+        notifyRoom('현재 캐릭터를 확인할 수 없어요.');return
+      }
+      if(sideKey==='right')closeSide(false)
+      if(requested57)closePortrait57()
+      await host.invoke({kind:'modal',id:'character_editor'},{id:cid})
+    }catch{
+      if(alive&&currentId()===id)notifyRoom('캐릭터 설정을 열지 못했어요. 별지의 캐릭터 권한을 확인해 주세요.')
+    }finally{opening93=false;schedule()}
+  }
   function fillInfo(panel,id,turn){
     const here=()=>stillHere(id,turn)
     const scroller=node('div','bj52-scroll')
-    const identity=node('div','bj52-identity')
+    let known93=null
+    const identity=button('',()=>character93(id,known93,here),'bj52-identity')
+    const settings=node('span','bj93-settings','캐릭터 설정 ›')
+    identity.setAttribute('aria-label','현재 캐릭터 설정 열기')
     identity.append(...itemLabel('불러오는 중…','캐릭터','·'))
+    identity.append(settings)
+    let info95=null,revision95=0,last95=''
+    function photo95(){
+      if(!here())return
+      const mark=q('.bj52-avatar',identity)
+      if(!mark)return
+      const state=originChat(),active=state.chatId===id?state:null
+      const cid=active?.characterId||known93
+      const row=info95&&(!info95.character_id||cid===info95.character_id)?info95:null
+      const urls=[]
+      for(const key of [active?.avatarImageId,row?.character_image_id]){
+        if(validId(key))urls.push('/api/v1/images/'+key+'?size=sm')
+      }
+      if(validId(cid))urls.push('/api/v1/characters/'+cid+'/avatar?size=sm'+
+        (row?.avatar_version95?'&v='+encodeURIComponent(row.avatar_version95):''))
+      const signature=urls.join('|')
+      if(signature===last95)return
+      last95=signature
+      const rev=++revision95,initial=Array.from(row?.character_name||'·')[0]
+      mark.textContent=initial
+      const options=[...new Set(urls)]
+      const live=()=>here()&&rev===revision95&&identity.contains(mark)
+      function next(){
+        if(!live()||!options.length)return
+        const image=node('img')
+        image.alt='';image.decoding='async'
+        image.onload=()=>{if(live())mark.replaceChildren(image)}
+        image.onerror=next
+        image.src=options.shift()
+      }
+      next()
+    }
+    let off95
+    try{off95=ctx.state?.subscribe?.('chat.active',photo95)}catch{}
+    clearPhoto95=()=>{revision95++;if(typeof off95==='function')off95()}
     const label=node('label','bj52-label','방 이름')
     const line=node('div','bj52-line'),input=node('input'),save=button('저장',rename,'bj52-primary')
     input.id='bj52-room-name';label.htmlFor=input.id
@@ -4960,10 +5074,14 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         if(!here())return
         const character=row.character_name||'이름 미확인'
         identity.replaceChildren(...itemLabel(character,['캐릭터',formatCount(row.message_count)].filter(Boolean).join(' · '),character))
+        known93=row.is_group?null:row.character_id
+        info95=row;last95='';photo95()
+        identity.append(settings)
+        identity.setAttribute('aria-label',character+' 캐릭터 설정 열기')
         input.value=initial=roomTitle56(row)
         input.disabled=false;validate()
       }catch{
-        if(here()){identity.replaceChildren(...itemLabel('대화방 정보','정보를 확인할 수 없어요.','·'));retry.hidden=false;status('이 방을 불러오지 못했어요. 잠시 후 다시 시도하세요.',true)}
+        if(here()){identity.replaceChildren(...itemLabel('대화방 정보','정보를 확인할 수 없어요.','·'),settings);last95='';photo95();retry.hidden=false;status('이 방을 불러오지 못했어요. 잠시 후 다시 시도하세요.',true)}
       }
     }
     async function rename(){
@@ -4995,8 +5113,188 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     read()
   }
 
+  let panel92=null,pickOnly92=false
+  const recent92=new Map(), previous92=window.fetch
+  // The composer may retain the old persona bindings until the next chat load.
+  // Merge only confirmed overrides for this room/persona into generation requests.
+  function sync92(input,init){
+    if(alive&&recent92.size&&init?.method==='POST'&&typeof init.body==='string'){
+      try{
+        const url=new URL(input?.url||input,location.href)
+        if(url.origin===location.origin&&/^\/api\/v1\/generate(?:\/(?:regenerate|continue|dry-run))?\/?$/.test(url.pathname)){
+          const body=JSON.parse(init.body),pid=body.persona_id||stateId()
+          const changes=recent92.get(pid)
+          if(changes&&pid===stateId()&&body.chat_id===currentId()&&roomKey===location.pathname&&body.persona_addon_states){
+            body.persona_addon_states={...body.persona_addon_states,...changes}
+            init={...init,body:JSON.stringify(body)}
+          }
+        }
+      }catch{}
+    }
+    return previous92.call(this,input,init)
+  }
+  window.fetch=sync92
+  async function api92(path,method='GET',payload){
+    const res=await window.fetch('/api/v1/'+path,{method,mode:'same-origin',credentials:'same-origin',cache:'no-store',
+      headers:{Accept:'application/json',...(payload?{'Content-Type':'application/json'}:{})},
+      body:payload?JSON.stringify(payload):undefined,signal:AbortSignal.timeout(16000)})
+    if(!res.ok)throw Error('요청 실패 ('+res.status+'). 목록을 다시 확인해 주세요.')
+    return res.status===204?null:res.json()
+  }
+  function stop92(){
+    if(!panel92)return
+    panel92.slot.removeAttribute('bj92')
+    panel92.box.remove();panel92=null
+  }
+  function start92(slot){
+    const pid=stateId(),cid=currentId()
+    if(panel92&&panel92.pid===pid&&panel92.cid===cid&&slot===panel92.slot)return
+    stop92()
+    if(!validId(pid)||!validId(cid))return
+    const box=node('section','bj92-box'),self=panel92={pid,cid,slot,box}
+    const here=()=>alive&&panel92===self&&pid===stateId()&&cid===currentId()&&slot.isConnected
+    const pp='personas/'+pid,gg='global-addons',cc='chats/'+cid
+    let persona,globals,states,busy=false,scroll=0
+    const label=a=>a.label||'이름 없는 애드온'
+    const local=p=>p.metadata?.addons||[],refs=p=>p.metadata?.attached_global_addons||[]
+    const note=node('div','bj92-note'),body=node('div','bj92-body')
+    note.setAttribute('role','status')
+    box.append(note,body);slot.setAttribute('bj92','');slot.append(box)
+    const say=t=>{note.textContent=t;note.hidden=!t}
+    function control(title,path,fn){
+      const b=button('',fn,'bj92-icon'),svg=icon('other')
+      svg.firstChild.setAttribute('d',path);b.append(svg);b.title=title;b.setAttribute('aria-label',title);return b
+    }
+    async function run(fn){
+      if(busy||!here())return
+      busy=true;body.inert=true;say('저장 중…')
+      try{await fn()}catch(e){if(here())say(e.message||'저장하지 못했어요.')}
+      finally{busy=false;body.inert=false}
+    }
+    async function library(){
+      const list=[]
+      while(here()){
+        const page=await api92(gg+'?limit=100&offset='+list.length)
+        if(!Array.isArray(page.data))throw Error('공용 목록을 읽지 못했어요.')
+        list.push(...page.data)
+        if(!page.data.length||list.length>=page.total||page.total==null)break
+      }
+      return list
+    }
+    async function load(){
+      say('애드온을 불러오는 중…');body.replaceChildren()
+      try{
+        const [p,g,c]=await Promise.all([api92(pp),library(),api92(cc+'?messages=false')])
+        if(!here())return
+        if(p.id!==pid||c.id!==cid||!Array.isArray(local(p))||!Array.isArray(refs(p)))throw Error('페르소나를 다시 선택해 주세요.')
+        persona=p;globals=g;states={...c.metadata?.persona_addon_states?.[pid]}
+        const previous=recent92.get(pid)
+        if(previous)recent92.set(pid,Object.fromEntries(Object.keys(previous).filter(k=>typeof states[k]==='boolean').map(k=>[k,states[k]])))
+        selectedId=pid;selectedName=p.name||selectedName
+        setText(swap,(selectedName||'현재 페르소나')+'  ›')
+        list()
+      }catch(e){
+        if(!here())return
+        say(e.message);body.append(button('다시 시도',load),button('기본 목록',()=>{self.box.hidden=true;slot.removeAttribute('bj92')}))
+      }
+    }
+    async function changePersona(transform){
+      const p=await api92(pp)
+      if(!here()||p.id!==pid)throw Error('페르소나가 바뀌었어요.')
+      const delta=transform(p)
+      if(!delta){persona=p;return}
+      const next=await api92(pp,'PUT',{metadata:{...p.metadata,...delta}})
+      if(next?.id!==pid)throw Error('저장을 확인하지 못했어요.')
+      persona=next
+    }
+    async function toggle(a,global,on){
+      if(global&&!refs(persona).some(r=>r.id===a.id)){
+        await changePersona(p=>refs(p).some(r=>r.id===a.id)?null:{attached_global_addons:[...refs(p),{id:a.id,enabled:false}]})
+      }
+      if(!alive||cid!==currentId()||pid!==stateId())return
+      const c=await api92(cc+'/persona-addons/'+pid+'/'+a.id,'PUT',{enabled:on})
+      if(!alive||cid!==currentId()||roomKey!==location.pathname)return
+      const saved=c?.metadata?.persona_addon_states?.[pid]
+      if(saved?.[a.id]!==on)throw Error('변경 결과를 확인하지 못했어요.')
+      states={...saved}
+      recent92.set(pid,{...recent92.get(pid),[a.id]:on})
+    }
+    function list(msg=''){
+      if(!here())return
+      say(msg)
+      const head=node('div','bj92-line')
+      head.append(node('strong','','애드온'),button('＋ 추가',()=>form(null,true,false)))
+      body.replaceChildren(head,node('small','','켜짐은 이 방의 현재 페르소나에만 적용돼요.'))
+      for(const [items,global] of [[globals,true],[local(persona),false]]){
+        if(!items.length)continue
+        body.append(node('small','bj92-group',global?'공용 · 모든 페르소나':'기존 · 현재 페르소나 전용'))
+        for(const a of items){
+          if(!validId(a.id))continue
+          const ref=global?refs(persona).find(r=>r.id===a.id):a
+          const native=all('button[class*=popRowBtn]',slot).find(b=>b[Object.keys(b).find(k=>k.startsWith('__reactFiber$'))]?.key===a.id)
+          const on=!!ref&&(states[a.id]??(native?native.matches('[class*=popRowBtnActive]'):!!ref.enabled))
+          const row=node('div','bj92-line bj92-item')
+          const sw=control(label(a)+(on?' 끄기':' 켜기'),on?'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M7 12l3 3 7-7':'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0',()=>run(async()=>{
+            scroll=box.scrollTop;await toggle(a,global,!on);list()
+          }))
+          sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on))
+          const name=button(label(a),()=>sw.click(),'bj92-name')
+          row.append(sw,name,control(label(a)+' 편집','M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',()=>form(a,global,false)),
+            control(label(a)+' 삭제','M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',()=>form(a,global,true)))
+          body.append(row)
+        }
+      }
+      if(!globals.length&&!local(persona).length)body.append(node('p','','아직 애드온이 없어요. ＋ 추가로 만들어 보세요.'))
+      box.scrollTop=scroll
+    }
+    function form(a,global,remove){
+      scroll=box.scrollTop;say('')
+      const name=node('input'),text=node('textarea'),bar=node('div','bj92-line')
+      name.value=a?.label||'';text.value=a?.content||''
+      name.placeholder='애드온 이름';text.placeholder='페르소나에 추가할 내용'
+      for(const el of [name,text])el.setAttribute('aria-label',el.placeholder)
+      const scope=global?'모든 페르소나':'이 페르소나를 쓰는 모든 방'
+      const title=remove?'‘'+label(a)+'’ 삭제':a?'애드온 편집':'공용 애드온 추가'
+      body.replaceChildren(node('strong','',title),node('small','',remove?scope+'에서 원본이 삭제돼요. 되돌릴 수 없어요.':a?scope+'에 수정 내용이 반영돼요.':'모든 페르소나에 표시되고 여기서만 켜져요.'))
+      if(!remove)body.append(name,text)
+      bar.append(button('취소',()=>list()),button(remove?'원본 삭제':'저장',()=>run(save),remove?'bj92-danger':''))
+      body.append(bar);box.scrollTop=0
+      if(!remove)name.focus()
+      function verify(x){
+        if(!x||x.id!==a.id||x.label!==a.label||x.content!==a.content||x.updated_at!==a.updated_at)throw Error('원본이 변경됐어요. 창을 다시 열어 주세요.')
+      }
+      async function save(){
+        const data={label:name.value.trim()||'이름 없는 애드온',content:text.value}
+        if(!remove&&!name.value.trim()&&!text.value.trim())throw Error('이름이나 내용을 입력해 주세요.')
+        if(!a){
+          const created=await api92(gg,'POST',data)
+          if(!alive||cid!==currentId()||pid!==stateId())return
+          if(!validId(created?.id))return load()
+          globals.unshift(created);scroll=0
+          try{await toggle(created,true,true)}catch{list('공용 목록에 저장했지만 켜짐을 확인하지 못했어요. 다시 확인해 주세요.');return}
+        }else if(global){
+          const path=gg+'/'+a.id
+          verify(await api92(path))
+          if(!here())return
+          const result=await api92(path,remove?'DELETE':'PUT',remove?undefined:data)
+          globals=remove?globals.filter(x=>x.id!==a.id):globals.map(x=>x.id===a.id?result:x)
+        }else{
+          await changePersona(p=>{
+            const rows=local(p);verify(rows.find(x=>x.id===a.id))
+            return {addons:remove?rows.filter(x=>x.id!==a.id):rows.map(x=>x.id===a.id?{...x,...data}:x)}
+          })
+        }
+        list(remove?'삭제했어요.':'저장했어요.')
+      }
+    }
+    load()
+  }
   const cap=node('div','bj5-cap'),caption=node('strong')
-  const swap=button('전환',()=>{getButton('persona')?.click();schedule()})
+  const swap=button('전환',()=>{
+    if(popupId==='persona'){pickOnly92=true;stop92()}
+    else getButton('persona')?.click()
+    schedule()
+  })
   const manage=button('편집',openPersonas)
   const dismiss=button('닫기',closePopup)
   cap.append(caption,swap,manage,dismiss)
@@ -5025,6 +5323,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     editorTimer=window.setTimeout(findActive,60)
   }
   function endFloat(){
+    stop92()
+    pickOnly92=false
     const el=popup
     if(!el)return
     popup=null;popupId=''
@@ -5066,15 +5366,20 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         catch{slot.removeAttribute('popover')}
       }
     }
-    slot.toggleAttribute('bj77-picker',id==='persona')
+    const show92=id==='addons'||(id==='persona'&&!pickOnly92&&!liveBtn(getButton('addons'))&&!!stateId())
+    slot.toggleAttribute('bj77-picker',id==='persona'&&!show92)
     if(id==='persona'){
       const activeName=q('button[class*=popRowBtnActive] [class*=personaNameGroup] > span:first-child',slot)?.textContent.trim()
       if(activeName){selectedName=activeName;selectedId=stateId()}
     }
     setText(caption,id==='addons'?(selectedName||'현재 페르소나'):id==='persona'?'페르소나 선택':'모델 전환')
-    swap.hidden=id!=='addons'||!getButton('persona')
+    if(!show92)stop92()
+    if(show92&&(!panel92||panel92.pid!==stateId()))setText(swap,(selectedName||'현재 페르소나')+'  ›')
+    if(!swap.className)swap.className='bj92-swap'
+    if(show92)start92(slot)
+    swap.hidden=!show92||!getButton('persona')
     manage.hidden=id==='connections'||!personaEntry()
-    setText(manage,id==='addons'?'편집':'관리')
+    setText(manage,'관리')
     if(change){
       dismiss.setAttribute('aria-label','닫기')
       if(id==='persona')dismiss.replaceChildren(icon('bj52Close'))
@@ -8748,6 +9053,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       peekOff();endFloat();unmountChips()
       gesture=null;pendingName=null;selectedName=selectedId=''
       finish78()
+      recent92.clear()
       roomKey=room
       if(linked88)sync88(linked88)
       reconcileRoom68()
@@ -8924,7 +9230,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   function rearm55(e){
     // The Android exit marker belongs to Home. Editing the chat draft cannot
     // change it. Keep clicks, navigation keys and actual overlay changes.
-    if(((field63&&e.target===field63&&roomKey)||(expanded58?.item.message75&&e.target===expanded58.large))&&(
+    if(((field63&&e.target===field63&&roomKey)||(expanded58&&e.target===expanded58.large))&&(
       e.type==='input'||(e.type==='keydown'&&e.key!=='Escape'&&e.key!=='Tab'&&!e.ctrlKey&&!e.metaKey)
     ))return
     clearExit55();schedule()
@@ -9494,7 +9800,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.31.2'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.32.3'))
     }
     function observeHidden(){
       let rounds=0
@@ -10000,14 +10306,14 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(e.button!==0||pan)return
       e.preventDefault();e.stopPropagation()
       const h=actual(),ratio=el.getBoundingClientRect().height/h
-      pan={id:e.pointerId,start:e.clientY,h,ratio:ratio||1,moved:false}
+      pan={id:e.pointerId,start:e.clientY,h,top:el.getBoundingClientRect().top,ratio:ratio||1,moved:false}
       try{bar.setPointerCapture(e.pointerId)}catch{}
       bar.setAttribute('data-drag','')
     })
     bar.addEventListener('pointermove',e=>{
       if(pan?.id!==e.pointerId)return
       e.preventDefault();e.stopPropagation()
-      const dy=(e.clientY-pan.start)/pan.ratio
+      const dy=(e.clientY-pan.start+pan.top-el.getBoundingClientRect().top)/pan.ratio
       if(!pan.moved&&Math.abs(dy)<3)return
       pan.moved=true;set(pan.h+dy)
     })
@@ -10069,6 +10375,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     }})
   }
   function aliveField58(item){
+    if(item?.generic93)return item.path===location.pathname&&item.owner.isConnected&&
+      item.el.parentElement===item.owner&&!item.el.disabled&&!item.el.readOnly&&item.owner.contains(item.launch)
     if(item?.message75){
       const {owner,el,id,path,name}=item
       return owner.isConnected&&owner.dataset.messageId===id&&location.pathname===path&&
@@ -10125,6 +10433,11 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
         place58(el,el.parentElement,el.matches('[class*=outletInput]')?'아웃렛 이름':'추가 설정 이름',card,true)
       }else place58(el,el.closest(box58)||q('[class*=addonTopRow]',card),'추가 설정 내용',card)
     }
+    for(const el of all('textarea[class*=entryTextarea]')){
+      const wrap=el.parentElement,area=wrap?.closest('[data-content-flex-region]')
+      if(!area||!wrap.matches(box58)||!q(':scope>button[class*=expandBtn]',wrap))continue
+      place58(el,q('[class*=fieldLabelRow]',area),'월드북 내용',area)
+    }
     syncExpanded58()
   }
 
@@ -10176,7 +10489,145 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     },'bj75-save')
     s.close.before(s.save)
   }
+  // Extend an actual selection while the pointer stays inside the edge band.
+  // No wheel, touch, focus or input events are cancelled.
+  function selectionScroll94(){
+    const selector='[class*=highlightInner]>textarea,textarea[data-keyboard-caret-managed=true]'
+    let drag=null,frame=0,probe=null,prior=null,own=null
+    function stop(){
+      cancelAnimationFrame(frame);frame=0;drag=null
+      probe?.remove();probe=null
+    }
+    function bounds(t){
+      const r=t.getBoundingClientRect(),v=window.visualViewport
+      const sy=r.height/(t.offsetHeight||1),sx=r.width/(t.offsetWidth||1)
+      let top=Math.max(r.top,v?.offsetTop||0),bottom=Math.min(r.bottom,(v?.offsetTop||0)+(v?.height||innerHeight))
+      const keyboard=navigator.virtualKeyboard?.boundingRect
+      if(keyboard?.height)bottom=Math.min(bottom,keyboard.top)
+      const pad=parseFloat(getComputedStyle(t).getPropertyValue('--expanded-editor-keyboard-space'))||0
+      if(pad>0)bottom=Math.min(bottom,r.bottom-pad*sy)
+      return {r,sy,sx,top,bottom,band:Math.min(46,(bottom-top)*.21)}
+    }
+    function amount(b,y){
+      if(b.band<5||!b.sy||!b.sx)return 0
+      return Math.max(-1,Math.min(1,y<b.top+b.band?(y-b.top-b.band)/b.band:
+        y>b.bottom-b.band?(y-b.bottom+b.band)/b.band:0))
+    }
+    // A textarea has no addressable text nodes. Measure a temporary plain
+    // copy at its exact wrapping width, with no markup or focus changes.
+    function measure(t,b){
+      if(!probe){
+        const css=getComputedStyle(t)
+        probe=node('div')
+        probe.setAttribute('aria-hidden','true')
+        probe.style.cssText='all:initial;position:fixed;z-index:2147483647;opacity:0;pointer-events:none;overflow:hidden;box-sizing:border-box;transform-origin:0 0;user-select:text;display:block'
+        for(const k of ['font','fontFamily','fontWeight','fontSize','fontStyle','fontKerning','fontFeatureSettings','fontVariantLigatures','lineHeight','letterSpacing','wordSpacing','textIndent','textAlign','direction','tabSize','whiteSpace','overflowWrap','wordBreak','padding','textTransform','textRendering'])probe.style[k]=css[k]
+        probe.textContent=t.value+'\u200b'
+        doc.body.append(probe)
+      }
+      Object.assign(probe.style,{left:b.r.left+t.clientLeft*b.sx+'px',top:b.r.top+t.clientTop*b.sy+'px',width:t.clientWidth+'px',height:t.clientHeight+'px',transform:'scale('+b.sx+','+b.sy+')'})
+      probe.scrollTop=t.scrollTop;probe.scrollLeft=t.scrollLeft
+      return probe.firstChild
+    }
+    function extend(d,b){
+      const t=d.t,n=measure(t,b),r=probe.getBoundingClientRect()
+      const x=Math.max(r.left+2,Math.min(r.right-2,d.x))
+      const y=Math.max(b.top+3,Math.min(b.bottom-3,d.y))
+      let index
+      probe.style.pointerEvents='auto'
+      try{
+        const hit=doc.caretPositionFromPoint?.(x,y)
+        if(hit?.offsetNode===n)index=hit.offset
+        else{
+          const pos=doc.caretRangeFromPoint?.(x,y)
+          if(pos?.startContainer===n)index=pos.startOffset
+        }
+      }finally{probe.style.pointerEvents='none'}
+      if(index==null)return
+      index=Math.min(index,t.value.length)
+      const a=Math.min(d.anchor,index),z=Math.max(d.anchor,index)
+      if(a===t.selectionStart&&z===t.selectionEnd)return
+      const scroll=t.scrollTop
+      own={t,a,z}
+      t.setSelectionRange(a,z,index<d.anchor?'backward':'forward')
+      if(t.scrollTop!==scroll)t.scrollTop=scroll
+    }
+    function tick(now){
+      frame=0
+      const d=drag
+      if(!d)return
+      const t=d.t
+      if(!t.isConnected||doc.activeElement!==t||doc.hidden||!t.clientHeight||now>d.until){stop();return}
+      const b=bounds(t),v=amount(b,d.y)
+      if(!v||!d.moved){if(d.native)stop();return}
+      if(d.anchor==null){
+        if(t.selectionStart===t.selectionEnd)return
+        d.anchor=t.selectionDirection==='backward'?t.selectionEnd:t.selectionStart
+      }
+      const dt=Math.min(40,Math.max(1,now-d.last))
+      d.last=now
+      const before=t.scrollTop
+      t.scrollTop+=Math.sign(v)*Math.max(1,dt*(.08+.65*v*v)/b.sy)
+      if(t.scrollTop!==before){
+        if(!d.native)extend(d,b)
+        frame=requestAnimationFrame(tick)
+      }else if(d.native)stop()
+    }
+    function wake(){
+      if(drag&&!frame){drag.last=performance.now();frame=requestAnimationFrame(tick)}
+    }
+    function down(e){
+      stop();prior=null;own=null
+      const t=e.target
+      if(!t?.matches?.(selector)||e.button!==0||!e.isPrimary)return
+      prior={t,a:t.selectionStart,z:t.selectionEnd}
+      drag={t,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,until:Infinity,touch:e.pointerType==='touch'}
+    }
+    function move(e){
+      const d=drag
+      if(!d||d.id!==e.pointerId)return
+      if(!d.touch&&!(e.buttons&1)){stop();return}
+      d.x=e.clientX;d.y=e.clientY
+      if(Math.hypot(d.x-d.x0,d.y-d.y0)<4&&!d.moved)return
+      d.moved=true
+      if(d.t.selectionStart!==d.t.selectionEnd)wake()
+    }
+    function changed(){
+      const t=doc.activeElement
+      if(!t?.matches?.(selector))return
+      const a=t.selectionStart,z=t.selectionEnd,p=prior
+      prior={t,a,z}
+      if(own?.t===t&&own.a===a&&own.z===z)return
+      own=null
+      if(a===z){if(drag?.native)stop();return}
+      if(drag?.t===t&&!drag.native){
+        if(!drag.moved)return
+        if(drag.anchor==null)drag.anchor=p?.t===t&&p.a===a? a:p?.t===t&&p.z===z?z:t.selectionDirection==='backward'?z:a
+        wake();return
+      }
+      // Mobile selection handles can be owned by the OS. It may send only
+      // selectionchange, with no pointerup. Bound every scroll burst.
+      if(!navigator.maxTouchPoints||p?.t!==t||p.a===p.z||(a===0&&z===t.value.length))return
+      const up=z===p.z&&a<p.a,down=a===p.a&&z>p.z
+      if(!up&&!down){if(drag?.native&&(a!==p.a||z!==p.z))stop();return}
+      const b=bounds(t),n=measure(t,b),range=doc.createRange()
+      range.setStart(n,up?a:z);range.collapse(true)
+      const rect=range.getBoundingClientRect(),y=up?rect.top:rect.bottom
+      if(!rect.height||amount(b,y)*(up?-1:1)<=0){stop();return}
+      drag={t,y,native:true,moved:true,anchor:up?z:a,until:performance.now()+130}
+      wake()
+    }
+    function end(e){if(drag?.native||drag?.id===e.pointerId)stop()}
+    function reset(){stop();prior=null;own=null}
+    const listen=[[doc,'pointerdown',down],[doc,'pointermove',move],[doc,'pointerup',end],[doc,'pointercancel',end],
+      [doc,'selectionchange',changed],[doc,'touchend',stop],[doc,'touchcancel',stop],[doc,'visibilitychange',reset],
+      [doc,'keydown',reset],[doc,'beforeinput',reset],[doc,'focusout',reset],[window,'blur',reset]]
+    for(const [target,key,fn] of listen)target.addEventListener(key,fn,{capture:true,passive:true})
+    return {reset,dispose(){reset();for(const [target,key,fn] of listen)target.removeEventListener(key,fn,true)}}
+  }
+  const scroll94=selectionScroll94()
   function releaseExpanded58(){
+    scroll94.reset()
     if(!expanded58)return
     const s=expanded58
     clearTimeout(s.commit);s.save?.remove();s.layer.removeAttribute('bj75-message')
@@ -10190,15 +10641,21 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const source=s.item.el
     const incoming=s.pending??s.large.value
     const fresh=s.pending!=null
-    s.pending=null
     if(source.disabled||source.readOnly)return false
+    // A newer native edit (undo/find/replace) can supersede a queued input.
+    if(fresh&&source.value===s.large.value&&source.value!==s.last&&source.value!==incoming){
+      s.pending=null;s.last=source.value
+      if(editor54?.modal.contains(source))editor54.track(source)
+      return true
+    }
+    s.pending=null
     if(incoming===s.last&&!fresh&&source.value!==s.last)return true
     if(source.value!==incoming){
       // A delayed controlled-input render may have reset the expanded field.
       // Send its captured value through the compact field's native React path.
       // The normal shared-state case does not send duplicate input events.
       if(!fresh&&source.value!==s.last)return false
-      if(s.item.message75&&source.value!==s.last&&s.large.value!==incoming)return false
+      if(source.value!==s.last&&s.large.value!==incoming){s.pending=incoming;return false}
       const setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set
       setter.call(source,incoming)
       source.dispatchEvent(new Event('input',{bubbles:true,composed:true}))
@@ -10222,8 +10679,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     },0)
   }
   function beforeClose58(s){
-    if(s.composing&&doc.activeElement===s.large)s.large.blur()
-    if(s.composing&&s.item.message75)s.pending=s.large.value
+    if(s.composing){
+      s.pending=s.large.value
+      if(doc.activeElement===s.large)s.large.blur()
+    }
     if(bridge58(s,true))return true
     notifyRoom('원래 항목이 바뀌었어요. 내용을 복사한 뒤 다시 닫아 주세요.')
     if(s.warned)return true
@@ -10234,7 +10693,9 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const btn=e.target?.closest?.('button')
     if(btn?.matches('[class*=expandBtn]')){
       const el=q(':scope>textarea',btn.parentElement)
-      const item=fieldMap58.get(el)||messageItem75(el)
+      const item=fieldMap58.get(el)||messageItem75(el)||(el&&{
+        generic93:true,owner:btn.parentElement,el,launch:btn,path:location.pathname
+      })
       if(item&&aliveField58(item)){
         launching58={item,key:fingerprint58(item),until:Date.now()+1800}
         schedule()
@@ -10263,6 +10724,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const large=q(fullInput58,layer),close=q('button[class*=closeBtn]',layer)
     const head=q('[class*=headerContent]',layer)
     const masked=[...fieldMap58.values()].filter(i=>i.wrap&&masked75(i.el))
+    const launched=launching58?.item
+    if(launched?.generic93&&masked75(launched.el))masked.push(launched)
     for(const el of all(msgField75)){
       if(!masked75(el))continue
       const match=launching58?.item.el===el?launching58.item:messageItem75(el)
@@ -10271,7 +10734,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const item=launching58?.item||(masked.length===1?masked[0]:null)
     if(!item||!large||!close||!head||!aliveField58(item))return
     if(masked.length&&!masked.includes(item))return
-    if(item.message75&&!masked75(item.el)&&large.value!==item.el.value)return
+    if(!masked75(item.el)&&large.value!==item.el.value)return
     const tools=fieldTools58(large,'전체보기',true)
     head.append(tools);layer.setAttribute('bj58-full','')
     expanded58={layer,large,close,item,tools,key:launching58?.key??fingerprint58(item),last:item.el.value,
@@ -10304,6 +10767,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     releaseExpanded58();launching58=null
   }
   function unmountFields58(){
+    scroll94.dispose()
     disposeFields58()
     for(const type of fieldEvents58)doc.removeEventListener(type,expandedInput58,true)
     doc.removeEventListener('click',fieldClick58,true)
@@ -10621,7 +11085,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
   }
   const observer=new MutationObserver(records=>{
     const s=expanded58
-    if(s?.item.message75&&s.large.isConnected&&s.item.el.isConnected){
+    if(s&&s.large.isConnected&&s.item.el.isConnected){
       const mirror=s.large.previousElementSibling
       if(records.every(r=>r.type==='childList'&&(r.target===s.item.el||r.target===s.large||
         (mirror?.matches('pre[class*=highlightPre]')&&mirror.contains(r.target)))))return
@@ -10679,6 +11143,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     alive=false
     unbind85()
     finish85?.()
+    if(window.fetch===sync92)window.fetch=previous92
+    recent92.clear();stop92()
     window.removeEventListener('click',askStop63,true)
     dialogNode.removeEventListener('close',checkStop63)
     checkStop63()
