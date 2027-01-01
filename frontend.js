@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.35.2. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.35.3. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -2489,7 +2489,8 @@ html[bj-active] [data-world-book-identity-content] input[class*=entryInput]{min-
 .bj98 textarea.w-keys{height:76px}
 .bj98 .w-test{padding:10px 12px;background:var(--wash);border-radius:12px}
 .bj98 .w-test button{margin-top:8px;width:100%}
-.bj98 .w-test .w-warning{white-space:pre-line;line-height:1.65}
+.bj98 .w-test .w-warning{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere;margin-top:7px}
+.bj98 .w-test .w-warning:empty{display:none}
 dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-width:100vw;height:var(--editor-height,100dvh);max-height:none;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
 .bj98.w-big .w-main{overflow:hidden;padding:6px 12px 10px}
 .bj98.w-big .w-content{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:6px}
@@ -5043,7 +5044,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.35.2'))
+    if(side==='right')heading.append(node('span','bj61-version','5.35.3'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -10183,7 +10184,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.35.2'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.35.3'))
     }
     function observeHidden(){
       let rounds=0
@@ -11515,6 +11516,73 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       return new Map(data.map(r=>[r.id,r.sources]))
     }
     const literal=arr=>arr.every(k=>!/[.*+?^${}()|[\]\\]/.test(k))
+    // The chat endpoint returns a page, not its data array. Some older
+    // frontends pass through a plain list. Keep both views on the same tail.
+    async function tail98(roomId,n){
+      if(!validId(roomId))throw Error('ROOM')
+      const response=await api92('chats/'+roomId+'/messages?tail=true&limit='+n)
+      const data=Array.isArray(response)?response:response?.data
+      if(!Array.isArray(data)||data.some(m=>!m||typeof m.content!=='string'||m.chat_id&&m.chat_id!==roomId))throw Error('SHAPE')
+      return {messages:data.slice(-n),total:Number.isInteger(response.total)?response.total:data.length}
+    }
+    async function rules98(){
+      try{
+        const row=await api92('settings/worldInfoSettings')
+        return row?.value&&typeof row.value==='object'?row.value:null
+      }catch(err){return /\(404\)/.test(err?.message)?{}:null}
+    }
+    // Only mask excluded spans. Never mount chat HTML in the document.
+    function scanText98(raw){
+      if(!/wi[-_]exclude/i.test(raw))return raw
+      let level=0,last=0,visibleText=''
+      for(const m of raw.matchAll(/!--WI_EXCLUDE_(START|END)--!/g)){
+        if(m[1]==='START'){
+          if(level++===0){visibleText+=raw.slice(last,m.index);last=m.index}
+        }else if(level>0&&--level===0){
+          const end=m.index+m[0].length
+          visibleText+=' '.repeat(end-last);last=end
+        }
+      }
+      const text=visibleText+(level?' '.repeat(raw.length-last):raw.slice(last))
+      if(!/wi-exclude/i.test(text))return text
+      const tokens=/<!--[\s\S]*?(?:-->|$)|<(\/?)([a-zA-Z][\w:-]*)(?=[\s/>]|$)((?:[^"'<>]|"[^"]*"|'[^']*')*)(?:>|$)/g
+      const spans=[]
+      let block='',start=0,nesting=0
+      for(let t;(t=tokens.exec(text));){
+        if(!t[2])continue
+        const name=t[2].toLowerCase(),close=!!t[1],attrs=t[3]
+        const single=/\/>$/.test(t[0])
+        if(block){
+          if(name===block){
+            if(close&&--nesting===0){spans.push([start,tokens.lastIndex]);block=''}
+            else if(!close&&!single)nesting++
+          }
+        }else if(!close){
+          const fields=attrs.replace(/=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/g,'=')
+          if(name==='wi-exclude'||/(?:^|[\s/])wi-exclude(?=[\s/=]|$)/i.test(fields)){
+            if(single||/^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(name))spans.push([t.index,tokens.lastIndex])
+            else{block=name;start=t.index;nesting=1}
+          }
+        }
+        if(!close&&!single&&/^(script|style|textarea|title|iframe|noembed|noframes|noscript|xmp)$/.test(name)){
+          const end=new RegExp('</'+name+'(?=[\\s/>])','gi')
+          end.lastIndex=tokens.lastIndex
+          if(!end.exec(text))break
+          tokens.lastIndex=end.lastIndex-name.length-2
+        }
+      }
+      if(block)spans.push([start,text.length])
+      let prev=0,visible=''
+      for(const [a,b] of spans){visible+=text.slice(prev,a)+' '.repeat(b-a);prev=b}
+      return visible+text.slice(prev)
+    }
+    function findKey98(key,caseSensitive,whole){
+      if(!key)return ()=>false
+      const escaped=key.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')
+      const re=new RegExp(whole?'\\b'+escaped+'\\b':escaped,caseSensitive?'':'i')
+      return text=>re.test(text)
+    }
+    function who98(m){return m.is_system||m.role==='system'?'시스템':m.is_user||m.role==='user'?'나':'AI'}
     async function enableKoreanDefaults(token){
       let changed=0,failed=0,skipped=0,index=0
       const current=()=>here()&&epoch===token
@@ -11767,36 +11835,89 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       partial.addEventListener('change',()=>{chosen=true})
       const option=node('label','w-check','한글 부분 일치');option.append(partial)
       option.hidden=advanced||!literal(secondary)
-      const info=text(advanced?'사용자 정규식은 기본 편집기에서 확인하세요.':option.hidden?'보조키에 특수문자가 있어 부분 일치 전환을 제한해요.':'켜면 이 항목의 단어 전체 일치를 끄고 정규식으로 검색해요. 카시안 → 카시안은, 카시안의')
+      const info=text(advanced?'사용자 정규식은 기본 편집기에서 확인하세요.':option.hidden?'보조키에 특수문자가 있어 부분 일치 전환을 제한해요.':'켜면 단어 단위 일치 대신 정규식으로 검색해요. 한글과 단독 기호도 찾을 수 있어요.')
       let seq=0
+      result.setAttribute('role','status')
       const probe=action('최근 대화에서 키 찾기',async()=>{
-        const id=++seq,ks=parse()
-        if(!target||!validId(target)){result.textContent='먼저 대화방을 선택하세요.';return}
+        const id=++seq,ks=parse(),cid=target
+        const current=()=>here()&&panel.isConnected&&seq===id&&target===cid
+        if(!validId(cid)){result.textContent='먼저 대화방을 선택하세요.';return}
         if(!ks.length||!depth.validity.valid){result.textContent='기본키와 탐색 깊이를 확인하세요.';return}
-        const n=Math.min(100,Number(depth.value)||100)
+        if(partial.checked&&!literal(ks)){result.textContent='정규식 특수문자가 있어요. 부분 일치를 끄거나 기본 편집기를 사용하세요.';return}
+        const local=depth.value===''?null:Number(depth.value)
+        const limit=Math.min(100,Math.max(12,local||100))
         result.textContent='확인 중…'
+        let tail,rules,state
         try{
-          const data=await api92('chats/'+target+'/messages?tail=true&limit='+n)
-          if(!here()||!panel.isConnected||seq!==id)return
-          if(!Array.isArray(data))throw Error()
-          const msgs=data.slice(-n).reverse()
-          const fold=k=>r?.case_sensitive?k:k.toLowerCase()
-          const hits=k=>msgs.findIndex(m=>fold(String(m.content||'')).includes(fold(k)))
-          const found=ks.map(k=>[k,hits(k)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1])[0]
-          const notes=[roomTitle()+' · 최근 '+msgs.length+'개'+(depth.value===''?' (서버 기본 깊이 미반영)':''),found?'“'+found[0]+'” 발견 · 최신부터 '+(found[1]+1)+'번째':'기본키 없음 · 미전송 글은 제외해요.']
+          ;[tail,rules,state]=await Promise.all([
+            tail98(cid,limit),rules98(),
+            r?.uid&&(r.cooldown||r.delay)?api92('chats/'+cid+'?messages=false').then(c=>c?.id===cid?c.metadata?.wi_state?.[r.uid]:null).catch(()=>null):null
+          ])
+        }catch(err){
+          if(!current())return
+          const code=/\((\d{3})\)/.exec(err?.message)?.[1]
+          result.textContent=err?.message==='SHAPE'?'대화 목록 형식을 확인할 수 없어요.':
+            code==='404'?'이 대화방을 찾지 못했어요. 방을 다시 선택하세요.':
+            code==='401'||code==='403'?'채팅 접근 권한을 확인하세요. (HTTP '+code+')':
+            err?.name==='TimeoutError'?'대화 조회 시간이 초과됐어요. 다시 시도하세요.':
+            '최근 대화를 불러오지 못했어요.'+(code?' (HTTP '+code+')':' 연결을 확인하세요.')
+          return
+        }
+        if(!current())return
+        try{
+          const msgs=tail.messages.reverse()
+          if(!msgs.length){result.textContent='이 방에 저장된 메시지가 없어요.';return}
+          const n=local??(rules?.globalScanDepth>0?Math.floor(rules.globalScanDepth):0)
+          const count=n>0?Math.min(n,msgs.length):msgs.length
+          const whole=!partial.checked&&(rules?.forceMatchWholeWords===true||!!r?.match_whole_words)
+          const exact=rules?.forceCaseSensitive===true||!!r?.case_sensitive
+          const visible=msgs.map(m=>scanText98(m.content))
+          const find=(k,w=whole)=>findKey98(k,exact,w)
+          const tests=ks.map(k=>({key:k,test:find(k),plain:find(k,false)}))
+          let found='',excluded='',boundary='',outside=''
+          for(let i=0;i<msgs.length&&!found;i++){
+            const m=msgs[i],where=' · '+who98(m)+' · 최신부터 '+(i+1)+'번째'
+            for(const {key,test,plain} of tests){
+              if(!plain(m.content))continue
+              const hit='“'+key+'”'+where
+              if(i>=count){outside||=hit;continue}
+              if(!plain(visible[i])){excluded||=hit;continue}
+              if(!test(visible[i])){boundary||=hit;continue}
+              found=hit;break
+            }
+          }
+          const notes=[]
+          if(found)notes.push('기본키 일치 '+found)
+          else if(boundary)notes.push('단어 단위 일치로 제외 '+boundary,(rules?.forceMatchWholeWords?'전역 설정이 켜져 있어요. ':'')+'이 항목의 한글 부분 일치를 켜세요.')
+          else if(excluded)notes.push('검색 제외 구간 '+excluded,'wi-exclude 안에 있어요. 표식을 제외 구간 밖에 두세요.')
+          else if(outside)notes.push('탐색 깊이 밖 '+outside,'이 메시지까지 포함하도록 탐색 깊이를 늘리세요.')
+          else{
+            notes.push('최근 '+count+'개 저장 원문에 기본키 없음')
+            const similar=ks.includes('◆')&&msgs.slice(0,count).map(m=>m.content.match(/♦|◇|◈|⬥|🔷|🔸|🔹|🔶|&#(?:0*9670|x0*25c6);/i)?.[0]).find(Boolean)
+            notes.push(similar?'원문에 “'+similar+'”가 있어요. ◆와 다른 문자열이에요.':'화면에만 붙는 표식과 미전송 글은 검색되지 않아요.')
+          }
+          notes.push(roomTitle()+' · 최근 '+count+'개 검사'+(whole?' · 단어 단위 일치':' · 부분 일치'))
+          if(tail.total>count&&(!n||n>count))notes.push('최근 '+count+'개만 확인했어요. 더 오래된 대화는 검사하지 않았어요.')
+          if(!rules)notes.push('전역 설정을 읽지 못해 항목 설정만 반영했어요.')
           if(!attached(book))notes.push(sourceText(book))
           if(!enabled.checked)notes.push('항목 꺼짐')
           if(!content.value.trim())notes.push('내용 없음')
-          if(!partial.checked&&r?.match_whole_words)notes.push('단어 전체 일치 켜짐')
           if(r?.selective&&secondary.length){
-            const count=secondary.filter(k=>hits(k)>=0).length
-            if([count===secondary.length,count===0,count>0,count<secondary.length][r.selective_logic??0]===false)notes.push('보조키 조건 불충족')
+            const windowText=visible.slice(0,count)
+            const matched=secondary.filter(k=>k&&windowText.some(find(k))).length
+            if(![matched===secondary.length,matched===0,matched>0,matched<secondary.length][r.selective_logic??0])notes.push('보조키 조건 불충족')
           }
+          if((r?.priority??10)<(rules?.minPriority||0))notes.push('최소 우선순위 미만 · 항목 '+(r?.priority??10)+' / 최소 '+rules.minPriority)
+          if(r?.delay_until_recursion)notes.push('재귀 발동만 허용 · 첫 검색에서 제외돼요.')
           if(r?.use_probability&&r.probability<100)notes.push('발동 확률 '+r.probability+'%')
-          if(r?.delay||r?.cooldown)notes.push('지연 또는 재발동 제한 설정 있음')
-          notes.push('문자열만 비교해요. 실제 주입은 모의 실행 원문에서 항목 내용으로 확인하세요.')
+          if(state?.cooldownLeft>0)notes.push('재발동 대기 '+state.cooldownLeft+'회 남음')
+          if(r?.delay>0)notes.push('발동 지연 '+r.delay+'회 설정')
+          if(r?.group_name)notes.push('같은 그룹에서 다른 항목이 선택될 수 있어요.')
+          if(rules?.maxActivatedEntries>0||rules?.maxTokenBudget>0)notes.push('전역 한도 · '+[rules.maxActivatedEntries>0&&rules.maxActivatedEntries+'개',rules.maxTokenBudget>0&&rules.maxTokenBudget+'토큰'].filter(Boolean).join(' / '))
+          if(dirty||!r)notes.push('편집 중인 설정 기준이에요. 저장해야 적용돼요.')
+          if(found)notes.push('다음 답변에 들어가는지는 입력창의 모의 실행 원문에서 확인하세요.')
           result.textContent=notes.join('\n')
-        }catch{if(seq===id)result.textContent='최근 대화를 불러오지 못했어요.'}
+        }catch{if(current())result.textContent='대화는 받았지만 키를 비교하지 못했어요. 기본키와 보조키 형식을 확인하세요.'}
       })
       probe.hidden=!!advanced
       panel.append(summary,option,info,probe,result);main.append(panel)
@@ -11805,7 +11926,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         const ks=parse()
         if(!chosen){
           partial.checked=literal(ks)
-          info.textContent=partial.checked?'기본으로 켜져요. 카시안 → 카시안은, 카시안의 · 정규식으로 검색해요.':'특수문자가 있어 일반 키워드로 저장해요.'
+          info.textContent=partial.checked?'한글과 기호를 부분 일치로 검색해요. 예) 카시안 → 카시안은, ◆ → [◆]':'특수문자가 있어 일반 키워드로 저장해요.'
         }
         summary.textContent='기본키 '+ks.length+'개  ·  '+ks.join(' / ')
       }
@@ -11956,9 +12077,9 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       main.append(empty('이 방의 발동 내역을 확인하는 중…'))
       try{
         if(!validId(initial))throw Error()
-        let history=await api92('chats/'+initial+'/messages?tail=true&limit=100').catch(()=>null)
+        const history=await tail98(initial,100).catch(()=>null)
         if(!ok())return
-        const messages=Array.isArray(history)?history.filter(m=>!m.chat_id||m.chat_id===initial):[]
+        const messages=history?.messages||[]
         const assistant=m=>!m.is_user&&!m.is_system&&!['user','tool','system'].includes(m.role)&&!m.extra?._loom_inject&&!m.extra?.greeting
         let end=messages.findLastIndex(assistant)
         const live=s?.pending||s?.mid&&(messages[end]?.id===s.mid||!messages.some(m=>m.id===s.mid))?s:null
@@ -12011,12 +12132,14 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         const subtitle=recorded?'프롬프트 내역 '+wi.length+'건':live?.entries?'발동 '+live.entries.length+'개 · 원문 확인 전':''
         main.append(node('strong','',title+(subtitle?'  ·  '+subtitle:'')))
         if(!items.length){
-          main.append(empty(live?.pending&&!live.entries?'발동 정보를 기다리고 있어요.':recorded||live?.entries?'표시할 월드북 항목이 없어요.':'저장된 주입 내역을 찾지 못했어요. 다음 답변이 생성될 때 다시 확인하세요.'))
+          main.append(empty(live?.pending&&!live.entries?'발동 정보를 기다리고 있어요.':recorded||live?.entries?'표시할 월드북 항목이 없어요.':!history?'최근 대화를 불러오지 못했어요. 새로고침해 주세요.':'저장된 주입 내역을 찾지 못했어요. 다음 답변이 생성될 때 다시 확인하세요.'))
           return
         }
         main.append(text('키워드는 답변 생성 전 대화와 대조한 추정값이에요. 현재 설정 기준으로 최근 최대 100개를 확인해요.'))
         const list=node('div','w-list');main.append(list)
-        const prior=messages.slice(0,Math.max(end,0)).reverse()
+        const prior=messages.slice(0,Math.max(end,0)).reverse().map(m=>({who:who98(m),text:scanText98(m.content)}))
+        const rules=prior.length?await rules98():null
+        if(!ok())return
         for(const {e,r,w} of items){
           const card=node('article'),body=w?.content||r?.content||''
           const keys=e.keys||r?.key||[]
@@ -12026,13 +12149,14 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
           const mode=e.source==='vector'?'벡터 검색':r?.constant?'상시 발동':!e.source&&r?.vectorized?'벡터 설정':r?.use_regex&&!literal(keys)?'정규식':null
           if(mode)card.append(text(mode,'w-linked'))
           else if(keys.length){
-            const fold=v=>r?.case_sensitive?v:v.toLowerCase()
-            const scan=prior.slice(0,r?.scan_depth>0?r.scan_depth:100)
+            const n=r?.scan_depth??rules?.globalScanDepth
+            const scan=prior.slice(0,n>0?n:100)
             const hits=[]
             for(const k of keys){
               if(!k)continue
-              const i=scan.findIndex(m=>typeof m.content==='string'&&!/wi[-_]exclude/i.test(m.content)&&fold(m.content).includes(fold(k)))
-              if(i>=0)hits.push(k+' · '+(scan[i].is_user||scan[i].role==='user'?'나':'AI')+ (i?' · '+(i+1)+'개 전':' · 직전 메시지'))
+              const test=findKey98(k,r?.case_sensitive||rules?.forceCaseSensitive,!r?.use_regex&&(r?.match_whole_words||rules?.forceMatchWholeWords))
+              const i=scan.findIndex(m=>test(m.text))
+              if(i>=0)hits.push(k+' · '+scan[i].who+(i?' · '+(i+1)+'개 전':' · 직전 메시지'))
             }
             if(hits.length)for(const h of hits)card.append(text(h,'w99-hit'))
             else card.append(text('직접 일치 미확인 · 유지 또는 연쇄 발동 가능','w-note'))
