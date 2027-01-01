@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.38.1. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.38.2. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -352,6 +352,15 @@ html[bj-reader] body [data-component=InputArea] .bj51-model>span{font-size:inher
 #bj52-rails .bj52-right:before{right:2px}
 #bj52-rails .bj52-handle:is(:active,:focus-visible):before{opacity:.9}
 #bj52-rails .bj52-handle svg{display:none}
+/* The host reserves a virtual row while resolving its display filters.
+   Paint the confirmed user text in place of the two bars, never a second card. */
+html[bj-reader] [data-component=ChatView] [data-item-type=message][data-bj104-text]:is([data-message-row-measuring],:has([data-display-pending])):has([data-part=user])::before{
+ content:attr(data-bj104-text)!important;display:block!important;visibility:visible!important;position:absolute!important;
+ inset:0 0 8px!important;box-sizing:border-box;overflow:hidden;pointer-events:none;background:none!important;
+ white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start;border-radius:0!important;
+ padding:12px 14px 4px;font-family:var(--b5-font);font-size:var(--bj52-size,var(--lumiverse-message-font-size,15px));
+ line-height:1.6;color:var(--b5-ink);-webkit-text-fill-color:currentColor;
+}
 /* Keep the message controls outside the prose and the receipt's mount. */
 html[bj-reader] :is([data-component=MinimalMessage],[data-component=BubbleMessage])[data-message-id] [class*=metaPill]{display:none!important}
 html[bj-reader] :is([data-component=MinimalMessage],[data-component=BubbleMessage])[data-part=user]::before,
@@ -2505,15 +2514,26 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
 .bj98.w-big .w-content{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:6px}
 .bj98.w-big .w-content textarea{grid-column:1/-1;width:100%;height:100%;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain}
 .bj98.w-big .w-content button{margin:0}
-.bj100-link svg{width:16px;height:16px;vertical-align:middle;margin-right:7px}
-#bj52-slide .bj103-reading{margin:8px 0}
+/* Three independent actions, one shared text rhythm. */
+#bj52-slide[data-side=right] .bj52-scroll>button.bj98-banner,
+#bj52-slide .bj103-line button.bj103-open{
+ display:flex;align-items:center;justify-content:flex-start;min-height:44px;width:100%;margin:0;padding:0 3px;
+ gap:11px;background:transparent;border:none;border-radius:0;color:var(--r-fg);font:500 13.5px/1.45 var(--b5-font);letter-spacing:-.022em;text-align:start
+}
+#bj52-slide[data-side=right] .bj52-scroll>button.bj100-link{margin-top:8px}
+#bj52-slide .bj52-scroll>button.bj98-banner::after,#bj52-slide .bj103-open::after{
+ content:'';flex:none;box-sizing:border-box;width:7px;height:7px;border:solid currentColor;border-width:1.3px 1.3px 0 0;
+ transform:rotate(45deg);margin:0 5px 0 auto;color:var(--r-muted)
+}
+#bj52-slide .bj103-open::after{margin-left:0;width:6px;height:6px}
+#bj52-slide .bj52-scroll>button.bj98-banner svg,#bj52-slide .bj103-open svg{width:17px;height:17px;color:var(--r-act);stroke-width:1.65}
+#bj52-slide .bj52-scroll>button.bj98-banner:active,#bj52-slide .bj103-open:active{opacity:.65}
+#bj52-slide .bj103-reading{margin:0}
 #bj52-slide .bj103-reading[hidden],#bj52-slide .bj103-note[hidden]{display:none!important}
-#bj52-slide .bj103-line{display:flex;align-items:stretch;border-radius:13px;background:var(--bj-tint,var(--r-soft));color:var(--bj-hot,var(--r-act))}
-#bj52-slide .bj103-line button{flex:1;min-width:0;justify-content:flex-start;padding:12px 13px;font-weight:650;gap:7px;color:inherit}
-#bj52-slide .bj103-line button svg{width:16px;height:16px}
+#bj52-slide .bj103-line{display:flex;align-items:center}
+#bj52-slide .bj103-line button.bj103-open{min-width:0;flex:1}
 #bj52-slide .bj103-line .bj56-switches{display:flex;align-items:center}
-#bj52-slide .bj103-line .bj56-switches::before{content:'';height:19px;border-left:1px solid var(--r-line)}
-#bj52-slide .bj103-line label{align-self:stretch;padding:0 14px;min-height:44px}
+#bj52-slide .bj103-line label{padding:0 2px 0 16px;min-height:44px}
 #bj52-slide .bj103-note{font-size:12px;line-height:1.45;color:var(--r-muted);margin:5px 6px 0;word-break:keep-all}
 .bj98 button.w100-go{position:relative;width:100%;text-align:left;background:none;padding:6px 0;border-radius:5px;font-weight:400;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
 [bj100-target]{outline:2px solid var(--bj-mid,currentColor)!important;outline-offset:-2px;border-radius:10px}
@@ -5092,7 +5112,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.38.1'))
+    if(side==='right')heading.append(node('span','bj61-version','5.38.2'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5236,7 +5256,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       if(target.dispatchEvent(new Event('byeolji:reading-settings',{cancelable:true})))openQuick56('reading')
     },'bj103-open')
     open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','독음 설정')
-    open.append(icon('bj103Voice'),node('span','','독음 설정  ›'))
+    open.append(icon('bj103Voice'),node('span','','독음 설정'))
     label.append(sw);area.append(label);line.append(open,area);group.append(line,note)
     function render(busy=false){
       sw.checked=!!ext?.enabled
@@ -5357,8 +5377,9 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const retry=button('다시 불러오기',read,'bj52-ref');retry.hidden=true
     const status=(t,error=false)=>{setText(feedback,t);feedback.toggleAttribute('data-error',error)}
     line.append(input,save)
-    const world98=button('월드북 연결 및 항목 관리  ›',()=>openBooks98(),'bj98-banner')
-    const marks=button('대화 북마크  ›',openMarks100,'bj98-banner bj100-link')
+    const world98=button('월드북 연결 및 항목 관리',()=>openBooks98(),'bj98-banner')
+    world98.prepend(icon('books'))
+    const marks=button('대화 북마크',openMarks100,'bj98-banner bj100-link')
     marks.prepend(icon('bj100mark'))
     marks.setAttribute('aria-haspopup','dialog')
     scroller.append(identity,marks,world98,readingShortcut103(here),label,line,feedback,retry)
@@ -5421,21 +5442,35 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
   function clear101(p=pending101){
     if(!p||p!==pending101)return
     pending101=null
-    clearTimeout(p.timer);clearTimeout(p.fallback);p.watch?.disconnect()
+    p.row?.removeAttribute('data-bj104-text')
+    p.row=null;p.text=''
+    clearTimeout(p.timer);p.watch?.disconnect()
     window.removeEventListener('wheel',p.manual,true)
     window.removeEventListener('touchmove',p.manual,true)
   }
   function check101(p){
     if(p!==pending101)return
     if(!alive||currentId()!==p.room||!p.area.isConnected||hash())return clear101(p)
-    const card=p.mid&&q('[data-message-id="'+p.mid+'"][data-part="user"]',p.view)
-    if(card&&card.getClientRects().length){
-      clear101(p)
-      if(!p.moved&&!sideKey&&!wb98?.open){
-        const rect=card.getBoundingClientRect(),limit=p.area.getBoundingClientRect().top
-        if(limit>0&&rect.bottom>limit+1)card.scrollIntoView({block:'end',behavior:'instant'})
+    if(!p.mid)return
+    const card=q('[data-message-id="'+p.mid+'"][data-part="user"]',p.view)
+    const row=card?.closest?.('[data-item-type="message"][data-message-id="'+p.mid+'"]')
+    if(p.row&&p.row!==row){p.row.removeAttribute('data-bj104-text');p.row=null}
+    if(!card)return
+    const pending=row&&(row.hasAttribute('data-message-row-measuring')||row.querySelector('[data-display-pending]'))
+    if(!p.row&&!card.getClientRects().length)return
+    if(pending&&p.text&&!card.querySelector('[data-component=MessageEditArea]')){
+      if(!p.row){
+        p.row=row
+        row.setAttribute('data-bj104-text',p.text)
       }
-      return
+    }else clear101(p)
+    if(!p.scrolled&&!p.moved&&!sideKey&&!wb98?.open){
+      const target=pending?row:card
+      const rect=target.getBoundingClientRect(),limit=p.area.getBoundingClientRect().top
+      if(limit>0&&rect.bottom>limit+1){
+        p.scrolled=true
+        target.scrollIntoView({block:'end',behavior:'instant'})
+      }
     }
   }
   function begin101(input,init){
@@ -5447,18 +5482,26 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const data=JSON.parse(init.body)
     if(data?.is_user!==true||typeof data.content!=='string'||!data.content.trim())return
     clear101()
-    const p=pending101={room,area,view,moved:false,text:data.content}
+    const text=data.extra?.hidden||data.content==='(attached)'?'':data.content
+    const p=pending101={room,area,view,moved:false,text}
     p.manual=()=>{p.moved=true}
     for(const k of ['wheel','touchmove'])window.addEventListener(k,p.manual,{capture:true,passive:true})
     p.timer=setTimeout(()=>clear101(p),60000)
     return p
   }
   function sent101(p,m){
-    if(!p||p!==pending101||p.mid||m?.chat_id&&m.chat_id!==p.room||!validId(m?.id))return
+    if(!p||p!==pending101||p.mid)return
+    if((m?.chat_id&&m.chat_id!==p.room)||!validId(m?.id)||m.is_user===false||m.is_system)return clear101(p)
+    // Never show appended context, hidden app data or a different stored message.
+    if(m.extra?.hidden||typeof m.content==='string'&&m.content.trim()!==p.text.trim())p.text=''
     p.mid=m.id
-    p.watch=new MutationObserver(()=>check101(p))
-    p.watch.observe(p.view,{subtree:true,childList:true,attributes:true,attributeFilter:['data-message-id','data-part']})
-    p.fallback=setTimeout(()=>clear101(p),4000)
+    p.watch=new MutationObserver(records=>{
+      // Streaming tokens in another row must not trigger a layout read here.
+      if(p.row?.isConnected&&records?.every(r=>!p.row.contains(r.target)))return
+      check101(p)
+    })
+    p.watch.observe(p.view,{subtree:true,childList:true,attributes:true,attributeFilter:['data-message-id','data-part','data-display-pending','data-message-row-measuring']})
+    clearTimeout(p.timer);p.timer=setTimeout(()=>clear101(p),60000)
     check101(p)
   }
   function sync92(input,init){
@@ -9765,7 +9808,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     // Releasing that entry here would send popstate to the newly opened dialog.
     const reading=q('body > #bj-reading[role=dialog]:not([hidden])')
     if(reading&&(reading.classList.contains('br-settings')||layerMark?.kind==='reading')){
-      const close=q('.br-head button[aria-label="닫기"]',reading)
+      const close=q(':is(.br-head,.br-strip) button[aria-label="닫기"]',reading)
       if(close)return {kind:'reading',close:()=>close.click(),focusTarget:close}
     }
     if(wb98?.open)return {kind:'books',close:wb98.goBack}
@@ -10328,7 +10371,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.38.1'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.38.2'))
     }
     function observeHidden(){
       let rounds=0
