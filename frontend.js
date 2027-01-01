@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.37.0. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.38.0. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -2506,6 +2506,15 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
 .bj98.w-big .w-content textarea{grid-column:1/-1;width:100%;height:100%;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain}
 .bj98.w-big .w-content button{margin:0}
 .bj100-link svg{width:16px;height:16px;vertical-align:middle;margin-right:7px}
+#bj52-slide .bj103-reading{margin:8px 0}
+#bj52-slide .bj103-reading[hidden],#bj52-slide .bj103-note[hidden]{display:none!important}
+#bj52-slide .bj103-line{display:flex;align-items:stretch;border-radius:13px;background:var(--bj-tint,var(--r-soft));color:var(--bj-hot,var(--r-act))}
+#bj52-slide .bj103-line button{flex:1;min-width:0;justify-content:flex-start;padding:12px 13px;font-weight:650;gap:7px;color:inherit}
+#bj52-slide .bj103-line button svg{width:16px;height:16px}
+#bj52-slide .bj103-line .bj56-switches{display:flex;align-items:center}
+#bj52-slide .bj103-line .bj56-switches::before{content:'';height:19px;border-left:1px solid var(--r-line)}
+#bj52-slide .bj103-line label{align-self:stretch;padding:0 14px;min-height:44px}
+#bj52-slide .bj103-note{font-size:12px;line-height:1.45;color:var(--r-muted);margin:5px 6px 0;word-break:keep-all}
 .bj98 button.w100-go{position:relative;width:100%;text-align:left;background:none;padding:6px 0;border-radius:5px;font-weight:400;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
 [bj100-target]{outline:2px solid var(--bj-mid,currentColor)!important;outline-offset:-2px;border-radius:10px}
 #bj52-rails .bj101-bookmark{position:fixed;top:calc(var(--b5-top,0px) + 5px);right:max(7px,env(safe-area-inset-right,0px));width:40px;height:40px;pointer-events:auto;display:grid;place-items:center;padding:0;border:0;cursor:pointer;color:var(--b5-ink,CanvasText);background:transparent;touch-action:manipulation;-webkit-app-region:no-drag}
@@ -3400,16 +3409,17 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
   function openQuick56(id){
     if(pending56||!canRead())return
     peekOff()
-    const [,label,pattern]=quick56[id]
+    const reading=id==='reading'
+    const [,label,pattern]=reading?['','독음 설정',/^독음설정$/]:quick56[id]
     const isNote=id==='note'
-    const direct=controls().find(b=>pattern.test(tidy(nativeLabel(b))))
+    const direct=!reading&&controls().find(b=>pattern.test(tidy(nativeLabel(b))))
     if(direct){
       if(liveBtn(direct))direct.click()
       else notifyRoom(label+' 기능을 지금 사용할 수 없어요.')
       return
     }
     const trigger=getButton(isNote?'tools':'extras'),slot=q('[data-component=InputArea] [data-composer-popover]')
-    if(!liveBtn(trigger)||!slot){notifyRoom(isNote?'입력창 편집에서 도구(렌치)를 켜 주세요.':'입력창 편집에서 부가 기능(…)을 켜 주세요.');return}
+    if(!liveBtn(trigger)||!slot){notifyRoom(reading?'별지 독음을 1.1.1 이상으로 업데이트해 주세요.':isNote?'입력창 편집에서 도구(렌치)를 켜 주세요.':'입력창 편집에서 부가 기능(…)을 켜 주세요.');return}
     const job=pending56={slot,trigger,path:roomKey,timer:0}
     slot.setAttribute('bj56-pending','')
     if(!trigger.matches('[class*=actionBtnActive]'))trigger.click()
@@ -3423,6 +3433,11 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       const rows=active?all('button[class*=popRowBtn]',slot):[]
       const target=rows.find(b=>{
         const name=q('[class*=personaNameGroup]>span:first-child',b)
+        if(reading){
+          const section=b.closest('[class*=extrasSection]')
+          const title=section&&q('[class*=extrasExtHeader]',section)?.firstChild?.textContent
+          return tidy(title||'')==='별지독음'&&pattern.test(tidy(name?.textContent||''))
+        }
         if(b.closest('[class*=extrasSection]')&&q('[class*=extrasExtHeader]',b.closest('[class*=extrasSection]')))return false
         return pattern.test(tidy(name?.textContent||nativeLabel(b)))||
           (isNote&&!!q('svg.lucide-sticky-note',b))||
@@ -3435,7 +3450,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       }
       if(target||++tries>24||(tries>3&&!active)){
         endQuick56(true)
-        notifyRoom(isNote?'도구 메뉴에서 작가 노트를 열 수 없어요.':target?'프리셋 선택과 생성 상태를 확인해 주세요.':'부가 기능 메뉴에서 모의 실행을 찾지 못했어요.')
+        notifyRoom(reading?'독음 설정을 열지 못했어요. 별지 독음의 실행 상태를 확인해 주세요.':isNote?'도구 메뉴에서 작가 노트를 열 수 없어요.':target?'프리셋 선택과 생성 상태를 확인해 주세요.':'부가 기능 메뉴에서 모의 실행을 찾지 못했어요.')
         return
       }
       job.timer=window.setTimeout(wait,32)
@@ -5077,7 +5092,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.37.0'))
+    if(side==='right')heading.append(node('span','bj61-version','5.38.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5187,6 +5202,109 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       if(alive&&currentId()===id)notifyRoom('캐릭터 설정을 열지 못했어요. 별지의 캐릭터 권한을 확인해 주세요.')
     }finally{opening93=false;schedule()}
   }
+  // Only the installed reading extension owns its settings and permissions.
+  paths.bj103Voice='M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4'
+  let changing103=null,lastSwitch103=0
+  async function read103(){
+    const list=await api92('spindle')
+    if(!Array.isArray(list?.extensions))throw Error('목록을 불러오지 못했어요.')
+    const matches=list.extensions.filter(e=>e.identifier==='byeolji_reading')
+    if(!matches.length)return null
+    const ext=matches[0]
+    if(matches.length!==1||!validId(ext.id)||typeof ext.enabled!=='boolean')throw Error('설치 정보를 확인할 수 없어요.')
+    return {id:ext.id,enabled:ext.enabled,first:ext.metadata?.illarin?.permissionsApproved===false,
+      locked:list.isPrivileged===false&&ext.metadata?.install_scope==='operator'}
+  }
+  function readingShortcut103(here){
+    const group=node('div','bj103-reading'),line=node('div','bj103-line')
+    const note=node('div','bj103-note')
+    note.setAttribute('role','status');note.hidden=true
+    const area=node('div','bj56-switches'),label=node('label'),sw=node('input')
+    sw.type='checkbox';sw.name='bj103-reading'
+    sw.setAttribute('role','switch');sw.setAttribute('aria-label','별지 독음 확장 켜기 또는 끄기')
+    let ext=null
+    const valid=()=>alive&&here()&&group.isConnected
+    const box=()=>q('body > #bj-reading')
+    const say=t=>{setText(note,t);note.hidden=!t}
+    const open=button('',()=>{
+      if(!valid()||!ext?.enabled||changing103)return
+      const target=box()
+      if(!target){say('독음 화면을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.');return}
+      closeSide(false)
+      // 1.1.1+ opens directly even when Extras is unpinned. Older versions
+      // expose the same dialog through their own registered input-bar action.
+      if(target.dispatchEvent(new Event('byeolji:reading-settings',{cancelable:true})))openQuick56('reading')
+    },'bj103-open')
+    open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','독음 설정')
+    open.append(icon('bj103Voice'),node('span','','독음 설정  ›'))
+    label.append(sw);area.append(label);line.append(open,area);group.append(line,note)
+    function render(busy=false){
+      sw.checked=!!ext?.enabled
+      sw.disabled=busy||!ext||ext.locked
+      open.disabled=busy||!ext?.enabled
+      group.setAttribute('aria-busy',String(busy))
+    }
+    async function refresh(){
+      group.hidden=!box()
+      render(true)
+      try{
+        if(changing103)await changing103
+        const result=await read103()
+        if(!valid())return
+        ext=result
+        group.hidden=!ext
+        say(ext?.locked?'이 확장은 관리자만 켜고 끌 수 있어요.':'')
+      }catch{
+        if(!valid())return
+        group.hidden=false
+        if(box())ext={enabled:true,locked:true}
+        say('독음 확장 상태를 확인하지 못했어요. 핸들을 다시 열어 주세요.')
+      }finally{if(valid())render()}
+    }
+    sw.addEventListener('change',async()=>{
+      const on=sw.checked
+      if(!valid()||sw.disabled||!ext||changing103||ext.enabled===on){sw.checked=!!ext?.enabled;return}
+      if(on&&ext.first){
+        render();say('처음 한 번은 확장 기능에서 별지 독음의 권한을 확인하고 켜 주세요.');return
+      }
+      const id=ext.id
+      render(true);say(on?'별지 독음을 켜는 중…':'별지 독음을 끄는 중…')
+      const change=async()=>{
+        // The host coalesces extension load/unload notifications within one second.
+        const delay=lastSwitch103+1050-Date.now()
+        if(delay>0)await new Promise(resolve=>setTimeout(resolve,delay))
+        if(!alive)return false
+        // Leave permission review, API keys and model choices to Lumiverse.
+        const result=await api92('spindle/'+id+(on?'/enable':'/disable'),'POST',{})
+        lastSwitch103=Date.now()
+        return result?.success===true
+      }
+      changing103=change().catch(()=>false)
+      const ok=await changing103
+      changing103=null
+      if(!valid())return
+      try{
+        const fresh=await read103()
+        if(!valid())return
+        ext=fresh
+        if(!fresh||fresh.id!==id||fresh.enabled!==on){
+          say('변경되지 않았어요. 확장 기능에서 별지 독음의 권한과 실행 상태를 확인해 주세요.');return
+        }
+        // The host hydrates and unloads frontend entries asynchronously.
+        for(let i=0;i<30&&!!box()!==on;i++){
+          await new Promise(resolve=>setTimeout(resolve,100))
+          if(!valid())return
+        }
+        say(!!box()===on?'':'확장 상태가 바뀌었어요. 이 화면에도 반영하려면 루미버스를 새로고침해 주세요.')
+      }catch{
+        if(!valid())return
+        ext=null
+        say(ok?'변경 후 상태를 확인하지 못했어요. 핸들을 다시 열어 주세요.':'변경에 실패했어요. 확장 기능에서 실행 상태를 확인해 주세요.')
+      }finally{if(valid())render()}
+    })
+    refresh()
+    return group
+  }
   function fillInfo(panel,id,turn){
     const here=()=>stillHere(id,turn)
     const scroller=node('div','bj52-scroll')
@@ -5243,7 +5361,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const marks=button('대화 북마크  ›',openMarks100,'bj98-banner bj100-link')
     marks.prepend(icon('bj100mark'))
     marks.setAttribute('aria-haspopup','dialog')
-    scroller.append(identity,marks,world98,label,line,feedback,retry)
+    scroller.append(identity,marks,world98,readingShortcut103(here),label,line,feedback,retry)
     let initial='',saving=false
     const validate=()=>{save.disabled=saving||input.disabled||!input.value.trim()||input.value.trim()===initial}
     input.addEventListener('input',()=>{status('');validate()})
@@ -10201,7 +10319,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.37.0'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.38.0'))
     }
     function observeHidden(){
       let rounds=0
