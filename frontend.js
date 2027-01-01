@@ -1,4 +1,4 @@
-// 별지 독음 1.1.1 · no message rewriting, DOM decoration, or background generation.
+// 별지 독음 1.2.0 · no message rewriting, DOM decoration, or background generation.
 const LANG={auto:'자동 감지',ja:'일본어',zh:'중국어',en:'영어',fr:'프랑스어',es:'스페인어',it:'이탈리아어',de:'독일어',ru:'러시아어',pt:'포르투갈어'}
 const LETTER=/\p{L}/u, KOREAN=/\p{Script=Hangul}/u
 const isForeign=s=>LETTER.test(s)&&!KOREAN.test(s)
@@ -326,87 +326,117 @@ function hitText(ctx,x,y){
 
 const styleText=`
 #bj-reading{
-  --ink:var(--b5-ink,var(--lumiverse-text,CanvasText));
-  --paper:var(--b5-bg,var(--lumiverse-bg-elevated,Canvas));
-  --quiet:var(--b5-quiet,var(--lumiverse-text-muted,color-mix(in srgb,var(--ink) 66%,var(--paper))));
-  --accent:var(--b5-hot,var(--lumiverse-primary,var(--ink)));
-  --soft:color-mix(in srgb,var(--ink) 6%,var(--paper));
-  --edge:color-mix(in srgb,var(--ink) 14%,transparent);
-  position:fixed;inset:auto;z-index:2147483600;isolation:isolate;box-sizing:border-box;
-  padding:12px 15px 15px;margin:0;width:max-content;max-width:min(360px,calc(100vw - 24px));min-width:min(218px,calc(100vw - 24px));
-  overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;white-space:normal;border-radius:18px;border:1px solid var(--edge);
-  background:var(--paper);color:var(--ink);box-shadow:0 7px 32px #0002,0 2px 6px #0001;
-  font:400 14px/1.5 var(--b5-font,var(--lumiverse-font-family,system-ui,sans-serif));letter-spacing:-.012em;
-  text-align:left;-webkit-tap-highlight-color:transparent;user-select:text;-webkit-user-select:text;
+ --ink:var(--b5-ink,var(--lumiverse-text,CanvasText));--paper:var(--b5-bg,var(--lumiverse-bg-elevated,Canvas));
+ --quiet:color-mix(in srgb,var(--ink) 69%,var(--paper));--accent:var(--b5-hot,var(--lumiverse-primary,var(--ink)));
+ --key:color-mix(in srgb,var(--accent) 78%,var(--ink));--soft:color-mix(in srgb,var(--ink) 6%,var(--paper));
+ --edge:color-mix(in srgb,var(--ink) 17%,transparent);
+ position:fixed;inset:auto;z-index:2147483600;isolation:isolate;box-sizing:border-box;
+ padding:10px 14px;margin:0;width:max-content;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
+ border:0;border-radius:13px;white-space:normal;background:var(--paper);color:var(--ink);
+ box-shadow:0 6px 26px #1611131c,0 1px 6px #16111312;
+ font:400 13px/1.5 var(--b5-font,var(--lumiverse-font-family,system-ui,sans-serif));letter-spacing:-.014em;
+ user-select:text;-webkit-user-select:text;text-align:start;-webkit-tap-highlight-color:transparent;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:thin;
 }
-#bj-reading[hidden]{display:none!important}
+#bj-reading[hidden],#bj-reading [hidden]{display:none!important}
 #bj-reading *{box-sizing:border-box;letter-spacing:inherit}
-#bj-reading :is(button,select){margin:0;appearance:none;border:0;box-shadow:none;background:transparent;cursor:pointer;color:inherit;font:inherit;min-width:0;min-height:0;padding:0;touch-action:manipulation}
-#bj-reading button{display:inline-flex;justify-content:center;align-items:center;border-radius:10px;white-space:nowrap}
-#bj-reading button:active{background:var(--soft)}
-#bj-reading :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-#bj-reading .br-head{display:flex;align-items:center;gap:1px;margin:-6px -7px 4px 0;color:var(--quiet);font-size:12px;user-select:none}
-#bj-reading .br-title{margin-right:auto;font-weight:600;display:flex;align-items:center;gap:6px}
+#bj-reading :is(button,select,input){
+ margin:0;appearance:none;border:0;border-radius:0;box-shadow:none;background:transparent;color:inherit;
+ font:inherit;min-width:0;min-height:0;width:auto;height:auto;padding:0;touch-action:manipulation;outline:none
+}
+#bj-reading :is(button,select,input:not([type=text])){cursor:pointer}
+#bj-reading button{display:inline-flex;justify-content:center;align-items:center;white-space:nowrap}
+#bj-reading button:active{opacity:.55}
+#bj-reading :is(button,input,select):focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
+#bj-reading svg{flex:none;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#bj-reading .br-head{display:flex;align-items:center;margin:-4px -8px 2px 0;color:var(--quiet);font-size:12px;user-select:none}
+#bj-reading .br-title{margin-right:auto;display:flex;align-items:center;gap:7px;font-weight:550}
 #bj-reading .br-title svg{color:var(--accent)}
-#bj-reading .br-icon{width:34px;height:34px;color:var(--quiet)}
-#bj-reading svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-#bj-reading .br-original{font-size:14px;color:var(--quiet);line-height:1.5;text-align:start;unicode-bidi:plaintext;max-height:7.5em;overflow:auto}
-#bj-reading .br-result{margin:4px 0 0;font-size:19px;font-weight:600;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}
-#bj-reading .br-note{font-size:12px;line-height:1.55;color:var(--quiet);margin-top:9px;word-break:keep-all}
-#bj-reading label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;margin:0}
-#bj-reading label>span{flex-shrink:0;color:var(--quiet)}
-#bj-reading select{appearance:auto;flex:1;max-width:100%;background:var(--soft);border-radius:9px;border:1px solid var(--edge);padding:7px;min-height:35px;font-size:14px;text-overflow:ellipsis}
-#bj-reading option{color:var(--ink);background:var(--paper)}
-#bj-reading input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0;appearance:auto}
-#bj-reading .br-actions{display:flex;gap:8px;margin-top:12px}
-#bj-reading .br-actions button{padding:8px 12px;min-height:36px;flex:auto;background:var(--soft);font-size:13px;font-weight:600}
-#bj-reading .br-actions .br-main{background:var(--ink);color:var(--paper)}
-#bj-reading .br-source{display:flex;align-items:center;gap:4px;margin-top:9px;color:var(--quiet);font-size:11px}
-#bj-reading .br-source:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
-#bj-reading .br-progress{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
-#bj-reading .br-progress:before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid var(--edge);border-top-color:var(--ink);animation:br-spin .85s linear infinite}
-[data-component="ChatView"] [data-message-id] :is([data-component="MessageContent"],[data-message-prose]){touch-action:manipulation}
-#bj-reading .br-scope{width:auto;flex:none;min-height:29px;border:none;background:var(--soft);font-size:12px;cursor:pointer;padding:3px 4px;color:var(--ink)}
-#bj-reading.br-settings{width:min(370px,calc(100vw - 24px));padding:13px 16px 15px}
-#bj-reading.br-settings .br-head{margin-bottom:8px}
-#bj-reading.br-settings .br-title{font-size:15px;color:var(--ink)}
-#bj-reading.br-settings .br-original{font-size:13px;max-height:4.5em;margin:0 0 10px}
-#bj-reading .br-tabs{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px}
-#bj-reading .br-tabs button{flex:1;min-height:32px;font-size:13px;color:var(--quiet);font-weight:500}
-#bj-reading .br-tabs button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0001;color:var(--ink);font-weight:650;border-radius:8px}
-#bj-reading .br-page{display:grid;gap:11px;padding:14px 0 0;grid-template-columns:minmax(0,1fr)}
-#bj-reading [hidden]{display:none!important}
-#bj-reading .br-page .br-note{margin-top:0;font-size:12px}
-#bj-reading .br-page label>span:first-child{min-width:66px}
-#bj-reading .br-page label :is(select,input[type=text]){width:0;min-width:0;flex:1}
-#bj-reading input[type=text]{background:var(--soft);box-shadow:none;color:var(--ink);padding:7px 9px;font:inherit;font-size:14px;line-height:1.45;border:1px solid var(--edge);border-radius:9px;min-height:36px;user-select:text;-webkit-user-select:text}
-#bj-reading input[type=text]::placeholder{color:var(--quiet);opacity:.85}
-#bj-reading .br-sub{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:11px;border-top:1px solid var(--edge);font-weight:600;font-size:13px}
-#bj-reading .br-link{color:var(--accent);font-weight:500;font-size:12px;padding:5px 7px;background:var(--soft);border-radius:8px;min-height:30px}
-#bj-reading .br-line{display:flex;align-items:center;gap:8px;min-width:0}
-#bj-reading .br-line label{min-width:0;flex:auto}
-#bj-reading .br-page .br-symbols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#bj-reading .br-symbols input{text-align:center;min-width:0;width:100%}
-#bj-reading .br-sample{padding:11px 13px;border-radius:12px;font-size:15px;line-height:1.8;background:var(--soft);color:var(--ink);word-break:keep-all}
-#bj-reading .br-sample span{color:inherit;padding-block:2px;border-radius:3px}
-#bj-reading .br-palette{display:flex;align-items:center;justify-content:space-between;gap:5px}
-#bj-reading .br-palette button{width:28px;height:28px;border-radius:50%;border:3px solid var(--paper);outline:1px solid var(--edge)}
-#bj-reading .br-palette button[aria-pressed=true]{outline:2px solid var(--ink)}
-#bj-reading input[type=color]{appearance:auto;width:38px;min-width:0;height:30px;cursor:pointer;background:none;border:1px solid var(--edge);padding:2px;border-radius:7px}
-#bj-reading input[type=range]{appearance:auto;min-width:0;width:0;height:28px;flex:1;margin:0;accent-color:var(--accent);padding:0;background:none}
-#bj-reading output{font-size:13px;width:39px;text-align:right;font-variant-numeric:tabular-nums}
-#bj-reading .br-warn{color:var(--ink);font-size:12px;margin-top:9px}
-#bj-reading .br-actions{position:sticky;bottom:-15px;padding:10px 0 12px;margin:5px 0 -12px;background:var(--paper)}
+#bj-reading .br-icon{width:34px;height:36px;flex:none;color:var(--quiet)}
+#bj-reading .br-original{font-size:12px;color:var(--quiet);line-height:1.5;unicode-bidi:plaintext;max-height:6em;overflow:auto;white-space:pre-wrap}
+#bj-reading .br-result{font-weight:500;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--ink)}
+#bj-reading .br-source{color:var(--quiet);font-size:11px}
+#bj-reading .br-note,#bj-reading .br-warn{font-size:11.5px;line-height:1.65;color:var(--quiet);word-break:keep-all}
+#bj-reading .br-note{margin:6px 0 2px}
+#bj-reading .br-warn{color:var(--key);margin-top:8px}
+#bj-reading .br-actions{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin:4px 0 0}
+#bj-reading .br-actions button{padding:0 4px;min-height:36px;min-width:44px;font-size:13px;color:var(--quiet)}
+#bj-reading .br-actions button.br-main{font-weight:650;color:var(--key);gap:5px}
 #bj-reading .br-actions button:disabled{opacity:.5;cursor:default}
-#bj-reading .br-models{max-height:154px;overflow-y:auto;background:var(--soft);border-radius:10px;padding:5px;overscroll-behavior:contain}
-#bj-reading .br-models button{display:block;width:100%;text-align:left;white-space:normal;font-size:13px;padding:8px;overflow-wrap:anywhere}
-#bj-reading .br-models button:hover{background:var(--paper)}
-#bj-reading .br-models small{display:block;color:var(--quiet);font-size:11px}
+#bj-reading .br-progress{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:7px}
+#bj-reading .br-progress:before{content:'';width:11px;height:11px;border-radius:50%;border:1.5px solid var(--edge);border-top-color:var(--ink);animation:br-spin .85s linear infinite}
 @keyframes br-spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){#bj-reading .br-progress:before{animation:none}}
+[data-component="ChatView"] [data-message-id] :is([data-component=MessageContent],[data-message-prose]){touch-action:manipulation}
+#bj-reading.br-pop{padding:0}
+#bj-reading .br-strip{display:flex;align-items:flex-start;gap:0;padding:4px;max-width:100%;min-width:0}
+#bj-reading .br-strip .br-icon{width:32px;position:sticky;top:4px}
+#bj-reading .br-strip .br-icon svg{width:15px;height:15px}
+#bj-reading .br-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;margin:0 6px;min-height:36px;padding:6px 0}
+#bj-reading .br-voice{color:var(--key);position:sticky;top:4px;flex:none;min-width:32px;height:36px;display:flex;align-items:center;justify-content:center;gap:4px}
+#bj-reading .br-voice span{font-size:11px;padding-right:3px}
+#bj-reading .br-voice .br-scope{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#bj-reading .br-voice:focus-within{outline:1px solid var(--key);outline-offset:-2px;border-radius:8px}
+#bj-reading .br-head .br-scope{color:var(--key);font-size:12px;min-height:34px;padding:0 4px;margin-left:10px;appearance:auto}
+#bj-reading.br-settings{width:344px;padding:10px 20px 0;border-radius:19px;box-shadow:0 12px 48px #13121726,0 2px 9px #1312170b;scroll-padding-block:44px 60px}
+#bj-reading.br-settings>.br-head{margin:0 -9px 1px 0}
+#bj-reading.br-settings .br-title{font-size:15px;color:var(--ink);font-weight:650;letter-spacing:-.03em}
+#bj-reading.br-settings>.br-original{margin:0 0 4px;max-height:3em}
+#bj-reading .br-tabs{display:flex;align-items:center;gap:clamp(14px,5vw,23px);margin-bottom:6px}
+#bj-reading .br-tabs button{display:flex;position:relative;min-height:37px;font-size:12.5px;color:var(--quiet);font-weight:450}
+#bj-reading .br-tabs button[aria-pressed=true]{font-weight:650;color:var(--key)}
+#bj-reading .br-tabs button[aria-pressed=true]:after{position:absolute;content:'';bottom:0;height:2px;left:0;right:0;background:currentColor;border-radius:2px}
+#bj-reading .br-page{display:flex;flex-direction:column;gap:2px;padding:3px 0 0;min-width:0}
+#bj-reading .br-page label{display:flex;align-items:center;gap:10px;color:var(--ink);font:inherit;font-size:12.5px;line-height:1.5;margin:0;min-width:0;min-height:35px}
+#bj-reading .br-page label>span{min-width:60px;flex-shrink:0}
+#bj-reading .br-page label:has(input[type=checkbox]){cursor:pointer;justify-content:space-between}
+#bj-reading .br-page input[type=checkbox]{order:1;flex:none;width:30px;height:17px;border-radius:16px;background:color-mix(in srgb,var(--ink) 22%,var(--paper));position:relative}
+#bj-reading .br-page input[type=checkbox]:checked{background:var(--accent)}
+#bj-reading .br-page input[type=checkbox]::before{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;background:#fff;box-shadow:0 1px 2px #0002;border-radius:50%}
+#bj-reading .br-page input[type=checkbox]:checked::before{transform:translateX(13px)}
+#bj-reading .br-page label select{flex:1;width:0;min-height:35px;font-size:12.5px;color:var(--key);text-align:end;text-align-last:right;text-overflow:ellipsis;padding-right:18px}
+#bj-reading .br-page label:has(>select){position:relative}
+#bj-reading .br-page label:has(>select):after{content:'';position:absolute;right:3px;top:calc(50% - 5px);width:6px;height:6px;border:solid var(--quiet);border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+#bj-reading option{color:var(--ink);background:var(--paper)}
+#bj-reading input[type=text]{width:100%;font:inherit;color:var(--ink);font-size:13px;line-height:1.45;min-height:33px;border-bottom:1px solid var(--edge);user-select:text;-webkit-user-select:text;padding:3px 2px}
+#bj-reading input[type=text]:focus{outline:none;border-color:var(--key)}
+#bj-reading input[type=text]::placeholder{color:var(--quiet);font-size:12px;opacity:.84}
+#bj-reading .br-page label input[type=text]{flex:1;width:0}
+#bj-reading .br-page .br-symbols{display:grid;grid-template-columns:minmax(68px,1fr) .85fr 8px .85fr;align-items:center;gap:8px;font-size:12.5px}
+#bj-reading .br-symbols input{text-align:center}
+#bj-reading .br-symbols small{color:var(--quiet)}
+#bj-reading .br-sub{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:10px;font-weight:600;font-size:13px}
+#bj-reading .br-link{color:var(--key);font-weight:500;font-size:12px;padding:0 1px;min-height:32px}
+#bj-reading .br-line{display:flex;align-items:center;gap:10px;min-width:0}
+#bj-reading .br-line label{flex:1}
+#bj-reading .br-sample{padding:8px 0 6px;text-align:center;font-size:13px;line-height:1.8;word-break:keep-all}
+#bj-reading .br-sample span{color:inherit;padding:2px 1px;border-radius:3px}
+#bj-reading .br-palette{display:flex;align-items:center;justify-content:space-between;gap:1px}
+#bj-reading .br-palette button,#bj-reading .br-custom{position:relative;display:grid;place-items:center;width:36px;min-width:0;height:36px;padding:0}
+#bj-reading .br-palette button::before,#bj-reading .br-custom::before{content:'';width:21px;height:21px;border-radius:50%;background:currentColor}
+#bj-reading .br-palette button[aria-pressed=true]::after{content:'';width:4px;height:9px;position:absolute;top:11px;left:calc(50% - 3px);transform:rotate(43deg);border:solid #312d2a;border-width:0 1.6px 1.6px 0}
+#bj-reading .br-custom::before{background:conic-gradient(#fe7e80,#f6cf73,#72d6ae,#76baf6,#b39cf2,#fe7e80);mask:radial-gradient(circle,transparent 49%,black 51%)}
+#bj-reading .br-custom svg{width:11px;height:11px;position:absolute}
+#bj-reading input[type=color]{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+#bj-reading .br-custom:focus-within{outline:1px solid var(--accent);border-radius:100%}
+#bj-reading input[type=range]{width:0;height:32px;flex:1;background:linear-gradient(to right,var(--accent) var(--pct,0%),var(--edge) var(--pct,0%)) center /100% 3px no-repeat}
+#bj-reading input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent)}
+#bj-reading input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:none;background:var(--accent)}
+#bj-reading output{font-size:12px;min-width:34px;text-align:end;color:var(--key);font-variant-numeric:tabular-nums}
+#bj-reading.br-settings>.br-actions{position:sticky;bottom:0;padding:4px 0 10px;margin:0 -4px 0 0;background:var(--paper);z-index:2}
+#bj-reading .br-models{max-height:150px;overflow:auto;overscroll-behavior:contain}
+#bj-reading .br-models button{display:block;width:100%;text-align:left;white-space:normal;font-size:12.5px;padding:8px 2px;overflow-wrap:anywhere}
+#bj-reading .br-models button:hover{color:var(--accent)}
+#bj-reading .br-models small{display:block;color:var(--quiet);font-size:11px}
+#bj-reading .br-demo{display:flex;align-items:center;justify-content:center;min-height:76px;margin:6px 0}
+#bj-reading .br-demo .br-strip{width:100%;border-radius:12px;box-shadow:0 3px 15px #12131414,0 1px 4px #1213140c;background:var(--paper);pointer-events:none}
+#bj-reading .br-demo .br-icon,#bj-reading .br-demo .br-voice{position:static}
+@media(max-width:350px){#bj-reading.br-settings{padding-inline:15px}#bj-reading .br-page .br-symbols{gap:6px}#bj-reading .br-tabs button{font-size:12px}}
+#bj-reading .br-demo .br-icon{display:grid;place-items:center}
 `
 
 const glyph={
+  add:'M5 12h14M12 5v14', check:'m4.5 12 5 5 10-10',
   read:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',
   options:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   close:'M6 6l12 12M18 6 6 18', back:'m14.5 5-7 7 7 7'
@@ -445,6 +475,11 @@ function settingsOf(obj){
   const str=k=>typeof obj?.[k]==='string'?obj[k].trim():''
   return {profile:str('profile'),provider:str('provider'),model:str('model'),auto:obj?.auto===true,
     lang:Object.hasOwn(LANG,obj?.lang)?obj.lang:'auto',unit:UNITS.some(([k])=>obj?.unit===k)?obj.unit:'sentence',
+    size:Number.isFinite(obj?.size)?Math.min(20,Math.max(11,Math.round(obj.size))):14,
+    position:['top','below'].includes(obj?.position)?obj.position:'above',
+    layout:['original','reading'].includes(obj?.layout)?obj.layout:'solo',
+    align:['center','right'].includes(obj?.align)?obj.align:'left',
+    source:obj?.source===true,scope:obj?.scope===true,
     only:obj?.only===true,start:markValue(obj?.start),end:markValue(obj?.end),
     color:/^#[a-fA-F0-9]{6}$/.test(str('color'))?str('color').toUpperCase():DEFAULT_COLOR,
     opacity:Number.isFinite(obj?.opacity)?Math.min(100,Math.max(0,Math.round(obj.opacity))):DEFAULT_OPACITY}
@@ -537,35 +572,64 @@ export function setup(ctx){
     if(!valid(current)){close();return}
     const view=window.visualViewport,left=view?.offsetLeft||0,top=view?.offsetTop||0
     const w=view?.width||window.innerWidth,h=view?.height||window.innerHeight
+    const editing=current.editing,margin=12,topEdge=top+margin,bottomEdge=top+h-margin
+    const popup=box.className==='br-pop'
     box.hidden=false
-    box.style.minWidth=Math.min(238,w-24)+'px'
-    box.style.maxWidth=Math.min(current.editing?370:360,w-24)+'px'
-    box.style.maxHeight=Math.max(72,h-32)+'px'
-    const W=box.offsetWidth,H=box.offsetHeight
-    let x=left+(w-W)/2,y=top+(h-H)/2
-    if(!current.editing){
+    box.style.minWidth=Math.min(popup?158:214,w-2*margin)+'px'
+    box.style.maxWidth=Math.min(editing?344:354,w-2*margin)+'px'
+    box.style.maxHeight=Math.max(64,h-2*margin)+'px'
+    let W=box.offsetWidth,H=box.offsetHeight,x=left+(w-W)/2,y=top+(h-H)/2
+    if(!editing){
       const {r,selection}=current
-      let high=r.top,low=r.bottom
+      let high=r.top,low=r.bottom,start=r.left,end=r.right
       for(const range of selection.ranges)for(const rect of range.getClientRects()){
         if(!rect.width)continue
         high=Math.min(high,rect.top);low=Math.max(low,rect.bottom)
+        start=Math.min(start,rect.left);end=Math.max(end,rect.right)
       }
-      x=current.x-W/2
-      const below=low+10,above=high-H-10
-      y=below+H<=top+h-12?below:above>=top+12?above:r.bottom+H+22<=top+h?r.bottom+10:r.top-H-10
+      // Use the whole highlight where possible, then the tapped line in a very long paragraph.
+      const input=document.querySelector?.('[data-component="ChatView"] [data-component="InputArea"]')
+      const inputTop=input?.getBoundingClientRect?.().top
+      const floor=inputTop>r.bottom+10&&inputTop<bottomEdge?inputTop-6:bottomEdge
+      const gap=9
+      if(prefs.position==='top'){
+        y=topEdge
+        box.style.maxHeight=Math.max(72,floor-topEdge)+'px'
+      }else{
+        const mid=Number.isFinite(start+end)?(start+end)/2:current.x
+        const upper=high-gap-topEdge,lower=floor-low-gap
+        const above=prefs.position==='above'
+        const want=above?upper:lower,other=above?lower:upper
+        let up=above
+        if(want<Math.min(H,78)&&other>want)up=!above
+        if(Math.max(upper,lower)<Math.min(H,78)){
+          high=r.top;low=r.bottom
+          if((up?high-gap-topEdge:floor-low-gap)<Math.min(H,78))up=high-topEdge>=floor-low
+        }
+        const available=up?high-gap-topEdge:floor-low-gap
+        if(available>=52&&H>available){
+          box.style.maxHeight=Math.floor(available)+'px'
+          H=box.offsetHeight;W=box.offsetWidth
+        }
+        x=mid-W/2
+        y=up?high-H-gap:low+gap
+      }
     }
-    box.style.left=Math.round(Math.max(left+12,Math.min(left+w-12-W,x)))+'px'
-    box.style.top=Math.round(Math.max(top+12,Math.min(top+h-12-H,y)))+'px'
+    box.style.left=Math.round(Math.max(left+margin,Math.min(left+w-margin-W,x)))+'px'
+    box.style.top=Math.round(Math.max(topEdge,Math.min(bottomEdge-H,y)))+'px'
+  }
+  function scopePicker(item){
+    const scope=picker('읽을 범위',UNITS,item.unit)
+    scope.className='br-scope'
+    scope.onchange=()=>{item.unit=scope.value;lookup(item)}
+    return scope
   }
   function frame(item,editing=false){
     item.editing=editing;box.className=editing?'br-settings':''
     const head=make('div','head'),title=make('div','title')
     title.append(icon('read'),document.createTextNode(editing?'독음 설정':'한글 발음'));head.append(title)
     if(!editing){
-      const scope=picker('읽을 범위',UNITS,item.unit)
-      scope.className='br-scope'
-      scope.onchange=()=>{item.unit=scope.value;lookup(item)}
-      head.append(scope,button('독음 설정',()=>optionsView(item,'text'),'icon','options'))
+      head.append(scopePicker(item),button('독음 설정',()=>optionsView(item,'text'),'icon','options'))
     }else if(item.previous)head.append(button('돌아가기',()=>{
       item.step++;highlight.paint(item.selection,prefs,item.shadow);item.previous()
     },'icon','back'))
@@ -576,12 +640,39 @@ export function setup(ctx){
       return original
     }
   }
+  function strip(config,item,text,value,source){
+    const body=make('div','strip'),voice=make('div','voice'),copy=make('div','copy')
+    voice.append(icon('read'))
+    if(config.scope)voice.append(make('span','',UNITS.find(x=>x[0]===(item?.unit||config.unit))[1]))
+    if(item){
+      const pick=scopePicker(item)
+      pick.title='읽을 범위 변경';voice.append(pick)
+    }
+    copy.style.textAlign=config.align
+    const original=make('div','original',text);original.dir='auto'
+    const line=make('div','result',value)
+    line.style.fontSize=config.size+'px'
+    if(item)line.setAttribute('role','status')
+    const by=make('div','source',source);by.hidden=!config.source
+    if(config.layout==='original')copy.append(original)
+    copy.append(line)
+    if(config.layout==='reading')copy.append(original)
+    copy.append(by);body.append(voice,copy)
+    if(item){
+      body.append(button('독음 설정',()=>optionsView(item,'text'),'icon','options'),button('닫기',close,'icon','close'))
+    }else{
+      for(const id of ['options','close']){
+        const stub=make('span','icon');stub.append(icon(id));body.append(stub)
+      }
+    }
+    return body
+  }
   function result(item,value,source){
     if(!valid(item))return
     item.previous=()=>result(item,value,source)
-    frame(item)
-    const line=make('div','result',value);line.setAttribute('role','status')
-    box.append(line,make('div','source',source));place()
+    item.editing=false;box.className='br-pop'
+    box.replaceChildren(strip(prefs,item,item.selection.text,value,source))
+    box.scrollTop=0;place()
   }
   function failure(item,reason){
     if(!valid(item))return
@@ -608,27 +699,29 @@ export function setup(ctx){
     const original=frame(item,true)
     const tabs=make('div','tabs'),textPage=make('div','page'),modelPage=make('div','page')
     let modelOpened=false
-    const textTab=button('대사와 표시',()=>show('text')),modelTab=button('독음 모델',()=>show('model'))
+    const outputPage=make('div','page')
+    const textTab=button('대사와 표시',()=>show('text')),outputTab=button('결과창',()=>show('output')),modelTab=button('독음 모델',()=>show('model'))
     function show(which){
       if(which==='model')modelOpened=true
       if(go)go.hidden=which!=='model'||!chosen()
       textPage.hidden=which!=='text';modelPage.hidden=which!=='model'
+      outputPage.hidden=which!=='output';outputTab.setAttribute('aria-pressed',String(!outputPage.hidden))
       textTab.setAttribute('aria-pressed',String(!textPage.hidden));modelTab.setAttribute('aria-pressed',String(!modelPage.hidden))
       box.scrollTop=0;place()
     }
-    tabs.append(textTab,modelTab)
+    tabs.append(textTab,outputTab,modelTab)
     const warn=make('div','warn');warn.setAttribute('role','alert');warn.hidden=true
     const actions=make('div','actions')
-    box.append(tabs,textPage,modelPage,warn,actions)
+    box.append(tabs,textPage,outputPage,modelPage,warn,actions)
     const unit=picker('기본 범위',UNITS,draft.unit)
     textPage.append(row('기본 범위',unit))
     const only=checkRow(textPage,'기호가 있는 대사만 읽기',draft.only)
     const symbols=make('div','symbols')
-    const a=field('추가 시작 기호',draft.start,'추가 시작 기호'),b=field('추가 끝 기호',draft.end,'끝 기호 (선택)')
-    a.maxLength=b.maxLength=16;symbols.append(a,b)
+    const a=field('추가 시작 기호',draft.start,'시작'),b=field('추가 끝 기호',draft.end,'끝 (선택)')
+    a.maxLength=b.maxLength=16;symbols.append(make('span','','추가 기호'),a,make('small','','–'),b)
     const pair=item.room||roomPair()
-    const notice='따옴표, 「 」, 『 』'+(pair[0]&&!PAIRS.some(([s,e])=>s===pair[0]&&e===pair[1])?', 별지의 '+pair.join(' '):'')+' 등을 자동 인식해요. 시작 기호만 추가하면 그 줄 끝까지 읽어요.'
-    textPage.append(make('div','note',notice),symbols)
+    const notice='따옴표와 「 」, 『 』'+(pair[0]&&!PAIRS.some(([s,e])=>s===pair[0]&&e===pair[1])?', 별지의 '+pair.join(' '):'')+'는 자동 인식해요. 끝 기호를 비우면 줄 끝까지 읽어요.'
+    textPage.append(symbols,make('div','note',notice))
     const section=make('div','sub','하이라이트')
     const color=make('input');color.type='color';color.value=draft.color;color.setAttribute('aria-label','직접 색상 선택')
     const alpha=make('input');alpha.type='range';alpha.min='0';alpha.max='100';alpha.step='1';alpha.value=String(draft.opacity)
@@ -637,17 +730,39 @@ export function setup(ctx){
     const palette=make('div','palette'),swatches=[]
     for(const [hex,name] of [['#F2BD55','꿀색'],['#F18D9D','분홍'],['#AF99EF','보라'],['#73AEF5','파랑'],['#54C9B4','민트'],['#99C875','연두']]){
       const sw=button('',()=>{color.value=hex;preview()})
-      sw.style.backgroundColor=hex;sw.title=name;sw.setAttribute('aria-label',name);palette.append(sw);swatches.push([sw,hex])
+      sw.style.color=hex;sw.title=name;sw.setAttribute('aria-label',name);palette.append(sw);swatches.push([sw,hex])
     }
-    palette.append(color)
+    const custom=make('span','custom')
+    custom.append(icon('add'),color);palette.append(custom)
     const opacityRow=row('불투명도',alpha);opacityRow.append(value)
     const sample=make('div','sample');sample.setAttribute('aria-label','하이라이트 표시 예시')
     textPage.append(section,palette,opacityRow,sample)
+    const demo=make('div','demo');demo.setAttribute('aria-label','독음 결과 미리보기')
+    const layout=picker('내용 순서',[['solo','독음만'],['original','원문 → 독음'],['reading','독음 → 원문']],draft.layout)
+    const position=picker('표시 위치',[['above','대사 위'],['below','대사 아래'],['top','화면 상단']],draft.position)
+    const align=picker('글자 정렬',[['left','왼쪽'],['center','가운데'],['right','오른쪽']],draft.align)
+    const size=make('input');size.type='range';size.min='11';size.max='20';size.step='1';size.value=String(draft.size)
+    const measure=make('output'),fontRow=row('글자 크기',size);fontRow.append(measure)
+    outputPage.append(demo,row('표시 위치',position),row('내용 순서',layout),row('글자 정렬',align),fontRow)
+    const source=checkRow(outputPage,'독음 출처 표시',draft.source)
+    const scope=checkRow(outputPage,'읽을 범위 이름 표시',draft.scope)
+    outputPage.append(make('div','note','결과창의 파형을 누르면 읽을 범위를 바꿀 수 있어요.'))
+    function previewOutput(){
+      Object.assign(draft,{layout:layout.value,position:position.value,align:align.value,
+        size:Number(size.value),scope:scope.checked,source:source.checked})
+      measure.textContent=draft.size+'px'
+      size.style.setProperty?.('--pct',((draft.size-11)*100/9)+'%')
+      const example=draft.unit==='paragraph'?['Stay here. I’ll be back.','스테이 히어. 아일 비 백.']:draft.unit==='word'?['Stay','스테이']:['Stay here.','스테이 히어.']
+      demo.replaceChildren(strip(draft,null,example[0],example[1],'기기에서 읽음'))
+    }
+    size.oninput=layout.onchange=position.onchange=align.onchange=scope.onchange=source.onchange=previewOutput
     let candidate=null,rangeKey=''
     function preview(){
       draft.unit=unit.value;draft.only=only.checked;draft.start=markValue(a.value);draft.end=markValue(b.value)
       draft.color=color.value.toUpperCase();draft.opacity=Number(alpha.value)
       value.textContent=draft.opacity+'%'
+      alpha.style.setProperty?.('--pct',draft.opacity+'%')
+      previewOutput()
       for(const [sw,hex] of swatches)sw.setAttribute('aria-pressed',String(draft.color===hex))
       const mark=make('span','',draft.unit==='paragraph'?'Stay here. I’ll be back.':draft.unit==='sentence'?'Stay here.':'Stay')
       mark.style.backgroundColor=tint(draft)
@@ -697,6 +812,7 @@ export function setup(ctx){
       item.unit=next.unit;lookup(item,true)
     }
     const saveBtn=button('저장',()=>apply(false),item.card?'':'main')
+    saveBtn.append(icon('check'))
     const go=item.card?button('저장 후 조회',()=>apply(true),'main'):null
     if(go)go.hidden=true
     actions.append(saveBtn);if(go)actions.append(go)
@@ -872,12 +988,13 @@ export function setup(ctx){
   })
   listen(window,'scroll',e=>{
     if(inside(e))return
-    if(current?.editing&&document.activeElement&&box.contains(document.activeElement))return
+    if(current?.editing)return
     dismiss()
   })
   const resize=()=>{if(current?.editing){place();return}dismiss()}
   listen(window,'resize',resize)
   listen(window.visualViewport,'resize',resize)
+  listen(window.visualViewport,'scroll',()=>{if(current?.editing)place()})
   listen(window,'popstate',dismiss)
   listen(window,'pagehide',dismiss)
   listen(document,'visibilitychange',()=>{if(document.hidden)dismiss()})
