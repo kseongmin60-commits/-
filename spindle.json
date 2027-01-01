@@ -1,11 +1,11 @@
 {
-  "version": "5.35.3",
+  "version": "5.37.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "월드북 간편 관리에서 채팅방별 연결과 발동 조건을 확인하고 항목을 추가하거나 편집할 수 있어요.",
+  "description": "월드북 간편 관리에서 항목별 우선순위, 삽입 위치와 깊이를 설정하고 키워드 발동 조건을 확인할 수 있어요.",
   "permissions": [
     "chats",
     "characters"

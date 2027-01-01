@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.35.3. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.37.0. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -372,7 +372,7 @@ html[bj-reader] [data-message-id]>[class*=bubble]>.bj53-more{
  margin:0 -3px 0 auto!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;color:var(--b5-quiet)!important;touch-action:manipulation
 }
 html[bj-reader] [data-message-id]>[class*=bubble]>.bj53-more svg{width:10px!important;height:10px!important;stroke-width:3.5;pointer-events:none}
-html[bj-reader] [data-message-id] .bj53-more:is(:active,:focus-visible){color:var(--b5-hot)!important}
+html[bj-reader] [data-message-id] :is(.bj53-more,.bj102-regen):is(:active,:focus-visible){color:var(--b5-hot)!important}
 html[bj-reader] [data-component=BubbleMessage] > [class*=bubble]>.bj53-more{margin-right:7px!important;margin-bottom:3px!important}
 html[bj-reader] [data-message-id] [data-component=SwipeControls]{
  display:flex!important;justify-content:flex-end!important;align-items:center!important;align-self:flex-end!important;
@@ -1279,7 +1279,7 @@ html[bj-reader] [data-message-id][data-part=character] .bj67-line{
 }
 html[bj-reader] [data-component=BubbleMessage] .bj67-line{padding-inline:8px}
 html[bj-reader] .bj67-line .bj67-data{font:inherit!important;letter-spacing:-.01em;white-space:nowrap;color:inherit!important;margin-right:5.8px}
-html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money){
+html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money,.bj102-regen){
  display:grid!important;place-items:center!important;position:relative;flex:0 0 25px!important;box-sizing:border-box!important;
  width:25px!important;height:32px!important;min-width:0!important;min-height:0!important;margin:0!important;
  border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;
@@ -1288,11 +1288,12 @@ html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money){
 html[bj-reader] .bj67-line > button.bj67-money{color:color-mix(in srgb,var(--b5-ink) 35%,#bd804e)!important}
 html[bj-reader][data-theme-mode=dark] .bj67-line > button.bj67-money{color:#f1bd89!important}
 html[bj-reader] .bj67-line > button.bj53-more{margin-right:-1.5px!important}
-html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money):is(:active,[aria-expanded=true]){background:var(--bj-tint)!important}
-html[bj-reader] .bj67-line button:is(.bj53-more,.bj67-money):after{content:'';position:absolute;inset:-4px 0;pointer-events:auto}
+html[bj-reader] .bj67-line > button:is(.bj53-more,.bj67-money,.bj102-regen):is(:active,[aria-expanded=true]){background:var(--bj-tint)!important}
+html[bj-reader] .bj67-line button:is(.bj53-more,.bj67-money,.bj102-regen):after{content:'';position:absolute;inset:-4px 0;pointer-events:auto}
 html[bj-reader] .bj67-line > button.bj67-money:after{left:-8px}
 html[bj-reader] .bj67-line > button.bj53-more:after{right:-8px}
 html[bj-reader] .bj67-line > button.bj53-more svg{width:16px!important;height:16px!important;stroke-width:3.4!important}
+html[bj-reader] .bj67-line > button.bj102-regen svg{width:16px!important;height:16px!important;stroke-width:1.8!important;pointer-events:none}
 html[bj-reader] .bj67-line > button.bj67-money svg{width:17.1px!important;height:17.1px!important;stroke-width:1.35!important}
 html[bj-reader] [data-message-id]:has(.bj67-line) [data-spindle-mount=message_footer] [data-lv-receipt],
 html[bj-reader] [data-message-id]:has(.bj67-line) .lv-receipt-bridge{display:none!important}
@@ -2446,7 +2447,15 @@ dialog.bj98::backdrop{background:#0c101962}
 .bj98 .w-room{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;text-align:left;width:100%;padding:12px 14px}
 .bj98 .w-room strong{font-size:16px;grid-column:1}
 .bj98 .w-room span{grid-column:2;grid-row:1/3;color:var(--accent);font-size:13px}
-.bj98 :is(input:not([type=checkbox]),textarea){display:block;box-sizing:border-box;font:400 16px/1.55 var(--by4-f,system-ui);background:var(--paper);color:inherit;width:100%;padding:10px 12px;border:1px solid var(--stroke);border-radius:12px;margin-top:5px}
+.bj98 :is(input:not([type=checkbox]),textarea,select){display:block;box-sizing:border-box;font:400 16px/1.55 var(--by4-f,system-ui);background:var(--paper);color:inherit;width:100%;padding:10px 12px;border:1px solid var(--stroke);border-radius:12px;margin-top:5px}
+.bj98 .w-place{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.bj98 .w-place label{flex:1 1 68px}
+.bj98 .w-place label.w-position{flex:3 1 134px}
+.bj98 .w-place :is(input,select){height:45px;padding:7px 8px}
+.bj98 .w-place select{cursor:pointer;text-overflow:ellipsis}
+.bj98 .w-insert>*+*{margin-top:8px}
+.bj98 .w-insert .w-note{line-height:1.55}
+.bj98 .w-placement-summary{margin:4px 0 0;font-variant-numeric:tabular-nums}
 .bj98 input.w-search{margin:14px 0 10px}
 .bj98 textarea{height:175px;resize:vertical;touch-action:auto;user-select:text}
 .bj98 label{display:block;font-weight:600}
@@ -2496,21 +2505,13 @@ dialog.bj98.w-big{inset:var(--editor-top,0px) 0 auto;margin:0;width:100%;max-wid
 .bj98.w-big .w-content{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:6px}
 .bj98.w-big .w-content textarea{grid-column:1/-1;width:100%;height:100%;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain}
 .bj98.w-big .w-content button{margin:0}
-.bj98 .w99-name{display:block;font-size:16px;margin:4px 0 6px}
-.bj98 .w99-hit{display:inline-block;font-size:13px;font-weight:600;background:var(--wash);border-radius:8px;padding:5px 9px;margin:3px 5px 3px 0}
-.bj98 .w99-body{white-space:pre-wrap;line-height:1.65;font-size:14px;margin-top:9px;user-select:text}
-.bj98 article details{margin-top:10px}
-.bj98 button.w100-edit,.bj98 button.w100-go{display:block;position:relative;width:100%;text-align:left;background:none;padding:2px 28px 2px 0;border-radius:5px;font-weight:400}
-.bj98 button.w100-go{padding:6px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
-.bj98 .w100-edit svg{position:absolute;right:1px;top:4px;width:17px;height:17px;color:var(--soft)}
+.bj100-link svg{width:16px;height:16px;vertical-align:middle;margin-right:7px}
+.bj98 button.w100-go{position:relative;width:100%;text-align:left;background:none;padding:6px 0;border-radius:5px;font-weight:400;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
 [bj100-target]{outline:2px solid var(--bj-mid,currentColor)!important;outline-offset:-2px;border-radius:10px}
 #bj52-rails .bj101-bookmark{position:fixed;top:calc(var(--b5-top,0px) + 5px);right:max(7px,env(safe-area-inset-right,0px));width:40px;height:40px;pointer-events:auto;display:grid;place-items:center;padding:0;border:0;cursor:pointer;color:var(--b5-ink,CanvasText);background:transparent;touch-action:manipulation;-webkit-app-region:no-drag}
 #bj52-rails .bj101-bookmark svg{box-sizing:content-box;width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;border-radius:50%;padding:7px;background:color-mix(in srgb,var(--b5-bg,Canvas) 92%,transparent);box-shadow:0 1px 5px #0001}
 #bj52-rails .bj101-bookmark:active svg{background:var(--bj-tint)}
 html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
-#bj52-rails .bj101-sending{position:fixed;box-sizing:border-box;background:var(--b5-bg,Canvas);color:var(--b5-ink,CanvasText);font:400 15px/1.55 var(--by4-f,system-ui,sans-serif);box-shadow:0 3px 18px #0002;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:15px 15px 4px 15px;padding:9px 14px;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere}
-#bj52-rails .bj101-sending span{font-size:12px;opacity:.75}
-#bj52-rails .bj101-sending div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 `
   const added=new Set()
   function mount(parent,cls,name,fn,first=false){
@@ -4874,19 +4875,51 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     scroller.append(label,switches,preset)
   }
 
+  const swipeControls56=card=>q(':scope > [class*=bubble] > [data-component=SwipeControls]',card)
+  const readingReply102=card=>card?.dataset.part==='character'&&!card.matches('[class*=selectMode]')&&!q('[data-component=MessageEditArea],textarea[name=message-edit-content]',card)
+  // The host's next button creates a new variant only at the end of the
+  // latest reply. The composer regenerate command would delete the reply.
+  function regenTarget102(control){
+    if(!control)return null
+    const count=q(':scope > span',control)?.textContent||''
+    if(!/^\s*(\d+)\s*\/\s*\1\s*$/.test(count))return null
+    const next=q(':scope > span + button',control)
+    return liveBtn(next)?next:null
+  }
+  function syncRegen102(card,control){
+    const line=q('.bj67-line',card)
+    if(!line)return
+    const old=q('.bj102-regen',line)
+    const id=card.dataset.messageId
+    if(card.dataset.part!=='character'||!regenTarget102(control)){old?.remove();return}
+    if(old&&old.dataset.forMessage===id)return
+    old?.remove()
+    const key=iconKey('bj56Cache','응답 재생성',e=>{
+      e.stopPropagation()
+      if(!key.isConnected||!canRead()||card.dataset.messageId!==id||!readingReply102(card))return
+      regenTarget102(swipeControls56(card))?.click()
+    },'bj102-regen')
+    key.dataset.forMessage=id
+    line.insertBefore(key,q('.bj53-more',line))
+  }
   // Each live counter is observed independently. Streaming prose never triggers
   // a scan of the conversation, and detached rows need no global references.
   const counterWatch56=new WeakMap()
   function trackSwipe56(card){
-    const control=q(':scope > [class*=bubble] > [data-component=SwipeControls]',card)
+    const control=swipeControls56(card)
+    syncRegen102(card,control)
     if(!control||counterWatch56.has(control))return
     const mark=()=>{
       const count=q(':scope > span',control)?.textContent||''
       control.toggleAttribute('bj56-one',/^\s*1\s*\/\s*1\s*$/.test(count))
     }
     mark()
-    const watch=new MutationObserver(mark)
-    watch.observe(control,{subtree:true,childList:true,characterData:true})
+    const watch=new MutationObserver(()=>{
+      if(!alive||!card.isConnected||!card.contains(control))return
+      mark()
+      syncRegen102(card,control)
+    })
+    watch.observe(control,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','aria-disabled']})
     counterWatch56.set(control,watch)
   }
   function clearCounters56(){
@@ -5044,7 +5077,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.35.3'))
+    if(side==='right')heading.append(node('span','bj61-version','5.37.0'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5207,10 +5240,10 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const status=(t,error=false)=>{setText(feedback,t);feedback.toggleAttribute('data-error',error)}
     line.append(input,save)
     const world98=button('월드북 연결 및 항목 관리  ›',()=>openBooks98(),'bj98-banner')
-    const live99=button('월드북 주입 내역  ›',inspect99,'bj98-banner')
-    live99.id='bj99-link'
-    scroller.append(identity,live99,world98,label,line,feedback,retry)
-    paint99()
+    const marks=button('대화 북마크  ›',openMarks100,'bj98-banner bj100-link')
+    marks.prepend(icon('bj100mark'))
+    marks.setAttribute('aria-haspopup','dialog')
+    scroller.append(identity,marks,world98,label,line,feedback,retry)
     let initial='',saving=false
     const validate=()=>{save.disabled=saving||input.disabled||!input.value.trim()||input.value.trim()===initial}
     input.addEventListener('input',()=>{status('');validate()})
@@ -5265,12 +5298,12 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
   const recent92=new Map(), previous92=window.fetch
   // The composer may retain the old persona bindings until the next chat load.
   // Merge only confirmed overrides for this room/persona into generation requests.
+  // Keep a newly rendered message above the composer, without drawing a second copy.
   let pending101=null
   function clear101(p=pending101){
     if(!p||p!==pending101)return
     pending101=null
     clearTimeout(p.timer);clearTimeout(p.fallback);p.watch?.disconnect()
-    p.el.remove()
     window.removeEventListener('wheel',p.manual,true)
     window.removeEventListener('touchmove',p.manual,true)
   }
@@ -5286,10 +5319,6 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       }
       return
     }
-    const rect=p.area.getBoundingClientRect()
-    const v=window.visualViewport
-    const bottom=Math.min(rect.top>0?rect.top:innerHeight-68,v?v.offsetTop+v.height:innerHeight)
-    Object.assign(p.el.style,{bottom:Math.max(0,innerHeight-bottom)+6+'px',right:Math.max(8,innerWidth-rect.right+10)+'px',maxWidth:Math.max(130,Math.min(480,rect.width-24))+'px'})
   }
   function begin101(input,init){
     if(!alive||!isChat()||hash()||init?.method!=='POST'||typeof init.body!=='string')return
@@ -5299,23 +5328,16 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     if(!area)return
     const data=JSON.parse(init.body)
     if(data?.is_user!==true||typeof data.content!=='string'||!data.content.trim())return
-    const draft=q('textarea[name=chat-message]',area)?.value.trim()
-    const preview=draft&&data.content.startsWith(draft)?draft:data.content
     clear101()
-    const el=node('div','bj101-sending'),label=node('span','','전송 중…')
-    el.setAttribute('role','status')
-    el.append(label,node('div','',preview.slice(0,600)+(preview.length>600?'…':'')))
-    const p=pending101={room,el,label,area,view,moved:false,text:data.content}
+    const p=pending101={room,area,view,moved:false,text:data.content}
     p.manual=()=>{p.moved=true}
     for(const k of ['wheel','touchmove'])window.addEventListener(k,p.manual,{capture:true,passive:true})
     p.timer=setTimeout(()=>clear101(p),60000)
-    rails.append(el)
-    check101(p)
     return p
   }
   function sent101(p,m){
     if(!p||p!==pending101||p.mid||m?.chat_id&&m.chat_id!==p.room||!validId(m?.id))return
-    p.mid=m.id;setText(p.label,'저장됨 · 화면에 표시 중')
+    p.mid=m.id
     p.watch=new MutationObserver(()=>check101(p))
     p.watch.observe(p.view,{subtree:true,childList:true,attributes:true,attributeFilter:['data-message-id','data-part']})
     p.fallback=setTimeout(()=>clear101(p),4000)
@@ -8998,11 +9020,10 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     pendingMessages53=false
     for(const card of rows){
       if(!card.isConnected)continue
-      trackSwipe56(card)
       const footer=q(':scope > [class*=bubble]',card)||q('[data-spindle-mount=message_footer]',card)?.parentElement
       let more=q('.bj53-more',card)
       let line=q('.bj67-line',card)
-      const display=card.dataset.part==='character'&&!card.matches('[class*=selectMode]')&&!q('[data-component=MessageEditArea],textarea[name=message-edit-content]',card)
+      const display=readingReply102(card)
       const reply=footer&&display
       if(!display&&seen69.has(card))cards69(card,false)
       if(!footer&&display)queueInfo67(card)
@@ -9023,6 +9044,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         if(footer.lastElementChild!==line)footer.append(line)
         queueInfo67(card)
       }else if(more&&footer.lastElementChild!==more)footer.append(more)
+      trackSwipe56(card)
     }
     changedRows53.clear()
   }
@@ -9037,7 +9059,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const native=msgButtons53(card)
     if(!native.length)return
     menuMark100(card,list,id)
-    const swipes=q(':scope > [class*=bubble] > [data-component=SwipeControls]',card)
+    const swipes=swipeControls56(card)
     const nav=new Map()
     if(swipes&&!swipes.getClientRects().length){
       const [prev,next]=all(':scope > button',swipes)
@@ -9299,7 +9321,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       if(room)restoreSize(currentId())
       clearTimeout(editorTimer)
       peekOff();endFloat();unmountChips()
-      gesture=null;pendingName=null;selectedName=selectedId=''
+      gesture=null;swipe102=null;pendingName=null;selectedName=selectedId=''
       finish78()
       recent92.clear()
       roomKey=room
@@ -9330,6 +9352,39 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     person.b.setAttribute('aria-expanded',String(popupId==='addons'||popupId==='persona'))
   }
 
+  // Lumiverse commits on touchend using the last touchmove, not the lift
+  // point. Only intercept a leftward drag that would open regeneration.
+  let swipe102=null
+  function guardSwipe102(e){
+    if(e.type==='touchstart'){
+      swipe102=null
+      if(!roomKey||e.touches.length!==1)return
+      const card=e.target.closest?.(msg53)
+      if(!card||card.dataset.part==='user'||!card.closest('[data-component=ChatView]'))return
+      const t=e.touches[0]
+      swipe102={card,x:t.clientX,y:t.clientY,dx:null}
+      return
+    }
+    const s=swipe102
+    if(!s)return
+    if(e.type==='touchmove'&&e.touches.length===1){
+      const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y
+      if(s.dx===null){
+        if(Math.abs(dx)+Math.abs(dy)<10)return
+        if(Math.abs(dx)<Math.abs(dy)){swipe102=null;return}
+      }
+      s.dx=dx
+      return
+    }
+    swipe102=null
+    if(e.type!=='touchend'||e.touches.length||s.dx===null||s.dx>=0||!s.card.isConnected||!readingReply102(s.card))return
+    if(Math.abs((window.visualViewport?.scale??1)-1)>.01)return
+    const sel=doc.getSelection?.()
+    if(sel&&!sel.isCollapsed&&s.card.contains(sel.anchorNode))return
+    const control=swipeControls56(s.card)
+    // Greetings have the same gesture listener but no swipe buttons.
+    if(regenTarget102(control)||!control)e.stopPropagation()
+  }
   // Ignore text selection, long press, controls, ordinary scrolling and multi-touch.
   function readerDown(e){
     cancelReturn97()
@@ -9409,12 +9464,12 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
   }
   const focusReader=e=>{if(roomKey&&!head.contains(e.target))peekOff()}
   const listeners=[['pointerdown',readerDown],['pointermove',readerMove],['pointerup',readerUp],['pointercancel',cancelGesture],['click',readerClick],['keydown',readerKey],['focusin',focusReader]]
-  for(const [name,fn] of listeners)doc.addEventListener(name,fn,{capture:true,passive:name.startsWith('pointer')})
+  for(const name of ['touchstart','touchmove','touchend','touchcancel'])listeners.push([name,guardSwipe102])
+  for(const [name,fn] of listeners)doc.addEventListener(name,fn,{capture:true,passive:name.startsWith('pointer')||name.startsWith('touch')})
   const unsubs=[]
   listenReceipts67()
   listenChapter68()
   paths.bj100mark='M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z'
-  paths.bj100edit='m15 5 4 4M4 20l4-1 13-13-4-4L4 15Z'
   const prefix100='byeolji_mark_v1_'
   async function marks100(room){
     if(!validId(room))throw Error()
@@ -9466,57 +9521,19 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     history.pushState(state,'',url.href)
     window.dispatchEvent(new PopStateEvent('popstate',{state}))
   }
-  const bookmark101=iconKey('bj100mark','대화 북마크 열기',()=>openBooks98(null,'marks'),'bj101-bookmark')
+  function openMarks100(){openBooks98(null,'marks')}
+  const bookmark101=iconKey('bj100mark','대화 북마크 열기',openMarks100,'bj101-bookmark')
   bookmark101.setAttribute('aria-haspopup','dialog')
   rails.append(bookmark101)
-  const snapshots99=new Map()
-  const inspect99=()=>openBooks98(null,true)
-  function paint99(){
-    const s=snapshots99.get(currentId())
-    const count=s?.entries?.length
-    const panel=doc.getElementById('bj99-link')
-    if(panel)setText(panel,'월드북 주입 내역'+(count!=null?' · 발동 '+count+'개':'')+'  ›')
-  }
-  function listen99(){
+  function listenRoom101(){
     const on=(k,fn)=>{try{const off=ctx.events?.on?.(k,fn);if(typeof off==='function')unsubs.push(off)}catch{}}
-    function update(id,s){
-      if(!validId(id))return
-      snapshots99.delete(id)
-      if(s)snapshots99.set(id,s)
-      if(snapshots99.size>16)snapshots99.delete(snapshots99.keys().next().value)
-      if(id===currentId()){paint99();wb98?.refresh99?.()}
-    }
     on('MESSAGE_SENT',e=>{
       const p=pending101,m=e?.message
       if(p&&p.room===e?.chatId&&m?.is_user&&m.content===p.text)sent101(p,m)
     })
-    on('GENERATION_STARTED',p=>{
-      if(p?.chatId===currentId()&&!p.backgroundSwipe)update(p.chatId,{pending:true,gid:p.generationId,target:p.targetMessageId})
-    })
-    on('GENERATION_IN_PROGRESS',p=>{
-      const s=snapshots99.get(p?.chatId)
-      if(s?.pending&&p.targetMessageId&&s.target!==p.targetMessageId&&(!s.gid||s.gid===p.generationId))update(p.chatId,{...s,target:p.targetMessageId})
-    })
-    on('WORLD_INFO_ACTIVATED',p=>{
-      const id=p?.chatId,s=snapshots99.get(id)
-      if(!Array.isArray(p?.entries)||id!==currentId()&&!s?.pending)return
-      update(id,{...(s?.pending?s:{}),pending:true,entries:p.entries,stats:p.stats})
-    })
-    on('GENERATION_ENDED',p=>{
-      const id=p?.chatId,s=snapshots99.get(id)
-      if(!s?.pending||s.gid&&p.generationId&&s.gid!==p.generationId)return
-      update(id,{...s,pending:false,mid:p.messageId})
-    })
-    on('GENERATION_BREAKDOWN_READY',p=>{
-      const s=snapshots99.get(p?.chatId)
-      if(s&&s.mid&&s.mid===p.messageId)wb98?.refresh99?.()
-    })
-    for(const k of ['GENERATION_STOPPED','GENERATION_ERROR','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_SWIPED'])
-      on(k,p=>{const id=p?.chatId||currentId();if(snapshots99.has(id))update(id,null)})
-    on('USER_LOGGED_OUT',()=>{snapshots99.clear();paint99();wb98?.close()})
-    unsubs.push(()=>snapshots99.clear())
+    on('USER_LOGGED_OUT',()=>wb98?.close())
   }
-  listen99()
+  listenRoom101()
   for(const key of ['connections.active','persona.activeId']){
     try{
       const off=ctx.state?.subscribe?.(key,schedule)
@@ -10184,7 +10201,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.35.3'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.37.0'))
     }
     function observeHidden(){
       let rounds=0
@@ -11385,7 +11402,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
   // World books: keep attachment writes scoped to the chosen chat. Entry
   // edits belong to the book, so send only changed fields with its revision.
   let wb98=null
-  function openBooks98(nativeTab,showLive=false){
+  function openBooks98(nativeTab,initialView='books'){
     if(wb98?.open)return
     if(sideKey)closeSide(false)
     if(popup)closePopup()
@@ -11399,7 +11416,6 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
     const startPath=location.pathname,initial=isChat()?currentId():''
     dlg.dataset.path=startPath
     let target=initial,rooms=[],library=[],sources=null,book=null,rows=[],view='',busy=false,epoch=0,dirty=false
-    let fromTrace=false,traceY=0
     let filter='all',query='',entryQuery='',entryFilter='all',previous='',catalogY=0,detailY=0,limit=40
     const here=()=>alive&&wb98===dlg&&dlg.open&&location.pathname===startPath
     const text=(s,c='w-note')=>node('div',c,s)
@@ -11439,8 +11455,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       if(busy)return
       if(!close&&dlg.classList.contains('w-big')){q('.w-content button',main)?.click();return}
       if(dirty&&!window.confirm('저장하지 않은 변경 내용을 버릴까요?'))return
-      if(close||view==='marks'||view==='inspect'||view==='books'){dlg.close();return}
-      if(view==='edit'&&fromTrace){fromTrace=false;inspect(traceY);return}
+      if(close||view==='marks'||view==='books'){dlg.close();return}
       if(view==='edit'||(view==='rooms'&&previous==='detail'))detail()
       else books()
     }
@@ -11756,10 +11771,24 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         if(here()&&epoch===token){rows=data;detail()}
       }catch(e){if(here()&&epoch===token)main.replaceChildren(empty(error(e)),action('다시 시도',readEntries),action('기본 편집기',native))}
     }
+    // Numeric IDs are shared with Lumiverse. Keep imported positions intact.
+    const positions=new Map([[0,'메인 이전'],[1,'메인 이후'],[2,'작가 노트 이전'],[3,'작가 노트 이후'],[4,'지정 깊이'],[5,'대화 예시 이전'],[6,'대화 예시 이후'],[7,'지정 마커'],[8,'삽입 지점 전용']])
+    const markers=new Map([['','기본 ({{wi_marker}})'],['chat_history','대화 기록'],['world_info_before','월드 정보 이전'],['world_info_after','월드 정보 이후'],['char_description','캐릭터 설명'],['char_personality','캐릭터 성격'],['persona_description','페르소나 설명'],['scenario','시나리오'],['dialogue_examples','대화 예시'],['main_prompt','메인 프롬프트'],['enhance_definitions','정의 강화'],['jailbreak','탈옥 프롬프트'],['nsfw_prompt','NSFW 프롬프트']])
+    const priorityOf=r=>r?(r.priority??10):15
+    const where=r=>r.position===4?'지정 깊이 '+(r.depth??0):positions.get(r.position??0)??'위치 '+r.position
     const kind=r=>r.constant?'상시':r.vectorized?'벡터':'키워드'
-    const issue=r=>!r.content?.trim()?'내용 없음':!r.constant&&!r.vectorized&&!r.key?.some(k=>k.trim())?'기본키 없음':r.probability===0?'확률 0%':''
+    const minOf=settings=>settings?Math.max(0,Math.floor(Number(settings.minPriority)||0)):null
+    const below=(value,min)=>min>0&&value<min
     function detail(){
       page('detail',book.name)
+      let listMinimum=null
+      function issue(r){
+        if(!r.content?.trim())return '내용 없음'
+        if(!r.constant&&!r.vectorized&&!r.key?.some(k=>k.trim()))return '기본키 없음'
+        if(!r.constant&&below(priorityOf(r),listMinimum))return '전역 최소 '+listMinimum+' 미만'
+        if(!r.constant&&r.use_probability&&r.probability===0)return '확률 0%'
+        return ''
+      }
       const list=node('div','w-list'),counts=text('','w-note')
       const guide=node('details')
       guide.append(node('summary','','언제 발동하나요?'),text('① 책이 방에 연결돼 있어야 해요. 캐릭터·페르소나·전역 연결도 포함돼요.'),text('② 쓸 항목을 켜세요. 상시는 매번 포함하고, 키워드는 최근 대화에 기본키가 등장하면 후보가 돼요.'),text('③ 보조키 조건, 확률, 토큰 한도에 따라 빠질 수 있어요. 실제 전송 내용은 루미버스의 Dry Run에서 확인하세요.'))
@@ -11790,22 +11819,28 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
             say()
           }),'w-switch')
           sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(!r.disabled));sw.setAttribute('aria-label',name+' 활성화')
-          card.append(line(go,sw),text([kind(r),issue(r),!r.constant&&r.key?.join(' · '),r.selective?'추가 조건 있음':''].filter(Boolean).join('  /  '),issue(r)?'w-warning':'w-mini'),text((r.content||'').slice(0,190),'w-preview'))
+          card.append(line(go,sw),text([kind(r),issue(r),!r.constant&&r.key?.join(' · '),r.selective?'추가 조건 있음':''].filter(Boolean).join('  /  '),issue(r)?'w-warning':'w-mini'),
+            text('우선순위 '+priorityOf(r)+' · '+where(r),'w-mini w-placement-summary'),text((r.content||'').slice(0,190),'w-preview'))
           list.append(card)
         }
         if(hits.length>max)list.append(action('더 보기',()=>{max+=40;draw()}))
         if(!hits.length)list.append(empty(rows.length?'조건에 맞는 항목이 없어요.':'아직 항목이 없어요. ‘＋ 항목’에서 AI가 참고할 내용을 적어 주세요.'))
       }
       draw()
+      rules98().then(settings=>{
+        if(!here()||!list.isConnected)return
+        listMinimum=minOf(settings)
+        if(rows.some(r=>!r.constant&&below(priorityOf(r),listMinimum)))draw()
+      })
       foot.append(action('기본 편집기',native),action('새로고침',readEntries),action('＋ 항목',()=>{detailY=0;edit(null)},'w-primary'))
       main.scrollTop=detailY
     }
     function edit(r){
       page('edit',r?'항목 편집':'새 항목')
       main.append(text(book.name+' · 이 책을 쓰는 모든 방에 적용','w-warning'))
-      const label=(title,field,hint)=>{
+      const label=(title,field,hint,parent=main)=>{
         const l=node('label','',title)
-        l.append(field);if(hint)l.append(text(hint));main.append(l)
+        l.append(field);if(hint)l.append(text(hint));parent.append(l)
         field.setAttribute('aria-label',title)
         field.addEventListener('input',()=>dirty=true)
         return field
@@ -11822,6 +11857,69 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       if(r?.vectorized)modes.push(['vector',r.constant?'상시 + 벡터':'벡터'])
       const hint=text('')
       main.append(segmented(modes,mode,k=>{dirty=true;mode=k;update()}),hint)
+      const placement=node('div','w-insert'),row=node('div','w-place'),pin=node('div','w-place')
+      const threshold=text(''),placementHint=text('')
+      threshold.setAttribute('role','status')
+      placement.append(row,pin)
+      function numeric(name,value,min){
+        const el=node('input')
+        el.type='number';el.step='1';el.required=true;el.inputMode='numeric'
+        if(min!=null)el.min=String(min)
+        el.value=String(value)
+        return label(name,el,'',row)
+      }
+      function selectField(parent,name,choices,value){
+        const el=node('select')
+        for(const [key,title] of choices){
+          const option=node('option','',title)
+          option.value=String(key);el.append(option)
+        }
+        if(!choices.has(value)){
+          const keep=node('option','','기존 값 유지 ('+value+')')
+          keep.value=String(value);el.append(keep)
+        }
+        el.value=String(value)
+        return label(name,el,'',parent)
+      }
+      const priority=numeric('우선순위',priorityOf(r))
+      const position=selectField(row,'삽입 위치',positions,r?(r.position??0):4)
+      position.parentElement.classList.add('w-position')
+      const insertDepth=numeric('삽입 깊이',r?.depth??0,0)
+      const marker=selectField(pin,'마커 대상',markers,r?.wi_marker||'')
+      marker.parentElement.classList.add('w-position')
+      const side=selectField(pin,'마커 기준',new Map([['before','앞'],['after','뒤']]),r?.wi_marker_side||'after')
+      const outlet=label('삽입 지점 이름',node('input'),'',placement)
+      outlet.value=r?.outlet_name||''
+      placement.append(placementHint,threshold)
+      main.append(placement)
+      const integer=el=>el.value.trim()!==''&&el.validity.valid&&Number.isSafeInteger(Number(el.value))
+      let minimum=null,settingsRequest=0
+      function renderPlacement(){
+        const pos=Number(position.value)
+        insertDepth.parentElement.hidden=pos!==4
+        pin.hidden=pos!==7;side.parentElement.hidden=!marker.value
+        outlet.parentElement.hidden=pos!==8
+        placementHint.textContent=pos===4?'삽입 깊이 0은 대화 끝이에요. 1이면 마지막 메시지 앞에 넣어요.':
+          pos===7?(marker.value?'프리셋에 해당 마커가 있어야 해요.':'프리셋의 {{wi_marker}} 자리에 넣어요.'):
+          pos===8?'프리셋에서 {{outlet::이름}}으로 불러올 때만 들어가요.':''
+        placementHint.hidden=!placementHint.textContent
+        const always=mode==='always'||mode==='vector'&&r?.constant
+        const low=!always&&integer(priority)&&below(Number(priority.value),minimum)
+        threshold.className=low?'w-warning':'w-note'
+        threshold.textContent=always?'상시 발동은 전역 최소 우선순위와 관계없이 적용돼요.':
+          minimum==null?'':low?'전역 최소 우선순위가 '+minimum+'예요. 이 값보다 낮으면 발동하지 않아요.':
+          minimum>0?'전역 최소 우선순위 '+minimum:'전역 최소 우선순위 제한 없음'
+        threshold.hidden=!threshold.textContent
+      }
+      async function readRules(){
+        const request=++settingsRequest,settings=await rules98()
+        if(request===settingsRequest&&here()&&placement.isConnected){
+          minimum=minOf(settings)
+          renderPlacement()
+        }
+        return settings
+      }
+      readRules()
       const raw=(r?.key||[]).join('\n')
       const keys=label('기본키',node('textarea','w-keys'),'쉼표 또는 줄바꿈으로 구분해요. 띄어쓰기는 한 키에 포함돼요.')
       keys.value=raw;keys.placeholder='카시안, 북부대공'
@@ -11842,15 +11940,16 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         const id=++seq,ks=parse(),cid=target
         const current=()=>here()&&panel.isConnected&&seq===id&&target===cid
         if(!validId(cid)){result.textContent='먼저 대화방을 선택하세요.';return}
-        if(!ks.length||!depth.validity.valid){result.textContent='기본키와 탐색 깊이를 확인하세요.';return}
+        if(!ks.length||!scanDepth.validity.valid){result.textContent='기본키와 탐색 깊이를 확인하세요.';return}
+        if(!integer(priority)){result.textContent='우선순위를 정수로 입력하세요.';return}
         if(partial.checked&&!literal(ks)){result.textContent='정규식 특수문자가 있어요. 부분 일치를 끄거나 기본 편집기를 사용하세요.';return}
-        const local=depth.value===''?null:Number(depth.value)
+        const local=scanDepth.value===''?null:Number(scanDepth.value)
         const limit=Math.min(100,Math.max(12,local||100))
         result.textContent='확인 중…'
         let tail,rules,state
         try{
           ;[tail,rules,state]=await Promise.all([
-            tail98(cid,limit),rules98(),
+            tail98(cid,limit),readRules(),
             r?.uid&&(r.cooldown||r.delay)?api92('chats/'+cid+'?messages=false').then(c=>c?.id===cid?c.metadata?.wi_state?.[r.uid]:null).catch(()=>null):null
           ])
         }catch(err){
@@ -11907,7 +12006,7 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
             const matched=secondary.filter(k=>k&&windowText.some(find(k))).length
             if(![matched===secondary.length,matched===0,matched>0,matched<secondary.length][r.selective_logic??0])notes.push('보조키 조건 불충족')
           }
-          if((r?.priority??10)<(rules?.minPriority||0))notes.push('최소 우선순위 미만 · 항목 '+(r?.priority??10)+' / 최소 '+rules.minPriority)
+          if(below(Number(priority.value),minimum))notes.push('최소 우선순위 미만 · 항목 '+Number(priority.value)+' / 최소 '+minimum)
           if(r?.delay_until_recursion)notes.push('재귀 발동만 허용 · 첫 검색에서 제외돼요.')
           if(r?.use_probability&&r.probability<100)notes.push('발동 확률 '+r.probability+'%')
           if(state?.cooldownLeft>0)notes.push('재발동 대기 '+state.cooldownLeft+'회 남음')
@@ -11932,6 +12031,8 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       }
       for(const el of [keys,partial,enabled])el.addEventListener('input',resetTest)
       resetTest()
+      const scanDepth=field('탐색 깊이',r?r.scan_depth?.toString():'4','키워드를 찾을 최근 메시지 수예요. 비우면 전역 설정을 따라요.')
+      scanDepth.type='number';scanDepth.min='0';scanDepth.step='1';scanDepth.inputMode='numeric'
       const content=label('AI가 참고할 내용',node('textarea'),'')
       content.value=r?.content||'';content.placeholder='예) 카시안은 북부 영지를 다스린다. 황실을 경계한다.'
       let normalScroll=0,composing=false
@@ -11958,14 +12059,14 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
       }
       content.parentElement.classList.add('w-content');content.before(expand)
       if(r?.selective||r?.keysecondary?.length)main.append(text('보조키와 선택 조건은 유지돼요. 고급 설정은 기본 편집기에서 변경하세요.'))
-      const depth=field('탐색 깊이',r?r.scan_depth?.toString():'4','최근 메시지 개수예요. 4면 보통 나와 AI의 대화 2회분이에요. 비우면 기본 설정을 따라요.')
-      depth.type='number';depth.min='0';depth.step='1'
-      if(!r)main.append(text('새 항목은 대화 끝(삽입 깊이 0)에 넣어요. 기존 항목의 삽입 위치는 유지해요.'))
-      for(const el of [depth,content])el.addEventListener('input',resetTest)
+      for(const el of [scanDepth,content])el.addEventListener('input',resetTest)
+      function changedPlacement(){dirty=true;renderPlacement();resetTest()}
+      for(const el of [priority,insertDepth,outlet])el.addEventListener('input',changedPlacement)
+      for(const el of [position,marker,side])el.addEventListener('change',changedPlacement)
       function update(){
-        panel.hidden=mode!=='key';resetTest()
+        panel.hidden=mode!=='key';resetTest();renderPlacement()
         hint.textContent=mode==='always'?'연결된 방에서 매번 참고해요.':mode==='key'?'최근 대화에 기본키가 하나라도 있으면 발동 후보가 돼요.':'기존 벡터 설정을 유지해요.'
-        keys.parentElement.hidden=mode!=='key';depth.parentElement.hidden=mode!=='key'
+        keys.parentElement.hidden=mode!=='key';scanDepth.parentElement.hidden=mode!=='key'
       }
       update()
       const cancel=action('취소',()=>leave(false))
@@ -11974,8 +12075,22 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         const key=parse()
         if(enabled.checked&&mode==='key'&&!key.length){say('키워드 발동에는 기본키가 필요해요.',true);reveal(keys);return}
         if(enabled.checked&&!content.value.trim()){say('먼저 내용을 입력하세요.',true);content.focus();return}
-        if(mode==='key'&&!depth.validity.valid){say('탐색 깊이를 0 이상의 정수로 입력하세요.',true);reveal(depth);return}
+        if(mode==='key'&&!scanDepth.validity.valid){say('탐색 깊이를 0 이상의 정수로 입력하세요.',true);reveal(scanDepth);return}
+        if(!integer(priority)){say('우선순위를 정수로 입력하세요.',true);reveal(priority);return}
+        const pos=Number(position.value)
+        if(pos===4&&(!integer(insertDepth)||Number(insertDepth.value)<0)){say('삽입 깊이를 0 이상의 정수로 입력하세요.',true);reveal(insertDepth);return}
+        if(pos===8&&!outlet.value.trim()&&(r?.position!==8||r?.outlet_name?.trim())){
+          say('삽입 지점 이름을 입력하세요.',true);reveal(outlet);return
+        }
         const patch={comment:r&&title.value===r.comment?r.comment:title.value.trim(),content:content.value,disabled:!enabled.checked}
+        if(!r||Number(priority.value)!==priorityOf(r))patch.priority=Number(priority.value)
+        if(!r||pos!==(r.position??0))patch.position=pos
+        if(pos===4&&(!r||Number(insertDepth.value)!==r.depth))patch.depth=Number(insertDepth.value)
+        if(pos===7){
+          if(marker.value!==(r?.wi_marker||''))patch.wi_marker=marker.value||null
+          if(marker.value&&(marker.value!==r?.wi_marker||side.value!==(r?.wi_marker_side||'after')))patch.wi_marker_side=side.value
+        }
+        if(pos===8&&outlet.value.trim()!==(r?.outlet_name||''))patch.outlet_name=outlet.value.trim()
         if(mode!=='vector'){patch.constant=mode==='always';patch.vectorized=false}
         if(mode==='key'){
           if(!r||keys.value!==raw)patch.key=key
@@ -11987,28 +12102,22 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
           if(!option.hidden&&chosen&&(!r||partial.checked!==!!r.use_regex)){
             patch.extensions={...(r?.extensions||{}),byeolji_ko_partial:partial.checked}
           }
-          patch.scan_depth=depth.value===''?null:Number(depth.value)
+          patch.scan_depth=scanDepth.value===''?null:Number(scanDepth.value)
         }
         if(r){
           if(!Number.isInteger(r.revision))return say('버전 확인이 필요해요. 기본 편집기에서 변경하세요.',true)
           patch.expected_revision=r.revision
           for(const k of Object.keys(patch))if(k!=='expected_revision'&&r[k]===patch[k])delete patch[k]
-        }else Object.assign(patch,{position:4,depth:0})
+        }
         write(async()=>{
           if(!r&&mode==='always')patch.key=key
           const saved=await api92(bookPath()+(r?'/'+r.id:''),r?'PUT':'POST',patch)
           if(!here())return
           if(!validId(saved?.id)||(r&&r.id!==saved.id))throw Error('저장 결과를 확인하지 못했어요.')
-          const mismatch=['key','use_regex','match_whole_words','constant'].some(k=>k in patch&&JSON.stringify(saved[k])!==JSON.stringify(patch[k]))
+          const mismatch=['key','use_regex','match_whole_words','constant','priority','position','depth','scan_depth','wi_marker','wi_marker_side','outlet_name'].some(k=>k in patch&&JSON.stringify(saved[k])!==JSON.stringify(patch[k]))
           if(r)Object.assign(r,saved);else rows.unshift(saved)
-          if(fromTrace){
-            fromTrace=false
-            await inspect(traceY)
-            if(here())say(mismatch?'저장된 발동 설정을 다시 확인해 주세요.':'저장했어요. 변경 내용은 다음 답변부터 적용돼요.',mismatch)
-            return
-          }
           entryFilter='all';entryQuery='';detailY=0;detail()
-          if(mismatch)return say('저장된 발동 설정이 달라요. 새로고침 후 기본 편집기에서 확인하세요.',true)
+          if(mismatch)return say('저장된 항목 설정이 달라요. 새로고침 후 기본 편집기에서 확인하세요.',true)
           say(!attached(book)?'저장했어요. 사용할 방과 연결 상태를 확인하세요.':'저장했어요.')
         })
       },'w-primary'))
@@ -12068,134 +12177,9 @@ html[bj-peek] #bj52-rails .bj101-bookmark{visibility:hidden}
         await more()
       }catch{if(ok())main.replaceChildren(empty('북마크를 불러오지 못했어요. 새로고침해 주세요.'))}
     }
-    async function inspect(scroll=0){
-      page('inspect','월드북 주입 내역')
-      back.hidden=true
-      const token=epoch,ok=()=>here()&&epoch===token
-      const s=snapshots99.get(initial)
-      foot.append(action('월드북 관리',load),action('새로고침',()=>inspect(),'w-primary'))
-      main.append(empty('이 방의 발동 내역을 확인하는 중…'))
-      try{
-        if(!validId(initial))throw Error()
-        const history=await tail98(initial,100).catch(()=>null)
-        if(!ok())return
-        const messages=history?.messages||[]
-        const assistant=m=>!m.is_user&&!m.is_system&&!['user','tool','system'].includes(m.role)&&!m.extra?._loom_inject&&!m.extra?.greeting
-        let end=messages.findLastIndex(assistant)
-        const live=s?.pending||s?.mid&&(messages[end]?.id===s.mid||!messages.some(m=>m.id===s.mid))?s:null
-        if(live?.pending){
-          end=messages.findIndex(m=>m.id===live.target)
-          if(end<0)end=messages.length
-        }
-        if(live?.mid&&messages[end]?.id!==live.mid)end=messages.length
-        const mid=live?.mid||messages[end]?.id
-        const data=!live?.pending&&validId(mid)?await api92('generate/breakdown/'+mid).catch(()=>null):null
-        if(!ok())return
-        const recorded=Array.isArray(data?.entries)
-        const wi=recorded?data.entries.filter(e=>e.type==='world_info'):[]
-        const raw=Array.isArray(data?.messages)?data.messages.map(m=>m.content).filter(v=>typeof v==='string'):[]
-        const items=(live?.entries||[]).map(e=>({e}))
-        const label=r=>r.comment?.trim()||r.key?.join(', ')||r.keysecondary?.join(', ')||''
-        const match=(w,name)=>name&&(w.name===name||w.name?.endsWith(': '+name))
-        const used=new Set()
-        const books=new Map()
-        const records=[]
-        if(items.length||wi.length){
-          const links=items.length&&items.every(i=>validId(i.e.bookId))?[]:await api92('chats/'+initial+'/world-books').catch(()=>[])
-          for(const b of Array.isArray(links)?links:[])if(validId(b.id))books.set(b.id,b.name)
-          for(const {e} of items)if(validId(e.bookId))books.set(e.bookId,e.bookName||books.get(e.bookId))
-          for(const [id] of books){
-            if(!ok())return
-            if(!wi.length&&!items.some(i=>i.e.bookId===id))continue
-            const rs=await collect(offset=>api92('world-books/'+id+'/entries?limit=100&offset='+offset),token).catch(()=>[])
-            for(const r of rs)records.push({r,id})
-          }
-        }
-        if(!ok())return
-        for(const item of items){
-          const e=item.e
-          item.r=records.find(x=>x.r.id===e.id&&x.id===e.bookId)?.r
-          const name=e.comment?.trim()||e.keys?.join(', ')
-          const matches=wi.filter(w=>!used.has(w)&&match(w,name))
-          const w=matches.find(w=>w.content&&w.content===item.r?.content)||(matches.length===1&&items.filter(x=>(x.e.comment?.trim()||x.e.keys?.join(', '))===name).length===1?matches[0]:null)
-          if(w){item.w=w;used.add(w)}
-        }
-        for(const w of wi){
-          if(used.has(w))continue
-          const matches=records.filter(x=>match(w,label(x.r)))
-          const exact=matches.filter(x=>w.content&&w.content===x.r.content)
-          const x=exact.length===1?exact[0]:matches.length===1?matches[0]:null
-          items.push({w,r:x?.r,e:{comment:x?label(x.r):w.name,bookId:x?.id}})
-        }
-        main.replaceChildren()
-        const title=live?.pending?'생성 중':'최근 AI 답변'
-        const subtitle=recorded?'프롬프트 내역 '+wi.length+'건':live?.entries?'발동 '+live.entries.length+'개 · 원문 확인 전':''
-        main.append(node('strong','',title+(subtitle?'  ·  '+subtitle:'')))
-        if(!items.length){
-          main.append(empty(live?.pending&&!live.entries?'발동 정보를 기다리고 있어요.':recorded||live?.entries?'표시할 월드북 항목이 없어요.':!history?'최근 대화를 불러오지 못했어요. 새로고침해 주세요.':'저장된 주입 내역을 찾지 못했어요. 다음 답변이 생성될 때 다시 확인하세요.'))
-          return
-        }
-        main.append(text('키워드는 답변 생성 전 대화와 대조한 추정값이에요. 현재 설정 기준으로 최근 최대 100개를 확인해요.'))
-        const list=node('div','w-list');main.append(list)
-        const prior=messages.slice(0,Math.max(end,0)).reverse().map(m=>({who:who98(m),text:scanText98(m.content)}))
-        const rules=prior.length?await rules98():null
-        if(!ok())return
-        for(const {e,r,w} of items){
-          const card=node('article'),body=w?.content||r?.content||''
-          const keys=e.keys||r?.key||[]
-          const name=e.comment||keys.join(', ')||'이름 없는 항목'
-          const verified=!!w?.content?.trim()&&raw.some(t=>t.includes(w.content))
-          card.append(text([e.bookName||books.get(e.bookId),verified?'원문 포함':w?'프롬프트 내역':'발동 기록',w?.tokens!=null?w.tokens+' 토큰':''].filter(Boolean).join(' · '),'w-mini'),node('strong','w99-name',name))
-          const mode=e.source==='vector'?'벡터 검색':r?.constant?'상시 발동':!e.source&&r?.vectorized?'벡터 설정':r?.use_regex&&!literal(keys)?'정규식':null
-          if(mode)card.append(text(mode,'w-linked'))
-          else if(keys.length){
-            const n=r?.scan_depth??rules?.globalScanDepth
-            const scan=prior.slice(0,n>0?n:100)
-            const hits=[]
-            for(const k of keys){
-              if(!k)continue
-              const test=findKey98(k,r?.case_sensitive||rules?.forceCaseSensitive,!r?.use_regex&&(r?.match_whole_words||rules?.forceMatchWholeWords))
-              const i=scan.findIndex(m=>test(m.text))
-              if(i>=0)hits.push(k+' · '+scan[i].who+(i?' · '+(i+1)+'개 전':' · 직전 메시지'))
-            }
-            if(hits.length)for(const h of hits)card.append(text(h,'w99-hit'))
-            else card.append(text('직접 일치 미확인 · 유지 또는 연쇄 발동 가능','w-note'))
-          }else card.append(text('발동 조건 미확인'))
-          if(validId(e.bookId)&&validId(r?.id||e.id)){
-            const go=action('',()=>{
-              traceY=main.scrollTop
-              const id=r?.id||e.id
-              book={id:e.bookId,name:e.bookName||books.get(e.bookId)||'월드북'}
-              const enter=entry=>{fromTrace=true;edit(entry)}
-              if(r){enter(r);return}
-              write(async()=>{
-                const row=await api92(bookPath()+'/'+id)
-                if(!ok())return
-                if(row?.id!==id||row.world_book_id!==book.id)throw Error('원본 항목을 확인하지 못했어요.')
-                enter(row)
-              })
-            },'w100-edit')
-            go.setAttribute('aria-label',name+' 편집')
-            go.append(...Array.from(card.childNodes),icon('bj100edit'))
-            card.append(go)
-          }else card.append(text('원본 항목을 특정할 수 없어 편집할 수 없어요.','w-mini'))
-          if(keys.length||body){
-            const d=node('details');d.append(node('summary','','등록 키와 내용 보기'))
-            if(keys.length)d.append(text('기본키 · '+keys.join(', ')))
-            if(r?.selective&&r.keysecondary?.length)d.append(text('보조키 · '+r.keysecondary.join(', ')))
-            if(body)d.append(text((w?.content?'프롬프트 내역':'현재 저장 내용')+'\n'+body,'w99-body'))
-            card.append(d)
-          }
-          list.append(card)
-        }
-        main.scrollTop=scroll
-      }catch{if(ok())main.replaceChildren(empty('주입 내역을 불러오지 못했어요. 새로고침해 주세요.'))}
-    }
-    dlg.refresh99=()=>{if(here()&&view==='inspect')inspect()}
-    if(showLive==='marks')bookmarks();else if(showLive)inspect();else load()
+    if(initialView==='marks')bookmarks();else load()
   }
   function decorate98(){
-    paint99()
     if(wb98&&wb98.dataset.path!==location.pathname)wb98.close()
     if(!isOpen()&&!getButton('lorebook')?.matches('[class*=actionBtnActive]')&&!q('[data-world-book-identity-content]'))return
     for(const section of all('[class*=panelScroll] > [class*=wiSettingsSection]')){
