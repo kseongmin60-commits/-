@@ -1,11 +1,11 @@
 {
-  "version": "5.32.3",
+  "version": "5.32.4",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "오른쪽 대화방 정보에 채팅방에서 선택한 캐릭터 사진을 우선 표시하고 기본 사진과 이름 첫 글자를 대체 표시로 사용해요.",
+  "description": "애드온 전환 시 목록과 스크롤 위치를 유지하고 페르소나 검색창의 자동 포커스를 막아요.",
   "permissions": [
     "chats",
     "characters"

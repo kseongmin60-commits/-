@@ -1,4 +1,4 @@
-// Byeolji Navigation • UI 5.32.3. Uses the host router, editors and message appendices.
+// Byeolji Navigation • UI 5.32.4. Uses the host router, editors and message appendices.
 // Only a complete outer *...* enclosing at least one **...** is eligible.
 // Spans use UTF-16 offsets, the same units as DOM text and camera style runs.
 function nested91(text){
@@ -2401,6 +2401,11 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
 .bj92-box .bj92-danger,.bj92-item button:last-child:hover{color:#de535e}
 .bj92-box :is(input,textarea){display:block;width:100%;box-sizing:border-box;font:16px/1.5 var(--b5-font);color:inherit;background:var(--bj-tint);border:1px solid var(--b5-line);border-radius:12px;padding:10px;margin:10px 0}
 .bj92-box textarea{height:clamp(100px,25dvh,230px);resize:vertical}
+/* React calls focus() during mount. Keep only this search field out of
+   focus order until the picker is attached, then allow normal taps and Tab. */
+${inputCSS} [data-composer-popover] [class*=personaSearch] input:not([bj96-ready]){display:none!important}
+.bj92-item [role=switch][aria-busy=true] svg{opacity:.6}
+.bj92-note[bj96-error]{position:absolute;z-index:5;top:4px;left:8px;right:8px;padding:10px 12px;border-radius:12px;background:var(--b5-bg);color:var(--b5-ink);box-shadow:0 2px 12px #0002}
 .bj92-note{color:var(--bj-hot);padding:5px 0 10px}
 `
   const added=new Set()
@@ -4900,7 +4905,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const trigger=side==='left'?leftKey:rightKey
     trigger.setAttribute('aria-expanded','true')
     heading.append(title)
-    if(side==='right')heading.append(node('span','bj61-version','5.32.3'))
+    if(side==='right')heading.append(node('span','bj61-version','5.32.4'))
     heading.append(close);panel.append(heading)
     shade.replaceChildren(panel);shade.hidden=false;rails.hidden=true
     if(side==='left')fillChats(panel,id,turn)
@@ -5160,7 +5165,8 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const note=node('div','bj92-note'),body=node('div','bj92-body')
     note.setAttribute('role','status')
     box.append(note,body);slot.setAttribute('bj92','');slot.append(box)
-    const say=t=>{note.textContent=t;note.hidden=!t}
+    let errorTimer96=0
+    const say=t=>{clearTimeout(errorTimer96);note.removeAttribute('bj96-error');note.textContent=t;note.hidden=!t}
     function control(title,path,fn){
       const b=button('',fn,'bj92-icon'),svg=icon('other')
       svg.firstChild.setAttribute('d',path);b.append(svg);b.title=title;b.setAttribute('aria-label',title);return b
@@ -5232,12 +5238,39 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
           if(!validId(a.id))continue
           const ref=global?refs(persona).find(r=>r.id===a.id):a
           const native=all('button[class*=popRowBtn]',slot).find(b=>b[Object.keys(b).find(k=>k.startsWith('__reactFiber$'))]?.key===a.id)
-          const on=!!ref&&(states[a.id]??(native?native.matches('[class*=popRowBtnActive]'):!!ref.enabled))
+          let on=!!ref&&(states[a.id]??(native?native.matches('[class*=popRowBtnActive]'):!!ref.enabled))
           const row=node('div','bj92-line bj92-item')
-          const sw=control(label(a)+(on?' 끄기':' 켜기'),on?'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0 M7 12l3 3 7-7':'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0',()=>run(async()=>{
-            scroll=box.scrollTop;await toggle(a,global,!on);list()
-          }))
-          sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on))
+          const circle='M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0'
+          const sw=control('',circle,async()=>{
+            if(busy||!here())return
+            busy=true
+            if(note.hasAttribute('bj96-error'))say('')
+            sw.setAttribute('aria-busy','true')
+            const desired=!on
+            paint(desired)
+            try{
+              await toggle(a,global,desired)
+              if(!here())return
+              if(states[a.id]!==desired)throw Error('변경 결과를 확인하지 못했어요.')
+              on=desired
+            }catch(e){
+              if(!here())return
+              paint(on)
+              say(e.message||'저장하지 못했어요.')
+              note.setAttribute('bj96-error','')
+              errorTimer96=setTimeout(()=>say(''),3500)
+            }finally{
+              sw.removeAttribute('aria-busy')
+              busy=false
+            }
+          })
+          function paint(value){
+            sw.setAttribute('aria-checked',String(value))
+            sw.title=label(a)+(value?' 끄기':' 켜기')
+            sw.setAttribute('aria-label',sw.title)
+            sw.firstChild.firstChild.setAttribute('d',circle+(value?' M7 12l3 3 7-7':''))
+          }
+          sw.setAttribute('role','switch');paint(on)
           const name=button(label(a),()=>sw.click(),'bj92-name')
           row.append(sw,name,control(label(a)+' 편집','M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',()=>form(a,global,false)),
             control(label(a)+' 삭제','M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',()=>form(a,global,true)))
@@ -5248,6 +5281,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       box.scrollTop=scroll
     }
     function form(a,global,remove){
+      if(busy||!here())return
       scroll=box.scrollTop;say('')
       const name=node('input'),text=node('textarea'),bar=node('div','bj92-line')
       name.value=a?.label||'';text.value=a?.content||''
@@ -5334,6 +5368,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       el.removeAttribute('popover')
       el.removeAttribute('bj5-top-layer')
     }
+    for(const input of all('input[bj96-ready]',el))input.removeAttribute('bj96-ready')
     el.removeAttribute('bj77-picker')
     el.removeAttribute('bj5-float')
     el.removeAttribute('aria-labelledby')
@@ -5369,6 +5404,10 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
     const show92=id==='addons'||(id==='persona'&&!pickOnly92&&!liveBtn(getButton('addons'))&&!!stateId())
     slot.toggleAttribute('bj77-picker',id==='persona'&&!show92)
     if(id==='persona'){
+      for(const input of all('[class*=personaSearch] input:not([bj96-ready])',slot)){
+        input.removeAttribute('autofocus')
+        input.setAttribute('bj96-ready','')
+      }
       const activeName=q('button[class*=popRowBtnActive] [class*=personaNameGroup] > span:first-child',slot)?.textContent.trim()
       if(activeName){selectedName=activeName;selectedId=stateId()}
     }
@@ -5385,7 +5424,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       if(id==='persona')dismiss.replaceChildren(icon('bj52Close'))
       else dismiss.textContent='닫기'
     }
-    if(change&&root.hasAttribute('bj-mobile')&&slot.contains(doc.activeElement))doc.activeElement?.blur()
+    if(change&&id!=='persona'&&root.hasAttribute('bj-mobile')&&slot.contains(doc.activeElement))doc.activeElement?.blur()
   }
   const watchReader=new MutationObserver(schedule)
   function bindWatch(slot,actions,tab){
@@ -9800,7 +9839,7 @@ html[bj-active] body [class*=manager]:has(>[class*=toolbar]>[class*=searchBar]>[
       p.append(line54('j54all','목록 새로고침',()=>{shut54();load()}))
       const hidden=q('button[class*=hiddenManagerBtn]:not([class*=galleryWidth])',shell)
       if(hidden)p.append(line54('j54folder','숨긴 채팅 관리',()=>{shut54();hidden.click();observeHidden()}))
-      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.32.3'))
+      p.append(line54('j54more','루미버스 기본 목록',nativeList),node('p','j55-version','별지 내비게이션 5.32.4'))
     }
     function observeHidden(){
       let rounds=0
