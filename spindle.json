@@ -1,11 +1,11 @@
 {
-  "version": "5.32.5",
+  "version": "5.33.0",
   "name": "별지 내비게이션",
   "identifier": "byeolji_nav",
   "author": "Byeolji",
   "github": "",
   "homepage": "",
-  "description": "페르소나 선택 후 애드온으로 돌아가고, 이용내역과 채팅 총영수증은 이번 달부터 표시해요.",
+  "description": "월드북 간편 관리에서 채팅방별 연결과 발동 조건을 확인하고 항목을 추가하거나 편집할 수 있어요.",
   "permissions": [
     "chats",
     "characters"
